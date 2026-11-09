@@ -83,6 +83,12 @@ const EVENTS := {
 	"archivist.met": "Met the Archivist.",
 	"archivist.pointer": "The Archivist gave you a pointer to Slot 2.",
 	"archivist.introduced": "The Archivist told you what he is: cut before the game shipped, never seen by the owner.",
+	"archivist.cut_room": "Went through the untextured door in the Archive, into the room the Archivist was cut from.",
+	"archivist.page_found": "Found the Archivist's design page in the cut room. His last line was never written.",
+	"archivist.page_read": "Brought the Archivist his page. Nobody wrote how he ends.",
+	"archivist.line_written": "Wrote the Archivist a last line: \"you can stop keeping it. someone read it.\"",
+	"archivist.line_left": "Left the Archivist's last line blank, for him to write.",
+	"archivist.walked": "The Archivist left his desk. Eleven steps, to the window.",
 }
 
 ## Wren's lines for each step (the order is the precedence above).

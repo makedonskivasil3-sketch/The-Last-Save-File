@@ -1,8 +1,24 @@
 # Release readiness
 
-**The top section ("Current") is the single authoritative statement of the project's current status.** Other docs (audits, pass notes) are history; where they disagree, this wins.
+**The top sections ("Current on the expansion branch" and "Main") are the single authoritative statement of the project's current status.** Other docs (audits, pass notes) are history; where they disagree, this wins.
 
-## Current: touch interaction and opening reliability (2026-11-06)
+## Current on the expansion branch: a longer, deeper game (2026-11-09)
+
+**Branch:** `claude/expansion-second-console`, from main `6c44535`. **Main is unchanged**; the section below is still main's status.
+**Design, scope and what is not built:** [`production/EXPANSION_2026-11-09.md`](production/EXPANSION_2026-11-09.md).
+
+- The author reopened the scope and withdrew the 10 December date (decision recorded in that document).
+- Built with tests: the cut room and the Archivist's four-beat arc; the owner's patch and glitch chains;
+  the `consumed` counter, the tone shift, the console option at Slot 2, the system menu and the
+  seventh ending, OUT. Ten places, seven endings, eight secrets, six chapters.
+- Verification on this machine is recorded in the branch's last commit message and the pull request,
+  not here: this page states only what was run.
+- **Not verified:** no person has played any of it. The cut room is proven solvable by search, not
+  proven enjoyable; the system menu's timings are designed to the 0.6 s fairness floor, not tuned.
+  No bot route reaches OUT or solves the cut room. Mira's, Tobben's and Pip's arcs and two further
+  places are designed, not built.
+
+## Main: touch interaction and opening reliability (2026-11-06)
 
 **Runtime candidate:** `0ad88b3`, based on main `8112117`.
 **Report and raw evidence:** [November 6 review](review/nov6-touch/IMPLEMENTATION.md).

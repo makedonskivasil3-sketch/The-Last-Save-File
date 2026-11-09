@@ -7,7 +7,7 @@
 - **Launch:** 10 December, if approved and safe.
 - **Stabilisation:** 11–24 December.
 
-**The scope is frozen:** the festival, eight places, six endings and Godot 4.3. Nothing new.
+**The scope was frozen** at the festival, eight places, six endings and Godot 4.3. **On 2026-11-09 the author reopened it** and moved the release: see [`production/EXPANSION_2026-11-09.md`](production/EXPANSION_2026-11-09.md) (ten places, seven endings on the expansion branch; the December dates below no longer apply there).
 
 ## Platforms and claims
 

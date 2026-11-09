@@ -35,7 +35,7 @@ func setup(w: World, id: String) -> void:
 	match id:
 		"square":
 			_bed = _loop(Sfx.stream("wind"), Sfx.LEVEL["wind"])
-		"archive", "workshop":
+		"archive", "workshop", "cutroom":
 			_bed = _loop(Sfx.stream("archive_hum"), Sfx.LEVEL["archive_hum"])
 		"edge":
 			_theme = _loop(MusicBox.stream(_level(), "reverse"), -14.0)
@@ -49,6 +49,12 @@ func setup(w: World, id: String) -> void:
 			_bed = _loop(Sfx.stream("archive_hum"), Sfx.LEVEL["archive_hum"] - 4.0)
 			_bed.pitch_scale = 1.4
 			_theme = _loop(MusicBox.stream(_level()), -20.0)
+		"sysmenu":
+			# No world out here: the console's own fan, and the theme inside out.
+			_bed = _loop(Sfx.stream("archive_hum"), Sfx.LEVEL["archive_hum"] - 3.0)
+			_bed.pitch_scale = 0.5
+			_theme = _loop(MusicBox.stream(_level(), "invert"), -16.0)
+			_theme.pitch_scale = 0.65
 		"oob":
 			_bed = _loop(Sfx.stream("air"), Sfx.LEVEL["air"])
 			_theme = _loop(MusicBox.stream(_level(), "invert"), -12.0)

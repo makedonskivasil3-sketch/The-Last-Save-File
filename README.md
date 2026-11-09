@@ -42,8 +42,13 @@ Built with **Godot 4.3+** and **GDScript**.
 
 ## The current build
 
-Seven explorable areas, five memories, six authored endings, six humanoid characters and a fox,
+Ten explorable places, five memories, seven authored endings, six humanoid characters and a fox,
 and one owner who's getting impatient. The whole story, as a readable script, is in **[docs/STORY_SCRIPT.md](docs/STORY_SCRIPT.md)**.
+
+**The expansion (2026-11-09, branch `claude/expansion-second-console`):** the cut room behind the
+Archive and the Archivist's last line; an owner who patches the glitch you lean on, and glitch chains;
+the console route past Slot 2, the system menu and a seventh ending. What is built, what is only
+designed, and what no person has played yet: [docs/production/EXPANSION_2026-11-09.md](docs/production/EXPANSION_2026-11-09.md).
 
 **Controls**
 

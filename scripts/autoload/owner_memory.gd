@@ -118,6 +118,21 @@ var shed_said: Array[String] = []
 ## This session only: who was frayed this run (their "afterwards" line, not
 ## the "last time" one).
 var session_frayed: Array[String] = []
+
+## --- the expansion (docs/production/EXPANSION_2026-11-09.md) ---------------
+## How much of other people Rue is made of by her own choice (DARK_TRUTH
+## §3.1): up for each piece taken and each overwrite, down for each piece
+## given back and each person restored; a message clears it. At
+## Story.CONSUMED_TONE people flinch; at Story.CONSUMED_OUT Slot 2 offers
+## the console instead of the slot.
+var consumed := 0
+## This session: glitch id -> times fired. At the next session the one she
+## leaned on most (PATCH_MIN or more) is the one the owner has patched.
+var glitch_uses: Dictionary = {}
+## The glitch the owner patched for this session ("" for none): it costs
+## Glitch.PATCH_FACTOR times as much, and the prompt says so.
+var patched_glitch := ""
+const PATCH_MIN := 3
 ## How the previous session ended: "none", "death", "quit", "crash", "win",
 ## "suspend" (Save and Exit at a safe moment) (or "escape" from old saves). While a session is running it is stored as
 ## "active", so if the process is killed the owner finds out next launch.
@@ -282,6 +297,10 @@ func begin_session(deferred := false) -> String:
 	previous_exit = previous
 	last_run_glitches = session_glitches
 	session_glitches = 0
+	# The owner patches what she leaned on (fair: said at the start of the
+	# session and on the prompt; using anything else moves it next time).
+	patched_glitch = favourite_glitch(glitch_uses)
+	glitch_uses.clear()
 	sessions += 1
 	# "starting" until play begins (arm_session): closing the game, or a
 	# crash, during the boot text costs nothing (docs/VERTICAL_SLICE.md D1).
@@ -534,7 +553,27 @@ func _lose_carried_note() -> void:
 func note_restored(npc: String) -> void:
 	if npc not in restored:
 		restored.append(npc)
+		consumed = maxi(0, consumed - 1)  # putting someone back counts against taking
 	save_memory()
+
+
+## One glitch fired this session (GlitchController._pay). Not saved here:
+## the next ordinary save carries it, and a lost count only spares her.
+func note_glitch(id: String) -> void:
+	glitch_uses[id] = int(glitch_uses.get(id, 0)) + 1
+
+
+## The glitch she leaned on most last session, if she leaned on one
+## (PATCH_MIN uses or more; a tie goes to the first in Glitch.DEFS).
+static func favourite_glitch(uses: Dictionary) -> String:
+	var best := ""
+	var most := PATCH_MIN - 1
+	for id: String in Glitch.DEFS:
+		var n := int(uses.get(id, 0))
+		if n > most:
+			most = n
+			best = id
+	return best
 
 
 func note_helper(npc: String) -> void:
@@ -692,9 +731,12 @@ func record_win(ending := "escape") -> void:
 		endings_seen.append("escape")  # RUE is also the slot, taken
 	if ending == "escape" and fragments.size() >= Story.FRAGMENTS.size() and knows_truth and "rue" not in endings_seen:
 		endings_seen.append("rue")
+	if ending == "overwrite":
+		consumed += 1  # taking his save is taking, too
 	if ending == "message":
 		# Reconciliation: the owner stops the purge and lets everyone back.
 		purge = 0
+		consumed = 0
 		npc_fates.clear()
 		# ...and the pieces Rue took go back to their owners, quietly (their
 		# "given back" lines are about the bin, so they aren't said).
@@ -759,6 +801,7 @@ func fray(who: String, area: String, at := Vector2.ZERO) -> void:
 	_occur(who + ".ribbon_taken" if who == "wren" else who + ".piece_taken")
 	if who not in frayed:
 		frayed.append(who)
+		consumed += 1
 	if who not in session_frayed:
 		session_frayed.append(who)
 	returned_pending.erase(who)
@@ -778,6 +821,7 @@ func return_piece(who: String) -> void:
 		_occur(who + ".ribbon_returned" if who == "wren" else who + ".piece_returned")
 		frayed.erase(who)
 		session_frayed.erase(who)
+		consumed = maxi(0, consumed - 1)
 		if who not in returned_pending:
 			returned_pending.append(who)
 		save_memory()
@@ -829,6 +873,9 @@ func clear_state() -> void:
 	truth_pieces.clear()
 	knows_truth = false
 	frayed.clear()
+	consumed = 0
+	glitch_uses.clear()
+	patched_glitch = ""
 	sheds = 0
 	husk_area = ""
 	husk_session = -1
@@ -941,6 +988,9 @@ func save_memory() -> bool:
 		"knows_truth": knows_truth,
 		"frayed": frayed,
 		"sheds": sheds,
+		"consumed": consumed,
+		"glitch_uses": glitch_uses,
+		"patched_glitch": patched_glitch,
 		"husk_area": husk_area,
 		"husk_session": husk_session,
 		"husk_x": husk_pos.x,
@@ -1161,6 +1211,17 @@ func load_memory() -> void:
 	knows_truth = _bool(data, "knows_truth")
 	frayed.assign(_strings(data, "frayed").filter(func(id: String) -> bool: return id in Story.SHED_TARGETS))
 	sheds = _int(data, "sheds", 0)
+	# Saves from before the expansion: what she holds now is what she took.
+	consumed = _int(data, "consumed", frayed.size(), 64)
+	glitch_uses.clear()
+	var uses: Variant = data.get("glitch_uses")
+	if uses is Dictionary:
+		for id: Variant in uses:
+			if id is String and Glitch.DEFS.has(id) and _whole(uses, id):
+				glitch_uses[id] = clampi(int(uses[id]), 0, 9999)
+	patched_glitch = _str(data, "patched_glitch", "")
+	if not Glitch.DEFS.has(patched_glitch):
+		patched_glitch = ""
 	husk_area = _str(data, "husk_area", "")
 	husk_session = int(data.husk_session) if _whole(data, "husk_session") and float(data.husk_session) >= -1.0 else -1
 	husk_pos = Vector2(float(data.husk_x), float(data.husk_y)) if _num(data, "husk_x") and _num(data, "husk_y") else Vector2.ZERO

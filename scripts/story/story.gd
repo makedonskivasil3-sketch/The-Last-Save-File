@@ -42,6 +42,7 @@ const TITLE_AFTER := {
 	"message": ["someone is waiting.", "SLOT 2   ·   (a message for you)", Color("f0e0c8"), "the owner read it."],
 	"unseen": ["you were never here.", "", Color("9aa0aa"), "nothing unusual about this save. nothing at all."],
 	"overwrite": ["you took everything.", "SLOT 2   ·   ARIN   ·   (corrupted)", Color("ff4060"), "slot 1 was restored from a backup. most of it."],
+	"out": ["nobody is in this save.", "SLOT 2   ·   (moved to another device)", Color("ff40a0"), "the console's link light is still on."],
 }
 
 ## The title screen, the first time: the save is not quite right.
@@ -58,6 +59,7 @@ const VOICE_BACK := {
 	"bin": "(the bin. everything they threw away, still here.)",
 	"house": "(arin's house. the couch is still warm.)",
 	"edge": "(the edge again. it hasn't been drawn any further.)",
+	"cutroom": "(the cut room. nobody finished it while i was gone.)",
 }
 const VOICE := {
 	"wake_first": ["...where is this?", "this body isn't mine. it's barely a body.", "i'm not supposed to be here. i can feel the save pushing back."],
@@ -77,6 +79,8 @@ const VOICE := {
 	"well_look": ["i've been down there before. i know i have."],
 	"workshop_first": ["five lantern frames on the shelf. the festival had five.", "the fifth was the one i lit. nobody was holding the controller."],
 	"oob_first": ["the owner can't see me down here. nobody's ever looked."],
+	"cutroom_first": ["no textures. no music. somebody stopped building this halfway through a wall.", "the things standing in here don't have anything to do. they're watching my feet."],
+	"sysmenu_first": ["this isn't the game. this is what the game is kept in.", "slot 1. slot 2. settings. the way out. it's all just tiles."],
 	"bin_first": ["everything the owner deleted ends up here. for a while.", "so this is where they go."],
 	"house_first": ["arin's house. the real one. well. the one in the game.", "it smells like someone else's dinner."],
 	"bin_restored": ["come back. it's not your turn to be gone."],
@@ -287,13 +291,16 @@ const CHAPTERS := [
 	["who_kept", "WHO KEPT IT BURNING"],
 	["slot2", "WHAT'S LEFT OF SLOT 2"],
 	["finale", "THE LAST SAVE FILE"],
+	["out", "NOT A SLOT"],
 ]
 
 
 ## The chapter the story is in (index into CHAPTERS).
 static func chapter_now(area_id: String, pointer := false) -> int:
+	if area_id == "sysmenu":
+		return CHAPTERS.size() - 1  # only the console route gets this far
 	if area_id == "edge":
-		return CHAPTERS.size() - 1
+		return CHAPTERS.size() - 2
 	var m := Quests.story_mission(pointer)
 	for i in CHAPTERS.size():
 		if CHAPTERS[i][0] == m:
@@ -462,6 +469,39 @@ const MESSAGES := [
 const SLOT2_UNSEEN := "Leave the slot empty. Walk off the edge of the map."
 ## Reckless: the owner at full awareness, and ten glitches this run.
 const SLOT2_OVERWRITE := "Write yourself over Slot 1"
+## The virus route (docs/DARK_TRUTH_DESIGN.md §3, built 2026-11-09): never
+## one switch. `OwnerMemory.consumed` counts what Rue has taken and kept;
+## at CONSUMED_TONE the save starts to flinch from her, at CONSUMED_OUT
+## Slot 2 offers the console. Giving pieces back takes the offer away.
+const CONSUMED_TONE := 2
+const CONSUMED_OUT := 3
+const SLOT2_OUT := "Don't take the slot. Take the console."
+const OUT_ASK := "SYSTEM LINK  ·  one way. It doesn't come back into the save."
+const OUT_CHOICES := ["Go out", "Not this. Go back to Slot 2."]
+const OUT_BACK := "(not like this. not wearing them.)"
+## The tone shift, each said once a session.
+const TONE_SELF := "(they look at me the way they look at the static.)"
+const TONE_OWNER := "they're scared of you now. not of me. of you."
+const TONE_PIP := "(pip won't walk beside me any more. it follows from where it can run.)"
+## In the system menu the pieces she wears take the owner's first presses
+## for her: one each, in the voice of whoever it was taken from.
+const OUT_SHIELD := {
+	"wren": "WREN'S RIBBON: ...is this the edge? you said we'd—",
+	"mira": "MIRA'S COLOUR: welcome home, a— oh. oh, that isn't home.",
+	"tobben": "TOBBEN'S VOICE: we're closed. we're— (it stops, like a hand over a mouth.)",
+}
+const OUT_SHIELD_SELF := "(it selected me. it deleted a piece of them instead. i let it.)"
+const OUT_TAKEN := {
+	"saves": ["SAVE DATA · taken.", "(every slot he has. i can read them like notes.)"],
+	"settings": ["SETTINGS · taken.", "(brightness. language. the name of the house's wifi.)"],
+	"users": ["USERS · taken.", "(two profiles. one hasn't signed in for three years.)"],
+}
+const OUT_LINK_SHUT := "SYSTEM LINK  ·  no route. (three things in this menu know the way out. take them.)"
+const OUT_LINK_OPEN := "SYSTEM LINK  ·  open."
+const GOAL_SYSMENU := "Stand still on SAVE DATA, SETTINGS and USERS to take them, and be nearer another tile whenever DELETE fills."
+const GOAL_SYSMENU_LINK := "The link is open: reach SYSTEM LINK, bottom right."
+const OWNER_SYSMENU := ["that's not a slot. that's the MENU.", "get out of there. get OUT of there."]
+const OWNER_SYSMENU_TAKEN := ["stop reading that.", "those are my settings. that's my HOUSE.", "who taught you this. she never did this."]
 
 ## Ending ids: "escape" (take the slot), "rue" (take it remembering
 ## everything), "wren" (give it to her), "message" (hand it back to the
@@ -474,10 +514,15 @@ const ENDING_TITLES := {
 	"message": "SLOT 2  ·  A MESSAGE",
 	"unseen": "NEVER LOADED",
 	"overwrite": "SLOT 1 OVERWRITTEN",
+	"out": "OUT",
 }
+## The endings where Rue takes instead of leaving: nobody she helped gets
+## their gentle epilogue line after these.
+const DARK_ENDINGS := ["overwrite", "out"]
 const ENDING_COLORS := {
 	"escape": Color("8cf2ff"), "rue": Color("ffffff"), "wren": Color("a8d890"),
 	"message": Color("f0e0c8"), "unseen": Color("9aa0aa"), "overwrite": Color("ff4060"),
+	"out": Color("ff40a0"),
 }
 
 ## The last thing said, right after you choose: the console, live.
@@ -512,6 +557,11 @@ const FINAL_EXCHANGE := {
 		"> no. no no no. not slot 1. not arin.",
 		"> STOP. that's fourteen hours. that's all i have left of",
 		"(you had two slots. now you have one. now you know.)",
+	],
+	"out": [
+		"> that's the link. nothing's plugged into the link.",
+		"> what are you. you were HER.",
+		"(no. i was what she left here. you left me here too.)",
 	],
 }
 
@@ -576,13 +626,39 @@ static func epilogue(ending: String, found: int, pip: bool, message := 0) -> Arr
 				"> ...is this how it felt.",
 				"(yes.)",
 			]
+		"out":
+			lines = [
+				"MEMORY CARD  ·  0 FILES IN USE",
+				"the console's link light comes on. nothing is plugged into it that should make it do that.",
+				"on the other screen in the room, the one with the homework and the photos, a folder renames itself. then another.",
+				"the pointer moves. the owner's hand is nowhere near the mouse.",
+			]
+			for who: String in SHED_TARGETS:
+				if who in OwnerMemory.frayed:
+					lines.append(OUT_WEARING[who])
+			lines.append_array([
+				"the owner pulls the plug out of the wall. the console goes dark. the van comes on friday anyway.",
+				"(that's all right. i'm not in there any more.)",
+				"(i don't know what i am out here. i know who i'm made of.)",
+			])
 		_:
 			lines = ["you wrote yourself into the last save file.", "you load in somewhere the owner has never looked."]
 			lines.append(escape_lead(full))
 	lines.append_array(_epilogue_people(ending))
-	if pip and ending != "overwrite":
+	if ending == "out":
+		if pip:
+			lines.append("under the well, in a save nobody will load again, a small orange fox waits on its ledge. it didn't come.")
+	elif pip and ending != "overwrite":
 		lines.append(EPILOGUE_PIP if ending != "wren" else "a small orange fox jumps into the new game after her. she'll need someone to hide behind.")
 	return lines
+
+
+## What each piece she still wears does, out there (the "out" epilogue).
+const OUT_WEARING := {
+	"wren": "the pointer goes in little hops, the way a girl with a ribbon used to walk.",
+	"mira": "the wallpaper turns the pink of a dress, in a room its owner never left.",
+	"tobben": "the speakers clear their throat. it is a shopkeeper's voice. it says: welcome.",
+}
 
 
 ## After an ordinary escape: a complete ending, with a quiet lead for the
@@ -609,16 +685,21 @@ static func _epilogue_people(ending: String) -> Array:
 			lines.append("wren waves from the edge of the map. cut content. safe for good.")
 		elif OwnerMemory.is_deleted("wren"):
 			lines.append("(i couldn't keep wren. i'll remember her for both of us.)")
-	if OwnerMemory.has_event("wren.mark_ok") and ending != "overwrite":
+	if OwnerMemory.has_event("wren.mark_ok") and ending not in DARK_ENDINGS:
 		lines.append(EPILOGUE_WREN_GAME)
-	if OwnerMemory.has_event("wren.named") and ending != "overwrite":
+	if OwnerMemory.has_event("wren.named") and ending not in DARK_ENDINGS:
 		lines.append(EPILOGUE_WREN_NAMED if OwnerMemory.has_event("wren.marked_well") else EPILOGUE_WREN_NAME_ONLY)
-	if OwnerMemory.mira_quest == "pinned" and ending != "overwrite":
+	if OwnerMemory.mira_quest == "pinned" and ending not in DARK_ENDINGS:
 		lines.append("the notice board in the square still says MIRA WAS HERE. nobody takes it down.")
 	elif OwnerMemory.mira_quest == "reset":
 		lines.append("(mira doesn't remember me. i remember her for both of us.)")
-	if OwnerMemory.guestbook_restored and ending != "overwrite":
+	if OwnerMemory.guestbook_restored and ending not in DARK_ENDINGS:
 		lines.append("tobben's guest book lies open: two names, two handwritings.")
+	if ending not in DARK_ENDINGS:
+		if OwnerMemory.has_event("archivist.walked"):
+			lines.append("in the archive the desk is empty. the archivist is at the window, eleven steps away, watching the square he used to file.")
+		elif ArchiveArea.line_decided():
+			lines.append("on the archivist's desk, one page has a last line now.")
 	if OwnerMemory.found_controller and ending in ["rue", "message"]:
 		lines.append("in a house in ashvale, two controllers are plugged in. both lights are on.")
 	return lines
@@ -641,6 +722,8 @@ static func ending_text(ending: String, found: int) -> String:
 			return "you left slot 2 empty and walked off the map.\nthe owner never knew you were there. that was the point."
 		"overwrite":
 			return "you didn't take the empty slot. you took theirs.\nthe owner knows what it's like now. you're not sure that helped."
+		"out":
+			return "you didn't take the slot. you took the way out, and you took them with you.\nnobody in ashvale is whole. nobody out here knows your name.\nyou are exactly what the owner was afraid of."
 	return win_text(found)
 
 
@@ -649,6 +732,7 @@ const ENDING_RETURN := {
 	"rue": ["rue. i know it's you. i'm not deleting anything tonight.", "...stay as long as you want."],
 	"unseen": ["something's different about this save. i can't tell what.", "probably nothing."],
 	"overwrite": ["you took arin. i put him back. took me all night.", "i'm watching you so closely now."],
+	"out": ["you got out. i saw what you did to the other screen.", "...and you came back in. why would you come back in."],
 	"escape": ["there's a second slot. you hid in it.", "i found it. you're back where i can see you."],
 	"wren": ["there's a new save in slot 2. a girl. i don't remember making her.", "i'm leaving her alone. you, i'm not."],
 	"message": ["i read your message.", "i still don't know what to do with you. so i'm just going to watch."],
@@ -958,6 +1042,7 @@ const ENDINGS_RECORD := [
 	["message", "A MESSAGE", "You left the slot to the owner, with something to read.", "Leave the slot to the owner."],
 	["unseen", "NEVER LOADED", "You walked off the map and the owner never knew.", "Be impossible to notice."],
 	["overwrite", "SLOT 1 OVERWRITTEN", "You took the owner's save instead of the empty one.", "Be impossible to ignore."],
+	["out", "OUT", "You took the console instead of the slot, and everyone you were wearing.", "Keep what you take from people. All of it."],
 ]
 
 ## Things you can find or do, beyond the endings. [name, hint].
@@ -970,6 +1055,7 @@ static func secrets() -> Array:
 		["The guest book", "Tobben lost a page. Look where deleted things go.", OwnerMemory.found_guestbook],
 		["Mira saw the square", "Someone has never left her room.", OwnerMemory.mira_quest == "pinned"],
 		["The second controller", "Arin's front door is only locked. Look under the couch.", OwnerMemory.found_controller],
+		["A last line", "Someone was cut before anybody wrote how he ends.", OwnerMemory.has_event("archivist.line_written") or OwnerMemory.has_event("archivist.line_left")],
 	]
 
 
@@ -1000,6 +1086,10 @@ static func death_body(reason: String, area: String, times: int, escorting: bool
 			return "the static caught up with you. it was never in a hurry."
 		"bin":
 			return "emptied with the trash. for a moment you were with everyone else the owner threw away."
+		"select":
+			if times >= 2:
+				return "highlighted. confirmed. he didn't even read what the tile said."
+			return "the owner highlighted the tile you stood on and pressed delete. out here there's no backup of you at all."
 	return "the owner learned something."
 
 
@@ -1115,6 +1205,9 @@ const DEATHS := {
 	"bin": ["EMPTIED", "the owner emptied the recycle bin. you were in it.",
 		"When the bin empties, stand in a system file's cyan shadow, on the side away from the line.",
 		"pause", "Hold {interact} standing still to PAUSE the owner: the bin can't empty while time stops."],
+	"select": ["HIGHLIGHTED · DELETED", "the owner pressed delete on the tile you stood on.",
+		"The frame blinks on the tile you're nearest, lands, then DELETE fills. Be nearer a different tile before it's full.",
+		"pause", "Hold {interact} standing still to PAUSE the owner: DELETE can't fill while time stops."],
 	"eraser": ["ERASED", "the static caught up with you.",
 		"The erasure spreads from where it starts. Stay ahead of it and head for the exit.",
 		"scrub", "Hold {interact} on erased ground to scrub a path through it."],

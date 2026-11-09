@@ -54,6 +54,9 @@ var _led_this_stop := false
 var _afraid := 0.0
 
 
+## How far behind Pip stays once Rue is made of other people (Story.CONSUMED_TONE).
+const TONE_DISTANCE := 38.0
+
 func greeting() -> bool:
 	return _greet > 0.0
 
@@ -120,6 +123,8 @@ func _process(delta: float) -> void:
 func _follow(delta: float) -> void:
 	var p: Vector2 = world.player.global_position
 	var want := p + Vector2(-12.0 * _facing, 6.0)
+	if OwnerMemory.consumed >= Story.CONSUMED_TONE:
+		want = p + Vector2(-TONE_DISTANCE * _facing, 12.0)  # it follows from where it can run
 	_since_arrival += delta
 	_still = _still + delta if world.player.velocity.length() < 5.0 else 0.0
 	if _still == 0.0:

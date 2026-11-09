@@ -963,7 +963,8 @@ func change_area(id: String, arrival: String) -> void:
 	director.on_area_entered(area, first)
 	_visited[id] = true
 	if new_place:
-		voice({"square": "square_first", "archive": "archive_first", "edge": "edge_first", "oob": "oob_first", "bin": "bin_first", "house": "house_first", "workshop": "workshop_first"}.get(id, ""))
+		voice({"square": "square_first", "archive": "archive_first", "edge": "edge_first", "oob": "oob_first", "bin": "bin_first", "house": "house_first", "workshop": "workshop_first",
+			"cutroom": "cutroom_first", "sysmenu": "sysmenu_first"}.get(id, ""))
 	elif first and Story.VOICE_BACK.has(id):
 		hud.say(Story.VOICE_BACK[id], "self")
 	await hud.fade(false, 0.3 if passage else 0.16).finished
@@ -1008,6 +1009,8 @@ func _make_area(id: String) -> Area:
 		"bin": return RecycleBin.new()
 		"house": return ArinsHouse.new()
 		"workshop": return LanternWorkshop.new()
+		"cutroom": return CutRoom.new()
+		"sysmenu": return SystemMenu.new()
 	push_error("unknown area %s" % id)
 	return VillageSquare.new()
 
@@ -1118,7 +1121,7 @@ func _chapter_check() -> bool:
 		if k not in OwnerMemory.acts_seen:
 			OwnerMemory.acts_seen.append(k)
 	OwnerMemory.save_memory()
-	hud.show_act("CHAPTER " + ["I", "II", "III", "IV", "V"][n], str(Story.CHAPTERS[n][1]), area.display_name)
+	hud.show_act("CHAPTER " + ["I", "II", "III", "IV", "V", "VI"][n], str(Story.CHAPTERS[n][1]), area.display_name)
 	return true
 
 
@@ -1191,7 +1194,8 @@ func _update_objective() -> void:
 	_goal_check = 0.5  # goals change on events, not every frame
 	# The goal, and under it the quiet truth-route hint (Progression), if any.
 	var goal := current_goal().get_slice("\n", 0)
-	var hint := Progression.goal_hint()
+	# (The truth-route hint points back into the save: not out here.)
+	var hint := Progression.goal_hint() if area.area_id != "sysmenu" else ""
 	if goal + hint != _shown_goal and not hud.is_dialogue_open() and not hud.is_cinematic() and not hud.is_choosing():
 		_shown_goal = goal + hint
 		hud.show_objective(goal, hint)
@@ -1201,7 +1205,7 @@ func current_goal() -> String:
 	# The mission (Quests): its title, then what to do, survival first where
 	# a place can kill her.
 	var id := area.area_id if area else ""
-	var edge_goal: String = area.goal_text() if id == "edge" and area.has_method("goal_text") else ""
+	var edge_goal: String = area.goal_text() if area and area.has_method("goal_text") else ""
 	var goal := Quests.goal(id, edge_goal, flags.get("pointer", false))
 	if id == "square" and not OwnerMemory.found_pip:
 		goal += " The well looks deeper than it should."
@@ -2048,6 +2052,10 @@ func reach_slot2() -> void:
 	if is_reckless_run():
 		options.append(Story.SLOT2_OVERWRITE)
 		ids.append("overwrite")
+	# The console, for a Rue made of what she kept (never one switch).
+	if out_offered():
+		options.append(Story.SLOT2_OUT)
+		ids.append("out")
 	# Everything you've done, all at once, before you choose.
 	await hud.cinematic("", Story.slot2_recap(escort_id() == "wren"), Hud.OWNER_COLOR, 0.8, "slot2.recap", CharacterArt.rue("determined", player.palette()))
 	if not is_inside_tree():
@@ -2060,11 +2068,43 @@ func reach_slot2() -> void:
 		message = await hud.choose(Story.MESSAGE_QUESTION, Story.messages())
 		if not is_inside_tree() or message < 0:
 			return
+	if ids[pick] == "out":
+		_leave_for_console()
+		return
 	await _slot2_press()
 	if not is_inside_tree():
 		return
 	_cutscene = false
 	win(ids[pick], message)
+
+
+## Slot 2 offers the console only to a Rue who knows what she is and has
+## kept enough of other people (Story.CONSUMED_OUT).
+func out_offered() -> bool:
+	return OwnerMemory.knows_truth and OwnerMemory.consumed >= Story.CONSUMED_OUT
+
+
+## She leaves the slot empty and steps through it into the system menu:
+## not an ending yet (SystemMenu decides that, or lets her turn back).
+func _leave_for_console() -> void:
+	_cutscene = false
+	player.frozen = false
+	director.paused = false
+	area.set_owner_paused(false)
+	if escort:
+		lose_escort_quietly()
+	fx.spike(0.7 * Settings.flash_scale(), 0.8)
+	Sfx.play("unload", -2.0, 0.7, 0.0)
+	change_area("sysmenu", "slot")
+
+
+## Whoever walks with her can't come where she is going: they go home,
+## unharmed (nothing is recorded against them).
+func lose_escort_quietly() -> void:
+	if escort and is_instance_valid(escort):
+		hud.say(Story.ESCORT_CUT % escort.npc_id, "self")
+	escort = null
+	_crumbs.clear()
 
 
 ## Her press at Slot 2. Until she knows what she is, it is the girl's
@@ -2129,7 +2169,7 @@ func win(chosen := "escape", message := 0) -> void:
 	# The theme, as far as you remember it: complete only in the true ending.
 	var theme := AudioStreamPlayer.new()
 	theme.bus = "Memory"
-	var variant: String = {"overwrite": "invert", "unseen": "reverse"}.get(chosen, "normal")
+	var variant: String = {"overwrite": "invert", "out": "invert", "unseen": "reverse"}.get(chosen, "normal")
 	theme.stream = MusicBox.stream(Story.theme_level(chosen, found), variant)
 	theme.volume_db = -30.0
 	add_child(theme)
@@ -2175,6 +2215,15 @@ func _ending_visuals(chosen: String) -> void:
 			fx.wash(Color(0.25, 0.26, 0.3), 0.7, 3.0)
 			create_tween().tween_property(player, "modulate:a", 0.0, 2.5)
 			Sfx.play("unload", -4.0, 0.6, 0.0)
+		"out":
+			# The picture tears sideways and goes the wrong pink: not his red.
+			fx.wash(Color("ff40a0"), 0.75 * flash, 2.0)
+			fx.spike(0.9 * flash, 1.6)
+			fx.noise(1.0, 1.8)
+			fx.shake(4.0 * flash)
+			create_tween().tween_property(player, "modulate:a", 0.0, 1.6)
+			Sfx.play("unload", 0.0, 0.5, 0.0)
+			Sfx.play("glitch_learn", -4.0, 0.6, 0.0)
 		"overwrite":
 			# Red, loud, wrong.
 			fx.wash(Color("ff2040"), 0.8 * flash, 1.6)
@@ -2218,7 +2267,7 @@ func _quit(to_title: bool = false) -> void:
 ## older suspends are dropped and the run starts in Arin's room.
 const SUSPEND_VERSION := 1
 ## Where a suspend can resume (the Edge is the finale: never there).
-const SUSPEND_AREAS := ["room", "square", "archive", "oob", "bin", "house", "workshop"]
+const SUSPEND_AREAS := ["room", "square", "archive", "oob", "bin", "house", "workshop", "cutroom"]
 const SUSPEND_WAKE := "(you came back. i stayed right here.)"
 ## This session resumed a suspended run.
 var woke_from_suspend := false

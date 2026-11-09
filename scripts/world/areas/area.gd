@@ -512,6 +512,8 @@ func on_arrival(_first: bool) -> Array:
 	if world == null or world.director.awareness >= OwnerDirector.HUNT:
 		return reacted
 	var delay := 0.25
+	# A Rue made of other people (Story.CONSUMED_TONE): the save flinches.
+	var flinch := OwnerMemory.consumed >= Story.CONSUMED_TONE
 	for r in arrival_people():
 		var who: Npc = r[0]
 		if who == null or not is_instance_valid(who) or who == world.escort or not OwnerMemory.has_met(str(r[1])):
@@ -519,11 +521,18 @@ func on_arrival(_first: bool) -> Array:
 		if who.state != Npc.State.NORMAL:
 			continue
 		reacted.append(r[1])
+		if flinch:
+			r[2] = "!"  # they don't look up at her any more: they start
 		# A method of this area, not a lambda: if Rue leaves before the
 		# timer fires, the freed area's connection goes with it (a lambda
 		# capturing `who` was called with its captures already freed).
 		get_tree().create_timer(delay).timeout.connect(_arrival_emote.bind(who, str(r[2])))
 		delay += 0.35
+	if flinch and not reacted.is_empty() and not world.flags.get("tone_said", false):
+		world.flags["tone_said"] = true
+		world.hud.say(Story.TONE_SELF, "self")
+		if world.pip:
+			world.hud.say(Story.TONE_PIP, "self")
 	return reacted
 
 

@@ -303,6 +303,14 @@ func _intro(previous_exit: String) -> void:
 	var husk := OwnerMemory.last_run_husk()
 	if husk != "":
 		say(Story.OWNER_HUSK if husk == "room" else Story.OWNER_HUSK_ELSEWHERE)
+	if OwnerMemory.consumed >= Story.CONSUMED_TONE:
+		say(Story.TONE_OWNER)
+	# What she leaned on last run, he has patched for this one (said once,
+	# here, and on the prompt every time it's offered: Glitch.is_patched).
+	if OwnerMemory.patched_glitch != "":
+		var pid := OwnerMemory.patched_glitch
+		say(Glitch.OWNER_PATCHED % str(Glitch.DEFS[pid].name))
+		hud.say("%s  ·  %s costs +%d this session. Anything else you use moves the patch." % [Glitch.PATCH_TAG, Glitch.DEFS[pid].name, int(Glitch.cost(pid))], "system")
 	# The owner starts to recognise who you are.
 	var known := 0
 	for n in Story.OWNER_RECOGNITION:

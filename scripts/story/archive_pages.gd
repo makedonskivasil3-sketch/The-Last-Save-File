@@ -23,10 +23,13 @@ const SECTION_LABEL := {"people": "PEOPLE", "memories": "MEMORIES", "documents":
 
 const NAMES := {"mira": "MIRA", "wren": "WREN", "tobben": "TOBBEN", "archivist": "THE ARCHIVIST", "pip": "PIP"}
 const PLACE_NAMES := {"room": "Arin's room", "square": "Ashvale square", "oob": "Out of bounds, under the well",
-	"archive": "The Archive", "bin": "The Recycle Bin", "house": "Arin's house", "edge": "The Edge", "workshop": "Lantern workshop"}
+	"archive": "The Archive", "bin": "The Recycle Bin", "house": "Arin's house", "edge": "The Edge", "workshop": "Lantern workshop",
+	"cutroom": "The cut room", "sysmenu": "The system menu"}
 ## What each place is, once Rue has been there (no spoilers of what's beyond).
 const PLACE_NOTES := {
 	"workshop": "Under the Archive: spare festival lanterns, a service light, and a hatch down to the well.",
+	"cutroom": "Behind the Archive's untextured door: a room nobody finished. What stands in it has no behaviour of its own, so it borrows yours.",
+	"sysmenu": "Not in the save at all: the console's menu. The owner selects by tile out here, and deletes what he selects.",
 	"room": "Where you wake. Mira lives here. The owner watches this room most.",
 	"square": "The village. Arin walks a loop. Wren stands by the crates; Tobben keeps the stall. The well is in the middle.",
 	"oob": "Under the well, where nothing is saved. The floor comes and goes. The owner can barely see down here.",

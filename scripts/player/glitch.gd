@@ -81,14 +81,40 @@ static func unlocked_by(count: int) -> String:
 	return ""
 
 
+## The owner adapts (the expansion): the glitch Rue leaned on most last
+## session is patched for this one. It still works; it costs more.
+const PATCH_FACTOR := 1.5
+## ...and Rue adapts back: a different glitch fired within CHAIN_WINDOW
+## seconds of the last one rides the same twitch in the save and costs
+## CHAIN_FACTOR as much. The same glitch twice is never a chain.
+const CHAIN_WINDOW := 3.0
+const CHAIN_FACTOR := 0.5
+const OWNER_PATCHED := "you like %s. i patched it. it'll cost you now."
+const PATCH_TAG := "PATCHED"
+const CHAIN_TAG := "CHAIN"
+
+
+## What `id` costs this session, before any chain (the owner's patch is in).
 static func cost(id: String) -> float:
-	return 0.0 if id == "shed" else float(DEFS[id].cost)
+	if id == "shed":
+		return 0.0
+	var base := float(DEFS[id].cost)
+	return ceilf(base * PATCH_FACTOR) if is_patched(id) else base
+
+
+static func is_patched(id: String) -> bool:
+	return id != "" and OwnerMemory.patched_glitch == id
+
+
+## The price after a chain: half, never under 1.
+static func chained(amount: float) -> float:
+	return maxf(1.0, floorf(amount * CHAIN_FACTOR))
 
 
 static func label(id: String) -> String:
 	if id == "shed":
 		return SHED.name
-	return "%s +%d" % [DEFS[id].name, int(DEFS[id].cost)]
+	return "%s +%d" % [DEFS[id].name, int(cost(id))]
 
 
 static func hold_time(id: String) -> float:

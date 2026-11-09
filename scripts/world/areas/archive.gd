@@ -20,7 +20,15 @@ const AREA_NAMES := {"room": "Arin's room", "square": "the square", "archive": "
 const FLOOR := Color("221c22")
 const SHELF := Color("4a3428")
 
+## The untextured door in the north-west corner: the room he was cut from
+## (CutRoom). There once Rue has met him; never locked, only unfinished.
+const CUT_DOOR_POS := Vector2(113, 54)
+## Where he stands once he has a reason to leave the desk (his arc's last
+## beat): at the high window, eleven steps away.
+const WINDOW_SPOT := Vector2(320, 92)
+
 var archivist: Npc
+var cut_door: CutDoor
 
 
 func _init() -> void:
@@ -31,7 +39,8 @@ func _init() -> void:
 	# last threshold reached). The one place to catch your breath.
 	awareness_rate = -0.6
 	tint = Color(0.9, 0.88, 1.0)
-	entries = {"west": Vector2(118, 180), "east": Vector2(522, 180), "workshop": Vector2(450, 266)}
+	entries = {"west": Vector2(118, 180), "east": Vector2(522, 180), "workshop": Vector2(450, 266), "cutroom": CUT_DOOR_POS + Vector2(4, 30)}
+	entry_facings = {"cutroom": Vector2.DOWN}
 
 
 func build() -> void:
@@ -57,7 +66,7 @@ func build() -> void:
 	add_sign(Vector2(bounds.end.x - 40, EAST_GAP.x - 10), "RECYCLE BIN", Vector2.RIGHT)
 	add_exit(Rect2(430, bounds.end.y, 40, 8), "workshop", "stairs")
 	add_sign(Vector2(450, 252), "LANTERN WORKSHOP", Vector2.DOWN)
-	archivist = add_npc("archivist", Vector2(320, 192))
+	archivist = add_npc("archivist", WINDOW_SPOT if archivist_at_window() else Vector2(320, 192))
 	archivist.display_name = "THE ARCHIVIST"
 	archivist.name_color = Color("8cf2ff")
 	archivist.dress_color = Color("3a4a6a")
@@ -88,7 +97,24 @@ func build() -> void:
 		var started := add_readable(NEW_FILE_TITLE, Vector2(DESK.position.x + 26, DESK.position.y + 6), Readable.Look.NONE,
 			func() -> Array: return NEW_FILE_LINES.duplicate())
 		started.prompt = "look"
+	cut_door = CutDoor.new()
+	cut_door.position = CUT_DOOR_POS
+	cut_door.object_name = "A DOOR WITH NO TEXTURE"
+	cut_door.prompt = "go through"
+	cut_door.arrival = "door"
+	cut_door.target_area = "cutroom" if OwnerMemory.met_archivist else ""
+	cut_door.taken.connect(_through_cut_door)
+	add_child(cut_door)
+	interactables.append(cut_door)
+	if cut_door.target_area != "":
+		add_light(CUT_DOOR_POS + Vector2(0, 6), Color(1.0, 0.3, 0.9), 0.35, 40.0)
 	world.conversation_completed.connect(_on_completed)
+
+
+func _through_cut_door(p: Passage) -> void:
+	if "cutroom" not in OwnerMemory.places:
+		world.hud.say(CutRoom.DOOR_SELF, "self")
+	world.change_area(p.target_area, p.arrival)
 
 
 func guide_point() -> Vector2:
@@ -148,7 +174,7 @@ static func _archivist_remembers() -> String:
 ## Every line the Archivist can say that is the same in every run, by voice
 ## id stem (VoiceManifest). Lines with run counts in them stay text only.
 static func voice_lines() -> Dictionary:
-	return {"npc.archivist": ARCHIVIST_POINTER + ARCHIVIST_FIRST + ARCHIVIST_TOPICS + [ARCHIVIST_RESUMED_OPEN, ARCHIVIST_RESUMED_POINTER, ARCHIVIST_BACK, ARCHIVIST_AGAIN, ARCHIVIST_NO_PIECES, ARCHIVIST_COLOURS, _archivist_remembers(),
+	return {"npc.archivist": ARCHIVIST_POINTER + ARCHIVIST_FIRST + ARCHIVIST_TOPICS + ARCHIVIST_CUT_ROOM + ARCHIVIST_PAGE + ARCHIVIST_PAGE_AGAIN + ARCHIVIST_WALKED + [ARCHIVIST_OWN_LINE, ARCHIVIST_KEPT_LINE, LINE_WRITTEN_HIM, LINE_LEFT_HIM] + [ARCHIVIST_RESUMED_OPEN, ARCHIVIST_RESUMED_POINTER, ARCHIVIST_BACK, ARCHIVIST_AGAIN, ARCHIVIST_NO_PIECES, ARCHIVIST_COLOURS, _archivist_remembers(),
 		Story.ARCHIVIST_FILE_HINT, Story.ARCHIVIST_KNOWS, Story.ARCHIVIST_PIECE_BACK, Story.ARCHIVIST_NOTHING_TO_TAKE] + Story.ARCHIVIST_SHED_FIRST}
 
 
@@ -162,6 +188,9 @@ func _archivist_lines() -> Dictionary:
 	var after: Array = []
 	var commit: Array = []
 	_topic_after = -1
+	var arc := _arc_lines()
+	if not arc.is_empty():
+		return arc
 	var lines: Array = _archivist_core(commit)
 	if _topic_after >= 0:
 		# A topic is its own short exchange.
@@ -180,7 +209,92 @@ func _archivist_lines() -> Dictionary:
 	elif "archivist_back" not in OwnerMemory.shed_said and OwnerMemory.sheds > 0 and OwnerMemory.frayed.size() < OwnerMemory.sheds:
 		after.append(_said.bind("archivist_back"))
 		lines.append(Story.ARCHIVIST_PIECE_BACK)
+	# She has been through his door and not found the page yet: said once.
+	if "cutroom" in OwnerMemory.places and not CutRoom.page_found() and "archivist.cut_room" not in OwnerMemory.shed_said:
+		after.append(_said.bind("archivist.cut_room"))
+		lines.append_array(ARCHIVIST_CUT_ROOM)
 	return {"lines": lines, "id": "", "commit": commit, "after": after}
+
+
+# --- his own story: a last line (docs/production/EXPANSION_2026-11-09.md §3) ----
+
+const ARCHIVIST_CUT_ROOM := [
+	"You went through my door. The one nobody textured.",
+	"That's the room I was cut from. I've never been in. Nobody wrote me a reason to leave this desk.",
+	"There was a page about me in there, once. How I was meant to end. If you find it, I'd like to read it.",
+]
+const ARCHIVIST_PAGE := [
+	"That's my page. You went in there for my page.",
+	"'Talks too much.' Well. Yes.",
+	"'Last line:' ...and then nothing. I always thought it was filed somewhere I hadn't looked.",
+	"I've kept every record in this game, and I'm the one nobody finished.",
+]
+const ARCHIVIST_PAGE_AGAIN := ["It's still blank. The line. I keep reading it as if it might have filled in."]
+const LINE_ASK := "The Archivist's last line is blank."
+const LINE_CHOICES := ["Write him one", "Leave it for him to write"]
+const LINE_WRITTEN_SELF := "(small, under the rule: \"you can stop keeping it. someone read it.\")"
+const LINE_WRITTEN_HIM := "...'Someone read it.' I'm filing that under PEOPLE."
+const LINE_LEFT_SELF := "(he left my page blank for me. i'm leaving his for him.)"
+const LINE_LEFT_HIM := "Then I had better think of something worth saying. I have time. I've only ever had time."
+const ARCHIVIST_WALKED := [
+	"Don't look so surprised. Eleven steps. I counted.",
+	"Nobody wrote me a reason to leave the desk. You brought me one.",
+	"You can see the square from here. I've filed that square for years and never once looked at it.",
+]
+const ARCHIVIST_OWN_LINE := "I wrote it, by the way. My last line. 'Come back and tell me how it ended.' It only works if somebody comes back. I thought that was clever."
+const ARCHIVIST_KEPT_LINE := "'Someone read it.' I keep it on top of the pile."
+
+
+## Whether Rue has settled his last line (either way).
+static func line_decided() -> bool:
+	return OwnerMemory.has_event("archivist.line_written") or OwnerMemory.has_event("archivist.line_left")
+
+
+## He is at the window from the session after his line was settled.
+static func archivist_at_window() -> bool:
+	if OwnerMemory.has_event("archivist.walked"):
+		return true
+	var id := "archivist.line_written" if OwnerMemory.has_event("archivist.line_written") else "archivist.line_left"
+	return line_decided() and OwnerMemory.event_session(id) < OwnerMemory.sessions
+
+
+## His arc's own conversations, each ahead of his usual lines while it is
+## the thing between them ({} when it isn't). The pointer always comes
+## first: a first meeting is never replaced.
+func _arc_lines() -> Dictionary:
+	if not world.flags.get("pointer", false) or not Relationships.has("archivist.introduced"):
+		return {}
+	if CutRoom.page_found() and not line_decided():
+		var first := not Relationships.has("archivist.page_read")
+		_line_pending = true
+		return {"lines": ARCHIVIST_PAGE.duplicate() if first else ARCHIVIST_PAGE_AGAIN.duplicate(), "id": "", "commit": ["archivist.page_read"] if first else [], "after": []}
+	if archivist_at_window() and not Relationships.has("archivist.walked"):
+		var lines: Array = ARCHIVIST_WALKED.duplicate()
+		lines.append(ARCHIVIST_OWN_LINE if OwnerMemory.has_event("archivist.line_left") else ARCHIVIST_KEPT_LINE)
+		return {"lines": lines, "id": "", "commit": ["archivist.walked"], "after": []}
+	return {}
+
+
+## Set when the page conversation opens; the question follows once it has
+## been read to the end (_on_completed).
+var _line_pending := false
+
+
+func _ask_last_line() -> void:
+	var pick: int = await world.choose_safely(LINE_ASK, LINE_CHOICES)
+	if not is_inside_tree() or pick < 0:
+		return
+	if pick == 0:
+		OwnerMemory.commit_step(["archivist.line_written"], "archive:last_line", "The Archivist's last line", "archive",
+			["His design page ended on a blank: LAST LINE.", "I wrote one for him: \"you can stop keeping it. someone read it.\""])
+		world.hud.say(LINE_WRITTEN_SELF, "self")
+		world.hud.say(LINE_WRITTEN_HIM, "npc", "THE ARCHIVIST")
+	else:
+		OwnerMemory.commit_step(["archivist.line_left"], "archive:last_line", "The Archivist's last line", "archive",
+			["His design page ended on a blank: LAST LINE.", "I left it blank, for him. He left mine blank for me."])
+		world.hud.say(LINE_LEFT_SELF, "self")
+		world.hud.say(LINE_LEFT_HIM, "npc", "THE ARCHIVIST")
+	Sfx.play("ui_confirm")
 
 
 var _topic_after := -1
@@ -230,6 +344,9 @@ func _on_completed(node: Node) -> void:
 	if node == _file and _file_whole and not OwnerMemory.knows_truth:
 		world.reveal_truth()
 	_file_whole = false
+	if node == archivist and _line_pending and not line_decided():
+		_ask_last_line()
+	_line_pending = false
 
 
 ## What the Archivist says about the pieces of yourself you've found.

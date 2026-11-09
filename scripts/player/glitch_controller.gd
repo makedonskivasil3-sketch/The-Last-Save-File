@@ -43,6 +43,16 @@ var _probe_shape := RectangleShape2D.new()
 var _probe_params := PhysicsShapeQueryParameters2D.new()
 var _charge_label: Label
 var _t := 0.0
+## The last glitch fired, and when (seconds of this controller's clock): a
+## different one inside Glitch.CHAIN_WINDOW is a chain.
+var _last_id := ""
+var _last_at := -1000.0
+var _chain_told := false
+
+
+## Whether firing `id` now would ride the last glitch (Glitch.CHAIN_*).
+func chains(id: String) -> bool:
+	return _last_id != "" and id != _last_id and id != "shed" and _t - _last_at <= Glitch.CHAIN_WINDOW
 
 
 func _ready() -> void:
@@ -390,6 +400,14 @@ func _fire(t: Dictionary) -> void:
 ## The price: awareness, felt on the screen, the meter and in the owner's voice.
 func _pay(id: String) -> void:
 	var cost := Glitch.cost(id)
+	if chains(id):
+		cost = Glitch.chained(cost)
+		if not _chain_told:
+			_chain_told = true
+			world.hud.say("CHAIN  ·  a different glitch, straight after the last: half the price.", "system")
+	_last_id = id
+	_last_at = _t
+	OwnerMemory.note_glitch(id)
 	world.director.add_awareness(cost)
 	world.hud.glitch_cost(cost)
 	world.fx.spike(0.3 + cost * 0.02, 0.35)

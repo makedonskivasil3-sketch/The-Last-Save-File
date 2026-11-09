@@ -16,7 +16,7 @@ static func describe(t: Dictionary, world: Node) -> Dictionary:
 	var id: String = t.id
 	var out := {
 		"id": id, "title": "", "hold": Glitch.hold_time(id), "cost": 0.0, "relief": 0.0,
-		"reloads": false, "consequence": "", "available": true, "reason": "",
+		"reloads": false, "consequence": "", "available": true, "reason": "", "note": "",
 	}
 	if id == "shed":
 		var node: Variant = t.get("node")
@@ -32,6 +32,15 @@ static func describe(t: Dictionary, world: Node) -> Dictionary:
 		return out
 	out.title = str(Glitch.DEFS[id].name)
 	out.cost = Glitch.cost(id)
+	# Why the price isn't the usual one, said where the price is said.
+	var notes: Array[String] = []
+	if Glitch.is_patched(id):
+		notes.append(Glitch.PATCH_TAG)
+	var controller: Variant = world.get("glitch")
+	if controller is GlitchController and (controller as GlitchController).chains(id):
+		out.cost = Glitch.chained(out.cost)
+		notes.append(Glitch.CHAIN_TAG)
+	out.note = "  ·  ".join(notes)
 	out.reloads = world.owner_moves.next_glitch_reloads()
 	return out
 
@@ -43,6 +52,8 @@ static func prompt(p: Dictionary, glyph: String) -> String:
 	var text := "hold [%s]  %s" % [glyph, short(p)]
 	if p.consequence != "":
 		text += "  ·  " + str(p.consequence)
+	if str(p.get("note", "")) != "":
+		text += "  ·  " + str(p.note)
 	if p.reloads:
 		text += "  ·  RELOADS"  # the owner said so; the prompt keeps saying so
 	return text
