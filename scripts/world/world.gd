@@ -2103,7 +2103,10 @@ func _leave_for_console() -> void:
 func lose_escort_quietly() -> void:
 	if escort and is_instance_valid(escort):
 		hud.say(Story.ESCORT_CUT % escort.npc_id, "self")
+		create_tween().tween_property(escort, "modulate:a", 0.0, 0.6)
+		get_tree().create_timer(0.8).timeout.connect(escort.queue_free)
 	escort = null
+	ArchivePages.escort_now = ""
 	_crumbs.clear()
 
 

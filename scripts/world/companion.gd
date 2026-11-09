@@ -57,6 +57,7 @@ var _afraid := 0.0
 ## How far behind Pip stays once Rue is made of other people (Story.CONSUMED_TONE).
 const TONE_DISTANCE := 38.0
 
+
 func greeting() -> bool:
 	return _greet > 0.0
 
