@@ -79,3 +79,43 @@ func test_system_menu() -> void:
 	w.player.global_position = SystemMenu.pad("link") + Vector2(-20, 0)
 	await wait(0.4)
 	await shot("exp_sysmenu_link")
+
+
+func test_fireworks() -> void:
+	_quiet()
+	var m := memory()
+	m.meet("tobben", "square")
+	m.guestbook_restored = true
+	var w := await start_session()
+	await go_to(w, "square", "house")
+	var a: VillageSquare = w.area
+	a.fireworks_armed = true
+	w.player.global_position = VillageSquare.WELL.get_center() + Vector2(0, 30)
+	a._fireworks_process()
+	await wait(4.0)
+	await shot("exp_fireworks")
+
+
+func test_pips_den() -> void:
+	_quiet()
+	memory().found_pip = true
+	var w := await start_session()
+	await go_to(w, "oob", "anchor")
+	w.player.global_position = OutOfBounds.PIP_DEN.get_center() + Vector2(14, 10)
+	if w.pip:
+		w.pip.arrive(OutOfBounds.PIP_DEN.get_center() + Vector2(-16, 12))
+	await wait(1.2)
+	await shot("exp_pip_den")
+
+
+func test_miras_sill() -> void:
+	_quiet()
+	var m := memory()
+	m.meet("mira", "room")
+	m.mira_quest = "pinned"
+	for e: String in ["mira.pinned", "mira.asked_beyond", "mira.keep_wick", "mira.gave_wick", "mira.keep_page", "mira.gave_page", "mira.keep_dark", "mira.gave_dark"]:
+		Relationships.add(e)
+	var w := await start_session()
+	w.player.global_position = ArinsRoom.MIRA_WINDOW + Vector2(30, 40)
+	await wait(1.0)
+	await shot("exp_mira_sill")

@@ -437,6 +437,7 @@ const EPILOGUE_TRUE := [
 ## Canon decision B: in the `rue` ending she picks a colour nobody chose for
 ## her (Player.OWN), and keeps it.
 const RUE_OWN_COLOUR := "before it loads, she picks one more thing for herself: a colour. nobody chose it for her. she wears it in her hair."
+const EPILOGUE_PIP_FREE := "a small orange fox curls up at the bottom of the screen. nobody saved it. nothing made it follow. it came anyway."
 const EPILOGUE_PIP := "a small orange fox curls up at the bottom of the screen. nobody saved it. it came anyway."
 
 
@@ -649,7 +650,7 @@ static func epilogue(ending: String, found: int, pip: bool, message := 0) -> Arr
 		if pip:
 			lines.append("under the well, in a save nobody will load again, a small orange fox waits on its ledge. it didn't come.")
 	elif pip and ending != "overwrite":
-		lines.append(EPILOGUE_PIP if ending != "wren" else "a small orange fox jumps into the new game after her. she'll need someone to hide behind.")
+		lines.append((EPILOGUE_PIP_FREE if OwnerMemory.has_event("pip.set_free") else EPILOGUE_PIP) if ending != "wren" else "a small orange fox jumps into the new game after her. she'll need someone to hide behind.")
 	return lines
 
 
@@ -1061,6 +1062,7 @@ static func secrets() -> Array:
 		["Mira saw the square", "Someone has never left her room.", OwnerMemory.mira_quest == "pinned"],
 		["The second controller", "Arin's front door is only locked. Look under the couch.", OwnerMemory.found_controller],
 		["A last line", "Someone was cut before anybody wrote how he ends.", OwnerMemory.has_event("archivist.line_written") or OwnerMemory.has_event("archivist.line_left")],
+		["The den", "The fox knows floor that nobody else does. Go back down with it.", OwnerMemory.has_event("pip.kept_following") or OwnerMemory.has_event("pip.set_free")],
 		["The windowsill", "Someone who can't leave her room would like to know what else there is.", OwnerMemory.has_event("mira.sill_full")],
 		["Three years late", "Something from the festival is still under a counter. It wants an audience.", OwnerMemory.has_event("tobben.fireworks_lit")],
 	]

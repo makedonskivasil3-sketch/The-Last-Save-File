@@ -58,7 +58,7 @@ func _draw() -> void:
 			for item in Keepsake.ORDER:
 				if Keepsake.given(item):
 					n += 1
-					Keepsake.paint(self, sill - position + Vector2(-7.0 * n, -0.5), item)
+					Keepsake.paint(self, sill - position + Vector2(-45.0 + 7.0 * n, -0.5), item)  # the sill's other end, clear of where she stands
 		"lost":
 			_cup(Vector2(-3.5, -1), false, false)
 			_upturned(Vector2(3.5, -0.5))

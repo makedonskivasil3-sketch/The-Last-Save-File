@@ -11,9 +11,9 @@ This replaces the "no new maps, endings" rule of `docs/prompts/GAMEPLAY_STORY_CO
 | Virus route | `consumed` counter, the tone shift, the console option at Slot 2, the system menu, the seventh ending **OUT** | The detuned music box; frayed people as visible parts of Rue in the menu |
 | New places | **The cut room** (Archive) and **the system menu** (past Slot 2): 10 places | Slot 1's other save states; the screenshots folder |
 | Deeper systems | The owner **patches** the glitch Rue leaned on; glitch **chains** | Hiding-place habits; named two-glitch combinations |
-| Cast arcs | **The Archivist**: his page, his last line, his walk to the window | Mira, Tobben and Pip (§6) |
+| Cast arcs | **The Archivist** (his page, his last line, his walk); **Tobben** (the fireworks); **Mira** (the windowsill); **Pip** (the trail and the den), §6 | Wren already has hers (`WREN_ARC.md`) |
 
-Counts after stage 1: 10 places, 5 memories, **7 endings** plus the purge, **8 secrets**, 10 glitch powers, 6 chapters (the sixth only on the console route).
+Counts on this branch (2026-11-10): 10 places, 5 memories, **7 endings** plus the purge, **11 secrets**, 10 glitch powers, 6 chapters (the sixth only on the console route). Every named person and the fox now has a storyline of several steps with a choice or a cost in it.
 
 Not verified by a person: nothing here has been played by a human. The cut room's puzzle is proven solvable by search, not proven enjoyable.
 
@@ -82,17 +82,21 @@ Pays off in the journal (People, Objects), the Records ("A last line", the eight
 - Saves load as before (no version bump: every new field has a default).
 - The Edge is chapter V as before; "CHAPTER VI" exists only in the system menu.
 
-## 6. Stage 2: designed, not built
+## 6. The other three arcs (built 2026-11-10)
 
-**Mira: the window.** She has never left the room; the errand takes her to the board once. Arc: after the note is pinned, she asks what is *past* the square. Rue can bring her three things from places Mira will never see (chalk dust from the well's rim, a wick end from the workshop, a blank page from the Archive). Each changes her corner and one line. Payoff: in the `message` ending the owner finds her table set for three.
+**Tobben: the fireworks.** He has kept the festival's fireworks under the counter for three years (`tobben.fireworks`, already in the game). With both names back in his guest book he offers to light them, if somebody stands by the well to watch. The question names the price before it is paid: **+25 awareness, and Arin stops to watch** for the whole twenty seconds. Saying "not now" stops him asking for that session. The show is the square's one set piece the player chooses: a sky of bursts, Wren shouting that she drew them wrong, the owner's `> ...who lit those.` and `> we never set those off. she'd gone home before the fireworks.` Kept as `tobben.fireworks_offered`, `tobben.fireworks_lit`; a secret ("Three years late"); a line in every epilogue where Rue did not take.
 
-**Tobben: the fireworks.** He still keeps the festival's fireworks under the counter (`tobben.fireworks`). Arc: he will only light them if the guest book has both names *and* someone is at the well to see. Lighting them is loud: the owner's awareness jumps to HUNT for 20 s, and every native in the square looks up. A set piece the player chooses to pay for. Payoff: a sky in the `rue` and `wren` epilogues.
+**For the author to confirm:** the owner's second line adds a small fact (the girl left the festival before the fireworks). It fits "nobody came back to set them off"; it is new.
 
-**Pip: the first shape.** Pip fell after the character, not the girl. Arc: under the well, three more ledges that only load while Pip is leading; at the last, Pip's own cut file ("fox_02 · companion · cut: no time"). Payoff: Pip's epilogue line changes from "nobody saved it" only if Rue *doesn't* try to save it in.
+**Mira: the windowsill.** Once her note is up (walked there herself or carried: her first line differs), she asks Rue to bring her something from where she can't go. Three keepsakes then lie in three places, each taken with one press: a wick end (the workshop), a blank page (the Archive), a piece of where the floor isn't (under the well). Each one given is a conversation and a thing on her sill for good; the third fills it. Kept as `mira.asked_beyond`, `mira.keep_*`, `mira.gave_*`, `mira.sill_full`; a secret ("The windowsill"); an epilogue line, and a different one in the `message` ending, where the owner stops at her window.
 
-**Two more places.** *Slot 1's save states* (the owner's earlier saves of Ashvale, one per year, each smaller: the same square with fewer people in it), reached from the Archive's SESSION LOG. *The screenshots folder* (frozen frames of the festival she can walk through; the place the fifth memory's argument happened).
+**Pip: the trail and the den.** With Pip beside her, there is floor under the well that is not there otherwise: two streaming pieces below Pip's ledge (the same clock, warning and fall as every other chunk) down to **the den where it waited**. In it, Pip's own record: `STATE: following. TARGET: rue. TARGET LOST: three years.` The field can be written. *Leave it: following* ("i'm not rewriting my fox"), or *Set it: free*, after which Pip comes anyway and its epilogue line gains "nothing made it follow". Kept as `pip.trail`, `pip.record`, `pip.kept_following` or `pip.set_free`; a secret ("The den").
 
-**Systems.** Hiding-place habits (the owner checks the spot she used most last session first, and says so); named combinations (FREEZE then PHASE: pass *through* Arin).
+## 6b. Still designed, not built
+
+**Two more places.** *Slot 1's save states* (the owner's earlier saves of Ashvale, one per year, each smaller: the same square with fewer people in it), reached from the Archive's SESSION LOG. *The screenshots folder* (frozen frames of the festival she can walk through).
+
+**Systems.** Hiding-place habits (the owner checks the spot she used most last session first, and says so); named combinations (FREEZE then PHASE: pass *through* Arin). The detuned music box for the tone shift.
 
 ## 7. Release plan
 
@@ -100,4 +104,4 @@ The December date is withdrawn by the author's decision. The alternative already
 
 ## 8. Tests added
 
-`tests/test_owner_adapts.gd` (patch, chain), `tests/test_out_ending.gd` (the counter, the offer, the frame's rule, the shields, the files, turning back, the ending, all seven endings complete, the tone shift), `tests/test_cut_room.gd` (the room is solvable and not by walking straight, the mirror rule, tracks and notches, the door, plates and locker, the page, both choices, the walk a session later, the epilogue).
+`tests/test_owner_adapts.gd` (patch, chain), `tests/test_out_ending.gd` (the counter, the offer, the frame's rule, the shields, the files, turning back, the ending, all seven endings complete, the tone shift), `tests/test_cast_arcs.gd` (Tobben's offer, the price, the show, Arin held; Mira's ask in both wordings, keepsakes present only after the ask and on reachable floor, each gift, the full sill; Pip's trail as floor only with Pip, its connection and timing, both answers to the record), `tests/test_cut_room.gd` (the room is solvable and not by walking straight, the mirror rule, tracks and notches, the door, plates and locker, the page, both choices, the walk a session later, the epilogue).

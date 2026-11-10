@@ -10,13 +10,14 @@
 - The author reopened the scope and withdrew the 10 December date (decision recorded in that document).
 - Built with tests: the cut room and the Archivist's four-beat arc; the owner's patch and glitch chains;
   the `consumed` counter, the tone shift, the console option at Slot 2, the system menu and the
-  seventh ending, OUT. Ten places, seven endings, eight secrets, six chapters.
+  seventh ending, OUT; and (2026-11-10) Tobben's fireworks, Mira's windowsill and Pip's den.
+  Ten places, seven endings, eleven secrets, six chapters.
 - Verification on this machine is recorded in the branch's last commit message and the pull request,
   not here: this page states only what was run.
 - **Not verified:** no person has played any of it. The cut room is proven solvable by search, not
   proven enjoyable; the system menu's timings are designed to the 0.6 s fairness floor, not tuned.
-  No bot route reaches OUT or solves the cut room. Mira's, Tobben's and Pip's arcs and two further
-  places are designed, not built.
+  No bot route reaches OUT, solves the cut room or plays any of the new arcs. Two further places
+  and three systems are designed, not built.
 
 ## Main: touch interaction and opening reliability (2026-11-06)
 

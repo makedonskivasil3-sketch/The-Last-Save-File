@@ -169,3 +169,81 @@ func test_each_one_given_goes_on_the_sill_and_three_fill_it() -> void:
 	check(Story.epilogue("escape", 0, false).any(func(l: String) -> bool: return "windowsill" in l), "the epilogue shows her sill")
 	check(Story.epilogue("message", 0, false).any(func(l: String) -> bool: return "he never put in the game" in l), "and the owner sees it, in the message ending")
 	check(not Story.epilogue("out", 0, false).any(func(l: String) -> bool: return "sill" in l), "never in an ending where Rue took")
+
+
+# --- Pip: the den ------------------------------------------------------------------
+
+func _with_pip() -> Node:
+	memory().found_pip = true
+	var w := await start_session()
+	await go_to(w, "oob", "anchor")
+	return w
+
+
+func test_the_trail_is_floor_only_while_pip_is_there() -> void:
+	var w := await start_session()
+	await go_to(w, "oob", "anchor")
+	var a: OutOfBounds = w.area
+	check(not a.trail_open(), "without Pip there is no trail")
+	check(not a.floor_at(OutOfBounds.PIP_DEN.get_center()), "and no den to stand in")
+	var w2 := await _with_pip()
+	var b: OutOfBounds = w2.area
+	check(w2.pip != null, "Pip is with her")
+	check(b.trail_open(), "with Pip, the trail is open")
+	check(b.floor_at(OutOfBounds.PIP_DEN.get_center()), "and the den is floor")
+
+
+func test_the_trail_streams_on_the_same_clock_and_connects_ledge_to_den() -> void:
+	var w := await _with_pip()
+	var a: OutOfBounds = w.area
+	var first: Rect2 = OutOfBounds.PIP_TRAIL[0][0][0]
+	var second: Rect2 = OutOfBounds.PIP_TRAIL[1][0][0]
+	check(OutOfBounds.ANCHORS[4].grow(3.0).intersects(first.grow(3.0)), "the first piece touches Pip's ledge")
+	check(first.grow(3.0).intersects(second.grow(3.0)), "the pieces touch each other")
+	check(second.grow(3.0).intersects(OutOfBounds.PIP_DEN.grow(3.0)), "and the second touches the den")
+	a._t = 0.0
+	var on_now := a.floor_at(first.get_center())
+	check_eq(on_now, OutOfBounds.chunk_present(OutOfBounds.PIP_TRAIL[0][1], 0.0), "a piece is floor exactly when its chunk is present")
+	# There is a moment when both are there (she can cross without a glitch).
+	var both := false
+	for i in 64:
+		var t := i * 0.05
+		if OutOfBounds.chunk_present(OutOfBounds.PIP_TRAIL[0][1], t) and OutOfBounds.chunk_present(OutOfBounds.PIP_TRAIL[1][1], t):
+			both = true
+	check(both, "both pieces are present together at some point in the cycle")
+	check(OutOfBounds.WARN >= 0.6, "and a piece warns for the fairness floor before it goes")
+
+
+func test_reading_pips_record_asks_once_and_either_answer_is_kept() -> void:
+	var w := await _with_pip()
+	var a: OutOfBounds = w.area
+	a._den_process()
+	check(a._den_file != null, "the record is in the den")
+	check(memory().has_event("pip.trail"), "finding the trail is remembered")
+	w.player.global_position = OutOfBounds.DEN_FILE_POS + Vector2(0, 14)
+	await interact_with(w, a._den_file, Vector2(0, 14))
+	check(w.hud.is_dialogue_open(), "it opens")
+	await finish_dialogue(w)
+	await wait_until(func() -> bool: return w.hud.is_choosing(), 3.0, "the writable field")
+	check(memory().has_event("pip.record"), "read to the end")
+	w.hud._chosen.emit(1)
+	await frames(4)
+	check(memory().has_event("pip.set_free"), "she set it free")
+	check(OutOfBounds.den_decided(), "decided")
+	check(Story.epilogue("escape", 0, true).has(Story.EPILOGUE_PIP_FREE), "the epilogue says nothing made it follow")
+	check(not Story.epilogue("escape", 0, true).has(Story.EPILOGUE_PIP), "in place of the usual line")
+	check(Story.secrets().any(func(s: Array) -> bool: return s[0] == "The den" and s[2]), "it is one of the secrets")
+
+
+func test_leaving_the_record_alone_is_also_an_answer() -> void:
+	var w := await _with_pip()
+	var a: OutOfBounds = w.area
+	a._den_process()
+	w.player.global_position = OutOfBounds.DEN_FILE_POS + Vector2(0, 14)
+	await interact_with(w, a._den_file, Vector2(0, 14))
+	await finish_dialogue(w)
+	await wait_until(func() -> bool: return w.hud.is_choosing(), 3.0, "the writable field")
+	w.hud._chosen.emit(0)
+	await frames(4)
+	check(memory().has_event("pip.kept_following"), "she left it")
+	check(Story.epilogue("escape", 0, true).has(Story.EPILOGUE_PIP), "Pip's usual line stays")

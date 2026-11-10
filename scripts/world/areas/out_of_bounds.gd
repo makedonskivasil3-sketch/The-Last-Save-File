@@ -32,6 +32,33 @@ const ON := 2.2
 const WARN := 0.6
 ## Off the floor this long and you fall.
 const FALL_GRACE := 0.12
+## Pip's trail (the expansion, docs/production/EXPANSION_2026-11-09.md §6):
+## floor that is only there while Pip is with Rue, because Pip is the one
+## who remembers it. Two streaming pieces below Pip's ledge, on the same
+## clock and rules as CHUNKS, down to the den where it waited three years.
+const PIP_TRAIL := [
+	[[Rect2(540, 140, 26, 44)], 0.4],
+	[[Rect2(488, 184, 78, 24)], 2.0],
+]
+const PIP_DEN := Rect2(488, 208, 84, 70)
+const DEN_FILE_POS := Vector2(530, 234)
+const FOX := Color("f0a050")
+const DEN_TITLE := "pip.companion"
+const DEN_FILE := [
+	"pip.companion  ·  OWNER: RUE (SLOT 2)  ·  LV 31",
+	"LAST SAVED: the day before the well.",
+	"STATE: following.   TARGET: rue.   TARGET LOST: three years.",
+	"It never stopped following. There was nobody in front of it, so it waited where she fell.",
+	"Around the file: a chewed festival ribbon, a yellow pixel, a dent in the floor the shape of a small fox.",
+]
+const DEN_SELF := "(three years of 'following', with nothing in front of it.)"
+const DEN_ASK := "pip.companion  ·  STATE: following.  The field can be written."
+const DEN_CHOICES := ["Leave it: following", "Set it: free"]
+const DEN_KEPT_SELF := "(it's what pip is. i'm not rewriting my fox.)"
+const DEN_KEPT_PIP := "i'm good at following. i'm better at it when there's somebody."
+const DEN_FREE_PIP := ["...i can go anywhere?", "i want to go where you go."]
+const DEN_FREE_SELF := "(nothing makes it follow now. it's still here. that's different. that's better.)"
+const DEN_FIRST := "(there's floor here that wasn't here before. it's only there when pip is.)"
 const ENTRY := Vector2(110, 84)
 const PIP_POS := Vector2(512, 100)
 const PILLAR_POS := Vector2(84, 66)
@@ -126,6 +153,58 @@ func catch_up() -> void:
 	pass  # the eraser can't reach out of bounds either
 
 
+## Pip's trail and den are there only while Pip is with her.
+func trail_open() -> bool:
+	return OwnerMemory.found_pip and world != null and world.pip != null and is_instance_valid(world.pip)
+
+
+static func den_decided() -> bool:
+	return OwnerMemory.has_event("pip.kept_following") or OwnerMemory.has_event("pip.set_free")
+
+
+var _den_file: Readable
+var _den_read := false
+
+
+func _den_process() -> void:
+	if _den_file != null or not trail_open():
+		return
+	_den_file = add_readable(DEN_TITLE, DEN_FILE_POS, Readable.Look.TERMINAL, func() -> Array:
+		_den_read = true
+		return DEN_FILE.duplicate())
+	_den_file.emphasis = func() -> bool: return not den_decided()
+	if not world.conversation_completed.is_connected(_on_den_read):
+		world.conversation_completed.connect(_on_den_read)
+	if not OwnerMemory.has_event("pip.trail"):
+		Relationships.add("pip.trail")
+		world.hud.say(DEN_FIRST, "self")
+
+
+func _on_den_read(node: Node) -> void:
+	if node != _den_file or not _den_read:
+		return
+	_den_read = false
+	if Relationships.add("pip.record"):
+		world.hud.say(DEN_SELF, "self")
+	if den_decided():
+		return
+	var pick: int = await world.choose_safely(DEN_ASK, DEN_CHOICES)
+	if not is_inside_tree() or pick < 0:
+		return
+	if pick == 0:
+		Relationships.add("pip.kept_following")
+		world.hud.say(DEN_KEPT_SELF, "self")
+		world.hud.say(DEN_KEPT_PIP, "npc", "PIP")
+	else:
+		Relationships.add("pip.set_free")
+		Sfx.play("fragment", -6.0, 1.5, 0.0)
+		for line: String in DEN_FREE_PIP:
+			world.hud.say(line, "npc", "PIP")
+		world.hud.say(DEN_FREE_SELF, "self")
+	if world.pip:
+		world.pip.greet()
+
+
 func _first_shape() -> Array:
 	return Story.FIRST_SHAPE.duplicate()  # counted on its last line (World._on_line_revealed)
 
@@ -140,6 +219,7 @@ func area_process(delta: float) -> void:
 	if _falling or world.is_talking():
 		return
 	_well_tune()
+	_den_process()
 	if floor_at(world.player.global_position):
 		_off_floor = 0.0
 		return
@@ -158,6 +238,14 @@ func floor_at(p: Vector2) -> bool:
 			for r: Rect2 in c[0]:
 				if r.grow(3.0).has_point(p):
 					return true
+	if trail_open():
+		if PIP_DEN.grow(3.0).has_point(p):
+			return true
+		for c in PIP_TRAIL:
+			if chunk_present(c[1], _t):
+				for r: Rect2 in c[0]:
+					if r.grow(3.0).has_point(p):
+						return true
 	return false
 
 
@@ -251,6 +339,30 @@ func _draw() -> void:
 				_draw_dotted(rect, Color(WIRE, 0.18))
 				var back := 1.0 - chunk_time_until(c[1], _t) / (PERIOD - ON)
 				_draw_timer(rect, back, Color(WIRE, 0.35))
+	# Pip's trail and den: the same three states, in fox orange, and only
+	# drawn at all while Pip is here to remember them.
+	if trail_open():
+		for c in PIP_TRAIL:
+			var there := chunk_present(c[1], _t)
+			var going := chunk_warning(c[1], _t)
+			for rect: Rect2 in c[0]:
+				if there:
+					_draw_tiles(rect, FOX, 0.55 - 0.15 * going)
+					if going > 0.0:
+						_draw_hatch(rect, Color(FOX, 0.55))
+					_draw_timer(rect, chunk_time_left(c[1], _t) / ON, FOX)
+				else:
+					_draw_dotted(rect, Color(FOX, 0.25))
+					_draw_timer(rect, 1.0 - chunk_time_until(c[1], _t) / (PERIOD - ON), Color(FOX, 0.4))
+		draw_rect(PIP_DEN, Color(0.14, 0.09, 0.05))
+		draw_rect(PIP_DEN, Color(FOX, 0.7), false, 1.0)
+		draw_string(UiStyle.system_font(), PIP_DEN.position + Vector2(3, 8), "den", HORIZONTAL_ALIGNMENT_LEFT, -1, 6, Color(FOX, 0.5))
+		# The dent it slept in, and what it kept.
+		draw_set_transform(PIP_DEN.position + Vector2(20, 48), 0.0, Vector2(1.0, 0.5))
+		draw_circle(Vector2.ZERO, 8.0, Color(0, 0, 0, 0.35))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		draw_line(PIP_DEN.position + Vector2(34, 52), PIP_DEN.position + Vector2(44, 49), Color("c84a3a"), 1.2)
+		draw_rect(Rect2(PIP_DEN.position + Vector2(50, 54), Vector2(2, 2)), Color("f5d76e"))
 	# Anchors: solid debug platforms.
 	for a in ANCHORS:
 		draw_rect(a, Color(0.05, 0.12, 0.14))
