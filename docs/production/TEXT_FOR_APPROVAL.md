@@ -19,7 +19,6 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [ ] Mira watched the festival through glass and has never heard of the Archive or the workshop.
 - [ ] The console has two user profiles; one has not signed in for three years. Its settings hold the name of the house's wifi.
 - [ ] In OUT, Rue reaches a second screen in the same room ("the one with the homework and the photos") and moves its pointer; the owner pulls the console's plug.
-- [ ] "The van comes on friday": the day is new. The truth table only says the house is being cleared and the console goes with it.
 - [ ] The pieces Rue wears can speak one line each in the system menu and are spent when they take a press for her.
 
 ## 2. The ten lines that matter most, each with an alternative
