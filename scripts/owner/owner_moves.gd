@@ -49,7 +49,7 @@ const MIRA_RESET_EVERY := 25.0
 ## Arin were this close, and gives you a beat to react afterwards.
 const SAFE_FROM_CURSOR := 64.0
 const SAFE_FROM_ARIN := 44.0
-const GRACE := 0.8
+const GRACE := 2.0
 ## ...and never lands on a doorway (or this close to one): dragged back onto
 ## an exit, Rue would leave the area.
 const EXIT_CLEARANCE := 16.0
@@ -263,6 +263,9 @@ func _hold_threats(seconds: float) -> void:
 	var cursor: Variant = world.area.get("cursor")
 	if cursor is OwnerCursor:
 		cursor.blind(seconds)
+	var erasure: Variant = world.area.get("erasure")
+	if erasure is Erasure:
+		erasure.hold = maxf(erasure.hold, seconds)  # the static waits too
 
 
 func _end_rewind() -> void:
@@ -331,9 +334,16 @@ func _grace() -> void:
 	var cursor: Variant = world.area.get("cursor")
 	if cursor is OwnerCursor:
 		cursor.blind(GRACE)
+	# A ring that closes on her as the beat runs out: how long is left is
+	# shown by its size, not only by her flicker.
+	var ring := GraceRing.new()
+	ring.duration = GRACE
+	world.player.add_child(ring)
+	if Settings.reduce_flashing:
+		return
 	var tw := world.player.create_tween()
 	for i in 3:
-		tw.tween_property(world.player, "modulate:a", 0.35, GRACE / 6.0)
+		tw.tween_property(world.player, "modulate:a", 0.45, GRACE / 6.0)
 		tw.tween_property(world.player, "modulate:a", 1.0, GRACE / 6.0)
 
 

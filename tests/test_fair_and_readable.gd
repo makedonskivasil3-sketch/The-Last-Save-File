@@ -237,3 +237,41 @@ func test_no_text_under_the_floor_in_the_expansion_and_no_more_elsewhere() -> vo
 	check(strict.is_empty(), "the expansion's files draw nothing under %d px: %s" % [TEXT_FLOOR, strict])
 	var older := under.filter(func(e: Array) -> bool: return e[0] not in STRICT)
 	check(older.size() <= OLDER_UNDER_FLOOR, "older small text may only shrink in number (%d, was %d): %s" % [older.size(), OLDER_UNDER_FLOOR, older])
+
+
+# --- A6: after a reload, and the static at a late purge ---------------------------
+
+func test_the_static_stops_getting_quicker_at_the_cap() -> void:
+	check(Area.static_interval(4) < Area.static_interval(0), "it is quicker at purge 4 than at none")
+	check_eq(Area.static_interval(5), Area.static_interval(4), "and no quicker at 5")
+	check_eq(Area.static_interval(6), Area.static_interval(Area.STATIC_PURGE_CAP), "nor at 6")
+
+
+func test_the_static_waits_while_it_is_held() -> void:
+	var w := await start_session()
+	await go_to(w, "square", "house")
+	var e: Erasure = w.area.erasure
+	e.active = true
+	e.seed_at(w.player.global_position + Vector2(60, 0))
+	await wait(0.3)
+	var before := e.cell_count()
+	e.hold = 2.0
+	await wait(1.0)
+	check_eq(e.cell_count(), before, "held: not one cell in a second")
+	check(e.hold > 0.0 and e.hold < 2.0, "and the hold counts down by itself")
+	e.hold = 0.0
+	await wait(1.2)
+	check(e.cell_count() > before, "released: it grows again")
+
+
+func test_a_reload_gives_two_seconds_and_shows_them() -> void:
+	check(OwnerMoves.GRACE >= 2.0, "two seconds in which nothing can kill")
+	var w := await start_session()
+	await go_to(w, "square", "house")
+	w.owner_moves._hold_threats(OwnerMoves.GRACE)
+	check(w.area.erasure.hold >= OwnerMoves.GRACE - 0.1, "the static is held with Arin and the cursor")
+	w.owner_moves._grace()
+	var rings: Array = w.player.get_children().filter(func(c: Node) -> bool: return c is GraceRing)
+	check_eq(rings.size(), 1, "a ring is drawn round her")
+	await wait(0.5)
+	check(rings[0].left < OwnerMoves.GRACE and rings[0].left > 0.0, "and it is closing")

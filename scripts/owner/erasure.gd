@@ -27,6 +27,9 @@ var mature_time := MATURE_TIME
 var hunt_chance := HUNT_CHANCE
 ## Cells grown per tick.
 var burst := 1
+## Seconds for which the static neither grows nor catches (the beat after
+## an owner reload: OwnerMoves._hold_threats). Counted down here.
+var hold := 0.0
 
 var _cells: Dictionary = {}     # Vector2i -> true, every erased cell
 var _young: Dictionary = {}     # Vector2i -> birth time, still flickering
@@ -152,6 +155,10 @@ func cell_count() -> int:
 func _process(delta: float) -> void:
 	_t += delta
 	_settle_cells()
+	if hold > 0.0:
+		hold = maxf(0.0, hold - delta)
+		queue_redraw()
+		return
 	if active:
 		_start_pending(delta)
 		_acc += delta * Settings.pace("static")  # Owner pace: gentle spreads slower

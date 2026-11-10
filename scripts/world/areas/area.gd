@@ -47,6 +47,15 @@ var lights: Array[PointLight2D] = []
 var has_dust := false
 ## Lit areas paint their floors brighter (their daylight colours) and let
 ## `ambient` dim them: set with light_surfaces().
+## The purge step past which the static stops getting quicker.
+const STATIC_PURGE_CAP := 4
+
+
+## Seconds between the static's growth ticks at a purge level.
+static func static_interval(purge: int) -> float:
+	return maxf(0.2, 0.45 - 0.04 * mini(purge, STATIC_PURGE_CAP))
+
+
 func light_surfaces(ambient_level: float, surface_boost: float) -> void:
 	ambient = ambient_level
 	self_modulate = Color(surface_boost, surface_boost, surface_boost)
@@ -330,7 +339,9 @@ func start_erasure(extra_seeds: Array[Vector2] = [], seed_deaths := true) -> voi
 		return
 	erasure.active = true
 	# Faster with every purge, but always something you can outrun.
-	erasure.interval = maxf(0.2, 0.45 - 0.04 * OwnerMemory.purge)
+	# Quicker with every purge step up to STATIC_PURGE_CAP, and no quicker
+	# after: late runs must stay walkable (improvement prompt A6).
+	erasure.interval = static_interval(OwnerMemory.purge)
 	erasure.burst = 1 + OwnerMemory.purge / 3
 	if seed_deaths:
 		# (Not where you're standing: arriving onto static you can't see
