@@ -1004,7 +1004,7 @@ func start_fireworks() -> void:
 	add_child(fireworks)
 	fireworks.finished.connect(_fireworks_over)
 	tobben.doing = ""
-	tobben.emote("♪", 3.0)
+	tobben.emote("!", 3.0)
 	if arin and is_instance_valid(arin):
 		arin.held = Fireworks.DURATION  # he stops and looks up; he touches nothing
 	world.director.notice(FIREWORKS_COST, "fireworks")

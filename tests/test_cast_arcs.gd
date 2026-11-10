@@ -19,6 +19,7 @@ func _book_back() -> void:
 	Relationships.add("tobben.guestbook")
 	Relationships.add("tobben.fireworks")
 	m.complete_conversation("tobben.after_guestbook")
+	m.truth_pieces.append("tobben")  # what he noticed about the handwriting: already said
 
 
 func test_tobben_offers_the_fireworks_only_with_both_names_in_the_book() -> void:

@@ -590,11 +590,6 @@ static func _mira_news(ask_ready: bool) -> Dictionary:
 			told = _once("mira.still_up", MIRA_STILL_UP)
 			if not told.is_empty():
 				return told
-	# Her own story, once her note is up (walked there herself, or carried).
-	if OwnerMemory.mira_quest == "pinned" and (not has("mira.pinned") or OwnerMemory.has_conversation("mira.after_pinned")):
-		var sill := _mira_window()
-		if not sill.is_empty():
-			return sill
 	# What the save's list tells her (not what she saw: she can't leave).
 	if OwnerMemory.is_deleted("wren"):
 		var told := _once("mira.wren_gone:%d" % OwnerMemory.event_count("wren.promise_broken"), [MIRA_WREN_GONE])
@@ -623,6 +618,11 @@ static func _mira_news(ask_ready: bool) -> Dictionary:
 	var truth := Story.truth_line("mira")
 	if truth != "":
 		return {"lines": [truth], "id": "", "commit": []}
+	# Her own story, once her note is up (walked there herself, or carried).
+	if OwnerMemory.mira_quest == "pinned" and (not has("mira.pinned") or OwnerMemory.has_conversation("mira.after_pinned")):
+		var sill := _mira_window()
+		if not sill.is_empty():
+			return sill
 	return {}
 
 
@@ -640,10 +640,6 @@ static func tobben() -> Dictionary:
 		var told := _once("tobben.after_fireworks", TOBBEN_AFTER_FIREWORKS)
 		if not told.is_empty():
 			return told
-	elif OwnerMemory.guestbook_restored and has("tobben.fireworks") and fireworks_declined_session != OwnerMemory.sessions:
-		if not has("tobben.fireworks_offered"):
-			return {"lines": TOBBEN_FIREWORKS_OFFER, "id": "tobben.fireworks_offer", "commit": ["tobben.fireworks_offered"], "offer": "fireworks"}
-		return {"lines": [TOBBEN_FIREWORKS_AGAIN], "id": "", "commit": [], "offer": "fireworks"}
 	if OwnerMemory.is_deleted("wren"):
 		var told := _once("tobben.wren_gone:%d" % OwnerMemory.event_count("wren.promise_broken"), [_recall("tobben", "wren_lost")])
 		if not told.is_empty():
@@ -663,6 +659,12 @@ static func tobben() -> Dictionary:
 	var truth := Story.truth_line("tobben")
 	if truth != "":
 		return {"lines": [truth], "id": "", "commit": []}
+	# His own story, after everything that happened between them has been said.
+	if not has("tobben.fireworks_lit") and OwnerMemory.guestbook_restored and has("tobben.fireworks") \
+			and fireworks_declined_session != OwnerMemory.sessions:
+		if not has("tobben.fireworks_offered"):
+			return {"lines": TOBBEN_FIREWORKS_OFFER, "id": "tobben.fireworks_offer", "commit": ["tobben.fireworks_offered"], "offer": "fireworks"}
+		return {"lines": [TOBBEN_FIREWORKS_AGAIN], "id": "", "commit": [], "offer": "fireworks"}
 	return {}
 
 
