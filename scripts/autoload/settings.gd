@@ -55,6 +55,10 @@ var reduce_flashing := false
 ## Owner pace (docs/prompts/NEXT_PASS_2026-10-29.md §2): 0 normal, 1 gentle.
 ## Gentle slows the threats down; it changes no story, purge or ending.
 var owner_pace := 0
+## What the purge takes at its limit (decision 2 of 2026-11-10): 0 = Kind,
+## the save is cleaned but the Records (endings and secrets found) are
+## kept; 1 = Full, everything is forgotten, as before the setting existed.
+var purge_mode := 0
 ## No parallax, camera drift, pushes or follow: the picture holds still
 ## (the title room, the opening's push, area cameras).
 var reduce_motion := false
@@ -390,6 +394,7 @@ func save() -> void:
 	cfg.set_value("accessibility", "glitch_intensity", glitch_intensity)
 	cfg.set_value("accessibility", "reduce_flashing", reduce_flashing)
 	cfg.set_value("accessibility", "owner_pace", owner_pace)
+	cfg.set_value("accessibility", "purge_mode", purge_mode)
 	cfg.set_value("accessibility", "vibration", vibration)
 	cfg.set_value("accessibility", "reduce_motion", reduce_motion)
 	cfg.set_value("video", "crt_screen", crt_screen)
@@ -432,6 +437,7 @@ func _load() -> void:
 	glitch_intensity = clampf(float(cfg.get_value("accessibility", "glitch_intensity", glitch_intensity)), 0.0, 1.0)
 	reduce_flashing = bool(cfg.get_value("accessibility", "reduce_flashing", reduce_flashing))
 	owner_pace = clampi(int(cfg.get_value("accessibility", "owner_pace", owner_pace)), 0, 1)
+	purge_mode = clampi(int(cfg.get_value("accessibility", "purge_mode", purge_mode)), 0, 1)
 	vibration = bool(cfg.get_value("accessibility", "vibration", vibration))
 	reduce_motion = bool(cfg.get_value("accessibility", "reduce_motion", reduce_motion))
 	# The old "crt_curvature" key was on by default for everyone, so it isn't

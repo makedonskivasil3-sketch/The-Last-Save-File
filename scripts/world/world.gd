@@ -198,7 +198,7 @@ func _begin_session(previous: String) -> void:
 		if _resumed_escort != "":
 			hud.say("(%s went home while i was gone. we can still go.)" % _resumed_escort, "self")
 	elif woke_at_anchor:
-		hud.say(WellSequence.ANCHOR_NOTE, "self")
+		hud.say(str(ANCHOR_NOTES.get(OwnerMemory.anchor.get("id", ""), WellSequence.ANCHOR_NOTE)), "self")
 	else:
 		voice("wake_first" if OwnerMemory.sessions == 1 else "wake_again")
 	var door: Variant = area.get("door")
@@ -1879,7 +1879,7 @@ func _keep_in_journal(node: Node2D, result: Dictionary) -> void:
 static func death_kept_line() -> String:
 	if OwnerMemory.is_purged():
 		return ""
-	var wake := "  ·  you'll wake under the well" if anchor_valid() else ""
+	var wake := "  ·  " + str(ANCHOR_WAKES[OwnerMemory.anchor.id]) if anchor_valid() else ""
 	return "kept for next run: %d/%d memories, your glitches, the journal, everyone you've met  ·  purge %d/%d%s" % [
 		OwnerMemory.fragments.size(), Story.FRAGMENTS.size(), OwnerMemory.purge, OwnerMemory.MAX_PURGE, wake]
 
@@ -1888,7 +1888,13 @@ static func death_kept_line() -> String:
 
 ## The one checkpoint: anchor id -> [area id, arrival]. Places are looked up
 ## by id, never stored as coordinates, so a changed map can't strand you.
-const ANCHORS := {"oob:pillar": ["oob", "anchor"]}
+const ANCHORS := {"oob:pillar": ["oob", "anchor"], "edge:slot": ["edge", "slot"]}
+## What she thinks on waking at each, and what the death card promises.
+const ANCHOR_NOTES := {
+	"oob:pillar": WellSequence.ANCHOR_NOTE,
+	"edge:slot": "(slot 2. i'd already put a hand through it. it kept my place.)",
+}
+const ANCHOR_WAKES := {"oob:pillar": "you'll wake under the well", "edge:slot": "you'll wake at slot 2"}
 ## Bumped when an anchor's place changes meaning: older anchors are dropped.
 const ANCHOR_VERSION := 1
 ## This session began at the anchor (after a death), not in Arin's room.
@@ -2093,6 +2099,10 @@ func _leave_for_console() -> void:
 	area.set_owner_paused(false)
 	if escort:
 		lose_escort_quietly()
+	# She has put a hand through the slot: a death out there wakes her here,
+	# not in Arin's room (A4: the menu must never replay the whole game).
+	OwnerMemory.anchor = {"id": "edge:slot", "version": ANCHOR_VERSION, "session": OwnerMemory.sessions}
+	OwnerMemory.save_memory()
 	fx.spike(0.7 * Settings.flash_scale(), 0.8)
 	Sfx.play("unload", -2.0, 0.7, 0.0)
 	change_area("sysmenu", "slot")
@@ -2499,7 +2509,9 @@ func _purged_card() -> void:
 		if pick == 1:
 			get_tree().change_scene_to_file(TITLE_SCENE)
 			return
-		var sure := await hud.choose(Story.PURGED_CONFIRM, Story.PURGED_CONFIRM_CHOICES)
+		var kind := Settings.purge_mode == 0
+		var sure := await hud.choose(Story.PURGED_CONFIRM_KIND if kind else Story.PURGED_CONFIRM,
+			Story.PURGED_CONFIRM_CHOICES_KIND if kind else Story.PURGED_CONFIRM_CHOICES)
 		if sure == 0:
 			restore_intruder()
 			return
@@ -2509,7 +2521,10 @@ func _purged_card() -> void:
 ## Records). The same as Settings > Reset the owner's memory.
 func restore_intruder() -> void:
 	set_process(false)
-	OwnerMemory.wipe()
+	if Settings.purge_mode == 0:
+		OwnerMemory.wipe_kind()
+	else:
+		OwnerMemory.wipe()
 	get_tree().reload_current_scene()
 
 

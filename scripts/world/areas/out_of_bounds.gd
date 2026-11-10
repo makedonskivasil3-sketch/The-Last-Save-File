@@ -356,7 +356,7 @@ func _draw() -> void:
 					_draw_timer(rect, 1.0 - chunk_time_until(c[1], _t) / (PERIOD - ON), Color(FOX, 0.4))
 		draw_rect(PIP_DEN, Color(0.14, 0.09, 0.05))
 		draw_rect(PIP_DEN, Color(FOX, 0.7), false, 1.0)
-		draw_string(UiStyle.system_font(), PIP_DEN.position + Vector2(3, 8), "den", HORIZONTAL_ALIGNMENT_LEFT, -1, 6, Color(FOX, 0.5))
+		draw_string(UiStyle.system_font(), PIP_DEN.position + Vector2(3, 8), "den", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(FOX, 0.6))
 		# The dent it slept in, and what it kept.
 		draw_set_transform(PIP_DEN.position + Vector2(20, 48), 0.0, Vector2(1.0, 0.5))
 		draw_circle(Vector2.ZERO, 8.0, Color(0, 0, 0, 0.35))

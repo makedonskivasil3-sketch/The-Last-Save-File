@@ -15,7 +15,7 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [ ] The Archivist has never left his desk, because nobody wrote him a reason to. His design page lists: portrait unfinished, reason to leave the desk none, last line blank.
 - [ ] The room he was cut from held a "keeper's hall", a boss door and a reward chest, all cut (wall labels).
 - [ ] Pip's record: last saved the day before the well; state "following"; target lost three years. In the den: a chewed festival ribbon and a yellow pixel.
-- [ ] Mira says the owner has watched her door since the note went up. Nothing in play enforces this.
+- [x] ~~Mira says the owner has watched her door since the note went up.~~ Cut on 2026-11-10 (decision 5): nothing in play enforced it. Her line is now "Once took all the nerve I had."
 - [ ] Mira watched the festival through glass and has never heard of the Archive or the workshop.
 - [ ] The console has two user profiles; one has not signed in for three years. Its settings hold the name of the house's wifi.
 - [ ] In OUT, Rue reaches a second screen in the same room ("the one with the homework and the photos") and moves its pointer; the owner pulls the console's plug.
@@ -109,7 +109,7 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 *Where:* Arin's room, once her note is on the board. Keepsake pickup lines are said in the workshop, the Archive and under the well.
 
 - [ ] I've seen the square now. Once. I keep thinking there must be more behind it.
-- [ ] I can't go again. He's watched the door since the note. But you go everywhere.
+- [ ] I can't go again. Once took all the nerve I had. But you go everywhere.
 - [ ] Bring me something from where I can't go? Anything small. I'll keep it on the sill.
 - [ ] My note's on the board. A piece of me got out, at least. I keep thinking about what's past it.
 - [ ] A wick end. It smells like the festival. I watched that whole afternoon through glass and never smelled it.

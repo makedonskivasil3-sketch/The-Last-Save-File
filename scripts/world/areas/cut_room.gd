@@ -40,6 +40,20 @@ const PLATE_B := Vector2i(14, 3)
 const GUARD_HALF := Vector2(5, 5)
 ## Steps longer than this in one frame aren't walking (PHASE, a reload).
 const MAX_STEP := 8.0
+## A guard this close to lining up with a gap is nudged into line (A7: the
+## puzzle is the ratchet, never the pixels).
+const SNAP := 4.0
+## Help that arrives with time in the unsolved room (seconds): the note
+## glows, Rue thinks the idea aloud, and a lever to start over appears.
+const HINT_NOTE := 90.0
+const HINT_THOUGHT := 180.0
+const HINT_LEVER := 360.0
+const HINT_SELF := "(if one's in a notch it can't follow me back. so i walk back without it. then forward again, and it goes further.)"
+const LEVER_POS := Vector2(352, 186)
+const LEVER_TITLE := "RELOAD ROOM"
+const LEVER_LINES := ["RELOAD ROOM  ·  placeholders returned to their starts.", "(back where they began. so am i.)"]
+## The smallest text drawn in here, in world pixels (C3).
+const SMALL := 8
 ## Where she comes in (cell 14,14 of the pen).
 const DOOR_ENTRY := Vector2(320, 262)
 const LOCKER_POS := Vector2(320, 174)
@@ -90,6 +104,13 @@ var _t := 0.0
 var _moved_said := false
 var _notch_said := false
 var _page_shown := false
+## Seconds spent in the unsolved room this visit, and the help given so far.
+var stuck := 0.0
+var _thought_said := false
+var lever: Readable
+var note: Readable
+## The way each guard would step for the way Rue is moving now (ZERO: still).
+var _intent: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 
 
 func _init() -> void:
@@ -161,10 +182,21 @@ static func _fits(at: Vector2, cells: Dictionary) -> bool:
 ## each axis on its own, so it slides along a wall instead of sticking.
 static func slide(at: Vector2, d: Vector2, cells: Dictionary) -> Vector2:
 	var out := at
-	if d.x != 0.0 and _fits(out + Vector2(d.x, 0), cells):
-		out.x += d.x
-	if d.y != 0.0 and _fits(out + Vector2(0, d.y), cells):
-		out.y += d.y
+	if d.x != 0.0:
+		if _fits(out + Vector2(d.x, 0), cells):
+			out.x += d.x
+		else:
+			# Nearly lined up with a gap beside it: line it up and go.
+			var row := cell_centre(cell_of(out)).y
+			if absf(out.y - row) <= SNAP and _fits(Vector2(out.x + d.x, row), cells):
+				out = Vector2(out.x + d.x, row)
+	if d.y != 0.0:
+		if _fits(out + Vector2(0, d.y), cells):
+			out.y += d.y
+		else:
+			var col := cell_centre(cell_of(out)).x
+			if absf(out.x - col) <= SNAP and _fits(Vector2(col, out.y + d.y), cells):
+				out = Vector2(col, out.y + d.y)
 	return out
 
 
@@ -194,7 +226,8 @@ func build() -> void:
 			locked[i] = true
 	locker = add_readable(LOCKER_TITLE, LOCKER_POS, Readable.Look.TERMINAL, _locker_lines)
 	locker.emphasis = func() -> bool: return is_open() and not page_found()
-	add_readable(NOTE_TITLE, NOTE_POS, Readable.Look.SIGN, func() -> Array: return NOTE.duplicate())
+	note = add_readable(NOTE_TITLE, NOTE_POS, Readable.Look.SIGN, func() -> Array: return NOTE.duplicate())
+	note.emphasis = func() -> bool: return stuck >= HINT_NOTE and not is_open()
 	world.conversation_completed.connect(_on_completed)
 
 
@@ -254,9 +287,36 @@ func _on_completed(node: Node) -> void:
 	_page_shown = false
 
 
+## Help by the clock, never by failure count: nothing in here can be failed.
+func _hints(delta: float) -> void:
+	if is_open():
+		return
+	stuck += delta
+	if stuck >= HINT_THOUGHT and not _thought_said:
+		_thought_said = true
+		world.hud.say(HINT_SELF, "self")
+	if stuck >= HINT_LEVER and lever == null:
+		lever = add_readable(LEVER_TITLE, LEVER_POS, Readable.Look.TERMINAL, func() -> Array:
+			reset_guards()
+			return LEVER_LINES.duplicate())
+		world.hud.say("A lever has been added to the rail: RELOAD ROOM.", "system")
+
+
+## The unlocked guards go back to where they started.
+func reset_guards() -> void:
+	if not locked[0]:
+		guards[0] = cell_centre(START_A)
+	if not locked[1]:
+		guards[1] = cell_centre(START_B)
+
+
 func area_process(delta: float) -> void:
 	_t += delta
+	_hints(delta)
 	queue_redraw()
+	var v := world.player.velocity
+	for i in 2:
+		_intent[i] = mirrored(i, v.normalized()) if v.length() > 5.0 and not locked[i] else Vector2.ZERO
 	var p := world.player.global_position
 	if _last == Vector2.INF:
 		_last = p
@@ -309,7 +369,7 @@ func _paint(ci: CanvasItem) -> void:
 	var font := UiStyle.system_font()
 	for tag: Array in [[Vector2(112, 150), "keeper's hall · floor: not built"], [Vector2(388, 250), "boss door · cut"],
 			[Vector2(250, 60), "music: none assigned"], [Vector2(112, 250), "reward chest · cut"]]:
-		ci.draw_string(font, tag[0], str(tag[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(WIRE, 0.28))
+		ci.draw_string(font, tag[0], str(tag[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, Color(WIRE, 0.28))
 	# The tracks the guards can stand on.
 	for i in 2:
 		for c: Vector2i in track(i):
@@ -347,7 +407,7 @@ func _draw() -> void:
 		else:
 			draw_rect(r, Color(MAGENTA, 0.10 + 0.10 * k))
 			draw_rect(r, Color(MAGENTA, 0.8), false, 1.0)
-		draw_string(font, r.position + (Vector2(18, 9) if i == 0 else Vector2(-6, -5)), "plate_%02d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 6, Color(WIRE, 0.5))
+		draw_string(font, r.position + (Vector2(18, 9) if i == 0 else Vector2(-6, -5)), "plate_%02d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, Color(WIRE, 0.6))
 	# The guards: untextured figures, a magenta check where a face would go.
 	for i in 2:
 		var g := guards[i]
@@ -366,5 +426,14 @@ func _draw() -> void:
 				var side: Vector2 = Vector2(axis.y, axis.x).normalized() * 2.0
 				draw_line(tip, tip + back + side, Color(MAGENTA, 0.9), 1.0)
 				draw_line(tip, tip + back - side, Color(MAGENTA, 0.9), 1.0)
+	# Which way each guard is about to step, for the way she is walking now.
+	for i in 2:
+		if _intent[i] != Vector2.ZERO:
+			var from := guards[i] + _intent[i] * 9.0
+			var tip := from + _intent[i] * 8.0
+			var side := Vector2(-_intent[i].y, _intent[i].x) * 3.0
+			draw_line(from, tip, Color(WIRE, 0.9), 1.5)
+			draw_line(tip, tip - _intent[i] * 3.5 + side, Color(WIRE, 0.9), 1.5)
+			draw_line(tip, tip - _intent[i] * 3.5 - side, Color(WIRE, 0.9), 1.5)
 	if is_open() and not page_found():
 		draw_rect(Rect2(LOCKER_POS + Vector2(-18, -16), Vector2(36, 14)).grow(1), Color(WIRE, 0.9), false, 1.0)

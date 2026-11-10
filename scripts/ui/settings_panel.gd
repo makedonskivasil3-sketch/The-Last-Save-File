@@ -73,6 +73,8 @@ func _ready() -> void:
 	_check(right, "Reduce flashing", Settings.reduce_flashing, func(on: bool) -> void: Settings.set_value("reduce_flashing", on))
 	_cycler(right, "owner_pace", ["Owner pace: Normal", "Owner pace: Gentle"],
 		"Gentle: Arin and the cursor move slower, the static spreads slower, and where you died warns you longer. The story, saves and endings are the same.")
+	_cycler(right, "purge_mode", ["Purge: Kind (Records kept)", "Purge: Full (everything forgotten)"],
+		"What the owner's last clean-up takes. Kind: the run and everyone in the save are lost, but the endings and secrets you found stay in the Records. Full: the Records go too.")
 	_check(right, "Reduce motion", Settings.reduce_motion, func(on: bool) -> void: Settings.set_value("reduce_motion", on))
 	_check(right, "Screen shake", Settings.screen_shake, func(on: bool) -> void: Settings.set_value("screen_shake", on))
 	_check(right, "Large text", Settings.large_text, func(on: bool) -> void: Settings.set_value("large_text", on))

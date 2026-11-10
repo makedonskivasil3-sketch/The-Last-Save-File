@@ -348,7 +348,7 @@ static func wren_lines() -> Array:
 ## time (Keepsake). One step a conversation.
 const MIRA_BEYOND := [
 	"I've seen the square now. Once. I keep thinking there must be more behind it.",
-	"I can't go again. He's watched the door since the note. But you go everywhere.",
+	"I can't go again. Once took all the nerve I had. But you go everywhere.",
 	"Bring me something from where I can't go? Anything small. I'll keep it on the sill.",
 ]
 const MIRA_BEYOND_CARRIED := "My note's on the board. A piece of me got out, at least. I keep thinking about what's past it."

@@ -1,0 +1,239 @@
+extends "res://tests/test_case.gd"
+## Milestone M1 of the improvement prompt (2026-11-10): the purge's two
+## modes, the checkpoint before the system menu, the menu's safe first
+## press, the cut room's help, and the smallest text.
+
+
+# --- A4: the purge, Kind and Full ---------------------------------------------------
+
+func _a_played_save() -> void:
+	var m := memory()
+	m.begin_session()
+	m.record_win("escape")
+	m.begin_session()
+	m.found_pip = true
+	m.fragments.append("controller")
+	Relationships.add("tobben.fireworks_lit")
+	m.festival_seen = true
+	m.festival_choice = "lit"
+	m.save_memory()
+
+
+func test_a_kind_purge_keeps_the_records_and_nothing_else() -> void:
+	_a_played_save()
+	var m := memory()
+	m.wipe_kind()
+	check("escape" in m.endings_seen, "the ending she saw is still in the Records")
+	check(Story.secrets().any(func(s: Array) -> bool: return s[0] == "Pip" and s[2]), "a secret she found is still found")
+	check(Story.secrets().any(func(s: Array) -> bool: return s[0] == "Three years late" and s[2]), "and so is one that came from an event")
+	check(not m.found_pip, "but Pip is not with her: the save started over")
+	check(m.fragments.is_empty(), "her memories are gone")
+	check(not m.has_event("tobben.fireworks_lit"), "the people start over")
+	check_eq(m.purge, 0, "and the purge is back to nothing")
+	check(m.festival_seen, "she isn't made to replay the festival")
+	m.save_memory()
+	m.load_memory()
+	check("Pip" in m.kept_secrets, "the kept secrets are in the save")
+
+
+func test_a_full_purge_forgets_the_records_too() -> void:
+	_a_played_save()
+	var m := memory()
+	m.wipe()
+	check(m.endings_seen.is_empty(), "no endings")
+	check(not Story.secrets().any(func(s: Array) -> bool: return s[2]), "no secrets")
+	check(m.kept_secrets.is_empty(), "nothing kept")
+
+
+func test_kind_is_the_default_and_the_question_says_what_is_kept() -> void:
+	check_eq(settings().purge_mode, 0, "Kind unless the player chooses Full")
+	check("kept" in Story.PURGED_CONFIRM_KIND, "the Kind question names what is kept")
+	check("forgotten" in Story.PURGED_CONFIRM, "the Full question names what is lost")
+
+
+# --- A4: the checkpoint before the system menu -------------------------------------
+
+func test_a_death_in_the_menu_wakes_her_at_slot_two_not_in_the_room() -> void:
+	var m := memory()
+	m.knows_truth = true
+	m.sessions = 1
+	m.begin_session()
+	for id: String in ["wren", "mira", "tobben"]:
+		m.fray(id, "archive")
+	m.record_quit()
+	var w := await start_session()
+	w.debug("slot2")
+	await wait_until(func() -> bool: return w.area.area_id == "edge" and not w._transitioning, 3.0, "at the Edge")
+	w._leave_for_console()
+	await wait_until(func() -> bool: return w.area.area_id == "sysmenu" and not w._transitioning, 6.0, "in the menu")
+	check_eq(m.anchor.get("id", ""), "edge:slot", "stepping through set the checkpoint")
+	check(World.anchor_valid(), "and it is a place the game knows")
+	check_eq(World.anchor_start("death"), ["edge", "slot"], "a death starts the next session at Slot 2")
+	check_eq(World.anchor_start("quit"), [], "a quit still starts in the room: the checkpoint is for failure")
+	check("slot 2" in str(World.ANCHOR_WAKES["edge:slot"]), "the death card can say where she'll wake")
+	m.record_win("out")
+	check(m.anchor.is_empty(), "an ending clears it")
+
+
+# --- A8: the menu's first press is a lesson ---------------------------------------
+
+func _menu() -> Node:
+	var w := await start_session()
+	await go_to(w, "sysmenu", "slot")
+	return w
+
+
+func test_the_frame_waits_until_she_has_left_a_tile() -> void:
+	var w := await _menu()
+	var a: SystemMenu = w.area
+	for i in 40:
+		a.area_process(0.25)
+	check_eq(a.phase, SystemMenu.Phase.GRACE, "ten seconds standing where she arrived: it still hasn't looked")
+	check(not a.first_aimed, "the first press hasn't been aimed")
+
+
+func test_the_first_press_lands_where_she_was() -> void:
+	var w := await _menu()
+	var a: SystemMenu = w.area
+	a.area_process(SystemMenu.GRACE + 0.1)
+	var home := SystemMenu.nearest_tile(w.player.global_position)
+	w.player.global_position = SystemMenu.tile_rect(2).get_center()
+	a.area_process(0.05)
+	a.area_process(0.05)
+	check(a.first_aimed, "once she steps off, it aims")
+	check_eq(a.target, home, "at the tile she just left")
+	check(a.target != SystemMenu.nearest_tile(w.player.global_position), "which is not the one she is on")
+	a.left = 0.0
+	a.area_process(0.016)
+	a.left = 0.0
+	a.area_process(0.016)
+	check_eq(w.ending, "", "so the first DELETE of a visit hits nobody")
+
+
+## A plain player: walk to the next pad, stand still, step across the
+## nearest gutter while DELETE is on her tile, come back.
+func test_a_careful_player_takes_all_three_files_and_reaches_the_link() -> void:
+	var w := await _menu()
+	var a: SystemMenu = w.area
+	var speed := 90.0
+	var dt := 0.05
+	var t := 0.0
+	while t < 120.0 and w.ending == "" and not a.link.open:
+		t += dt
+		var pos: Vector2 = w.player.global_position
+		var goal := a.guide_point()
+		var mine := SystemMenu.nearest_tile(pos)
+		var want := goal
+		# Seconds until DELETE lands on the tile it has chosen, and how long
+		# she needs to be nearer the next tile along the row.
+		var lands := INF
+		if a.phase == SystemMenu.Phase.CONFIRM:
+			lands = a.left
+		elif a.phase == SystemMenu.Phase.BLINK:
+			lands = a.left + a.confirm_time()
+		var other := mine + (1 if mine % SystemMenu.COLS < SystemMenu.COLS - 1 else -1)
+		var r := SystemMenu.tile_rect(mine)
+		var edge := r.end.x if other > mine else r.position.x
+		var escape := (absf(edge - pos.x) + SystemMenu.GAP.x * 0.5 + 3.0) / speed
+		if a.target == mine and lands <= escape + 0.2:
+			want = Vector2(SystemMenu.tile_rect(other).get_center().x, pos.y)
+		elif a.target >= 0 and a.target == SystemMenu.nearest_tile(goal) and mine != a.target and lands < 1.5:
+			want = pos  # wait beside it until the press has landed
+		var step: Vector2 = (want - pos).limit_length(speed * dt)
+		w.player.global_position = pos + step
+		w.player.velocity = step / dt
+		a.area_process(dt)
+	check_eq(w.ending, "", "she was never deleted")
+	check(a.link.open, "and the link is open after %.0f s (files: %s)" % [t, a.taken])
+
+
+func test_the_whole_cycle_leaves_time_to_take_a_file_even_at_its_quickest() -> void:
+	var a := SystemMenu.new()
+	a.taken.assign(["saves", "settings"])  # the third file: the quickest it gets before the link
+	var cycle := SystemMenu.REST + a.telegraph_time() + a.confirm_time()
+	var back := (SystemMenu.TILE.x * 0.5 + SystemMenu.GAP.x) / 90.0  # from across the gutter to the pad
+	check(cycle - back - SystemMenu.TAKE >= 0.5, "half a second to spare on the third file (%.2f s)" % (cycle - back - SystemMenu.TAKE))
+	a.free()
+
+
+# --- A7: the cut room's help -------------------------------------------------------
+
+func test_a_guard_nearly_lined_up_with_a_notch_is_nudged_in() -> void:
+	var cells := CutRoom.track(0)
+	var beside := CutRoom.cell_centre(Vector2i(22, 9))
+	var off := beside + Vector2(0, 7)  # straddling the row below: more than its slack
+	check(not CutRoom._fits(off + Vector2(4, 0), cells), "off the row, the plain step doesn't fit")
+	var near := beside + Vector2(0, 4)
+	var moved := CutRoom.slide(Vector2(near.x, beside.y + 4.0), Vector2(4, 0), cells)
+	check(moved.x > near.x, "within the snap distance it goes in")
+	var far := CutRoom.slide(off + Vector2(0, 3), Vector2(4, 0), cells)
+	check_eq(far.x, off.x, "further off than the snap, it doesn't")
+
+
+func _room() -> Node:
+	memory().met_archivist = true
+	var w := await start_session()
+	await go_to(w, "cutroom", "door")
+	return w
+
+
+func test_help_arrives_with_time_and_stops_when_solved() -> void:
+	var w := await _room()
+	var a: CutRoom = w.area
+	check(not a.note.emphasis.call(), "at first the note is just a note")
+	a._hints(CutRoom.HINT_NOTE + 1.0)
+	check(a.note.emphasis.call(), "after a minute and a half it glows")
+	check(not a._thought_said and a.lever == null, "nothing more yet")
+	a._hints(CutRoom.HINT_THOUGHT - CutRoom.HINT_NOTE)
+	check(a._thought_said, "after three minutes she thinks the idea aloud")
+	a._hints(CutRoom.HINT_LEVER - CutRoom.HINT_THOUGHT)
+	check(a.lever != null, "after six a lever appears")
+	a.guards[0] = CutRoom.cell_centre(Vector2i(22, 6))
+	a.locked[1] = true
+	a.guards[1] = CutRoom.cell_centre(CutRoom.PLATE_B)
+	check_eq(a.lever.lines_provider.call(), CutRoom.LEVER_LINES, "pulling it says what it did")
+	check_eq(a.guards[0], CutRoom.cell_centre(CutRoom.START_A), "the unlocked guard is back at its start")
+	check_eq(a.guards[1], CutRoom.cell_centre(CutRoom.PLATE_B), "a guard on its plate stays there")
+	a.locked[0] = true
+	var before := a.stuck
+	a._hints(10.0)
+	check_eq(a.stuck, before, "a solved room stops counting")
+
+
+# --- C3: the smallest text ---------------------------------------------------------
+
+const TEXT_FLOOR := 8
+## Files written for the expansion: nothing in them may draw under the floor.
+const STRICT := ["system_menu.gd", "cut_room.gd", "system_link.gd", "cut_door.gd", "keepsake.gd", "fireworks.gd"]
+## Older draw sites under the floor, counted on 2026-11-10. This may only go
+## down: enlarging one means lowering this number in the same commit.
+const OLDER_UNDER_FLOOR := 23
+
+
+func _sizes_under_floor() -> Array:
+	var found: Array = []
+	var stack := ["res://scripts"]
+	var rx := RegEx.new()
+	rx.compile("draw_(?:multiline_)?string\\(.*,\\s*(?:-1|[\\w.\\s*+\\-()]+),\\s*(\\d+)\\s*(?:,|\\))")
+	while not stack.is_empty():
+		var dir: String = stack.pop_back()
+		for sub in DirAccess.get_directories_at(dir):
+			stack.append(dir.path_join(sub))
+		for f in DirAccess.get_files_at(dir):
+			if not f.ends_with(".gd"):
+				continue
+			var n := 0
+			for line in FileAccess.get_file_as_string(dir.path_join(f)).split("\n"):
+				n += 1
+				var m := rx.search(line)
+				if m and int(m.get_string(1)) < TEXT_FLOOR and int(m.get_string(1)) > 1:
+					found.append([f, n, int(m.get_string(1))])
+	return found
+
+
+func test_no_text_under_the_floor_in_the_expansion_and_no_more_elsewhere() -> void:
+	var under := _sizes_under_floor()
+	var strict := under.filter(func(e: Array) -> bool: return e[0] in STRICT)
+	check(strict.is_empty(), "the expansion's files draw nothing under %d px: %s" % [TEXT_FLOOR, strict])
+	var older := under.filter(func(e: Array) -> bool: return e[0] not in STRICT)
+	check(older.size() <= OLDER_UNDER_FLOOR, "older small text may only shrink in number (%d, was %d): %s" % [older.size(), OLDER_UNDER_FLOOR, older])

@@ -126,6 +126,10 @@ var session_frayed: Array[String] = []
 ## Story.CONSUMED_TONE people flinch; at Story.CONSUMED_OUT Slot 2 offers
 ## the console instead of the slot.
 var consumed := 0
+## Secrets (by name, Story.secrets) found in saves the owner has since
+## purged, kept by a Kind purge (Settings.purge_mode) so the Records
+## still show them. A Full wipe forgets these too.
+var kept_secrets: Array[String] = []
 ## This session: glitch id -> times fired. At the next session the one she
 ## leaned on most (PATCH_MIN or more) is the one the owner has patched.
 var glitch_uses: Dictionary = {}
@@ -844,6 +848,26 @@ func learn_truth() -> void:
 	save_memory()
 
 
+## A Kind purge's new game: the owner forgets everything, the save's
+## people and places start over, and the Records keep what was found
+## (the endings seen, the secrets, and that the festival was played).
+func wipe_kind() -> void:
+	var endings := endings_seen.duplicate()
+	var secrets: Array[String] = []
+	for s: Array in Story.secrets():
+		if s[2]:
+			secrets.append(str(s[0]))
+	var festival := [festival_seen, festival_choice]
+	_leave_guard(false)
+	clear_state()
+	endings_seen.assign(endings)
+	kept_secrets.assign(secrets)
+	festival_seen = festival[0]
+	festival_choice = festival[1]
+	save_memory()
+	SafeFile.remove_copies(_path)
+
+
 ## Debug / "new game": forget everything the owner learned.
 func wipe() -> void:
 	_leave_guard(false)
@@ -874,6 +898,7 @@ func clear_state() -> void:
 	knows_truth = false
 	frayed.clear()
 	consumed = 0
+	kept_secrets.clear()
 	glitch_uses.clear()
 	patched_glitch = ""
 	sheds = 0
@@ -989,6 +1014,7 @@ func save_memory() -> bool:
 		"frayed": frayed,
 		"sheds": sheds,
 		"consumed": consumed,
+		"kept_secrets": kept_secrets,
 		"glitch_uses": glitch_uses,
 		"patched_glitch": patched_glitch,
 		"husk_area": husk_area,
@@ -1213,6 +1239,12 @@ func load_memory() -> void:
 	sheds = _int(data, "sheds", 0)
 	# Saves from before the expansion: what she holds now is what she took.
 	consumed = _int(data, "consumed", frayed.size(), 64)
+	kept_secrets.clear()
+	var kept_names: Variant = data.get("kept_secrets")
+	if kept_names is Array:
+		for secret_name: Variant in kept_names:
+			if secret_name is String and secret_name not in kept_secrets:
+				kept_secrets.append(secret_name)
 	glitch_uses.clear()
 	var uses: Variant = data.get("glitch_uses")
 	if uses is Dictionary:

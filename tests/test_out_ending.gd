@@ -125,6 +125,7 @@ func test_the_frame_blinks_first_and_misses_whoever_stepped_away() -> void:
 	var w := await _in_menu()
 	var a: SystemMenu = w.area
 	check_eq(a.phase, SystemMenu.Phase.GRACE, "it doesn't look for her the moment she arrives")
+	a.first_aimed = true  # past the first, harmless press (test_fair_and_readable covers that one)
 	w.player.global_position = SystemMenu.tile_rect(1).get_center()
 	a.left = 0.0
 	a.area_process(0.016)
@@ -145,6 +146,7 @@ func test_delete_on_her_tile_kills_a_rue_wearing_nothing() -> void:
 	var w := await _in_menu()
 	var a: SystemMenu = w.area
 	check(a.shields.is_empty(), "nothing worn")
+	a.first_aimed = true
 	w.player.global_position = SystemMenu.tile_rect(2).get_center()
 	a.left = 0.0
 	a.area_process(0.016)
@@ -162,6 +164,7 @@ func test_the_pieces_she_wears_take_the_first_presses() -> void:
 	var w := await _in_menu()
 	var a: SystemMenu = w.area
 	check_eq(a.shields.size(), 2, "two pieces worn")
+	a.first_aimed = true
 	w.player.global_position = SystemMenu.tile_rect(0).get_center()
 	for press_n in 2:
 		for step in 3:

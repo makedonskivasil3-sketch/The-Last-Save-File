@@ -1052,7 +1052,16 @@ const ENDINGS_RECORD := [
 ]
 
 ## Things you can find or do, beyond the endings. [name, hint].
+## The Records' secrets: found in this save, or in one a Kind purge cleaned
+## (OwnerMemory.kept_secrets).
 static func secrets() -> Array:
+	var out := _live_secrets()
+	for s: Array in out:
+		s[2] = s[2] or str(s[0]) in OwnerMemory.kept_secrets
+	return out
+
+
+static func _live_secrets() -> Array:
 	return [
 		["Pip", "Something small lives out of bounds.", OwnerMemory.found_pip],
 		["The Archivist", "Someone keeps the cut content.", OwnerMemory.met_archivist],
@@ -1122,6 +1131,10 @@ const PURGED_QUESTION := "Slot 1 is clean. There's nothing of you left to load."
 const PURGED_CHOICES := ["Restore the intruder  (a new game: the owner forgets everything)", "Back to the title"]
 const PURGED_CONFIRM := "Restore the intruder? Every ending, memory and secret in the Records is forgotten too."
 const PURGED_CONFIRM_CHOICES := ["Yes, forget everything", "No"]
+## The same two lines under a Kind purge (Settings.purge_mode 0): the
+## question says exactly what is kept before she agrees.
+const PURGED_CONFIRM_KIND := "Restore the intruder? The save starts over: memories, people and the journal are gone. The endings and secrets in the Records are kept."
+const PURGED_CONFIRM_CHOICES_KIND := ["Yes, start over", "No"]
 ## On the death card when one more death or quit would end it.
 const PURGE_WARNING := "one more death or quit, and the owner won't let you back in. ever."
 

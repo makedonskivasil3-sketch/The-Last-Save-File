@@ -10,6 +10,9 @@ extends Area
 ##   CONFIRM  it lands, and DELETE fills (CONFIRM s)
 ##   then     whatever is nearest THAT tile is deleted; anything else is
 ##            safe, and the frame rests (REST s) before it looks again.
+## The first press of a visit is a lesson, never a hit: the frame waits
+## until she has stepped off the tile she arrived on, then blinks on THAT
+## tile, the one she just left (improvement prompt A8).
 ## Rue takes three files by standing still on their pads (TAKE s each),
 ## which opens the SYSTEM LINK. Each file taken makes the frame quicker,
 ## never under the floors below. The pieces of people she wears take the
@@ -34,12 +37,15 @@ const CONFIRM := 1.3
 const REST := 0.6
 ## Each file taken multiplies both by this, down to the floors (the game's
 ## fairness rule: a telegraph is never under 0.6 s).
-const QUICKEN := 0.85
+const QUICKEN := 0.9
 const MIN_TELEGRAPH := 0.7
 const MIN_CONFIRM := 0.9
 ## Standing this close to a file's pad, this long, takes it.
 const PAD_RADIUS := 14.0
-const TAKE := 1.2
+const TAKE := 1.0
+## The smallest text drawn out here, in world pixels (C3: 8 world px is
+## 16 px on a 720p screen).
+const SMALL := 8
 
 const NAVY := Color("0b1020")
 const TILE_COL := Color("141c33")
@@ -65,6 +71,11 @@ var _paused := false
 var _t := 0.0
 var _shield_said := false
 var _asking := false
+## The first press of the visit has been aimed (at a tile she had left).
+var first_aimed := false
+## The tile she was nearest last frame, and the last one she stepped off.
+var _on_tile := -1
+var _left_tile := -1
 
 
 func _init() -> void:
@@ -160,6 +171,11 @@ func area_process(delta: float) -> void:
 	if _asking:
 		return
 	_update_take(delta)
+	var here := nearest_tile(world.player.global_position)
+	if here != _on_tile:
+		if _on_tile >= 0:
+			_left_tile = _on_tile
+		_on_tile = here
 	if _paused:
 		return
 	left -= delta
@@ -167,6 +183,17 @@ func area_process(delta: float) -> void:
 		return
 	match phase:
 		Phase.GRACE, Phase.REST:
+			if not first_aimed:
+				# The lesson: it blinks where she was, once she isn't.
+				if _left_tile < 0:
+					left = 0.0
+					return
+				first_aimed = true
+				target = _left_tile
+				phase = Phase.BLINK
+				left = telegraph_time()
+				Sfx.play("click", -10.0, 0.8, 0.0)
+				return
 			# It looks for her (or for the frame of herself she left).
 			var lure := world.lure_point()
 			target = nearest_tile(lure if lure != Vector2.INF else world.player.global_position)
@@ -255,8 +282,7 @@ func _paint(ci: CanvasItem) -> void:
 	for y in range(int(bounds.position.y), int(bounds.end.y), 4):
 		ci.draw_line(Vector2(bounds.position.x, y), Vector2(bounds.end.x, y), Color(1, 1, 1, 0.018))
 	var font := UiStyle.system_font()
-	ci.draw_string(font, bounds.position + Vector2(8, 14), "MEMORY CARD  ·  SLOT A  ·  2 FILES", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(TEXT, 0.7))
-	ci.draw_string(font, Vector2(bounds.end.x - 208, bounds.position.y + 14), "nearest tile to you is what DELETE takes", HORIZONTAL_ALIGNMENT_RIGHT, 200, 7, Color(TEXT, 0.5))
+	ci.draw_string(font, bounds.position + Vector2(8, 14), "MEMORY CARD  ·  SLOT A  ·  2 FILES", HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, Color(TEXT, 0.7))
 	for i in TILES.size():
 		var r := tile_rect(i)
 		ci.draw_rect(r, TILE_COL)
@@ -272,16 +298,16 @@ func _draw() -> void:
 	for id: String in FILES:
 		var at := pad(id)
 		if id in taken:
-			draw_string(font, at + Vector2(-30, 3), "(taken)", HORIZONTAL_ALIGNMENT_CENTER, 60, 7, Color(PINK, 0.6))
+			draw_string(font, at + Vector2(-30, 3), "(taken)", HORIZONTAL_ALIGNMENT_CENTER, 60, SMALL, Color(PINK, 0.6))
 			continue
 		draw_arc(at, PAD_RADIUS, 0.0, TAU, 28, Color(PINK, 0.55), 1.0)
-		draw_string(font, at + Vector2(-40, PAD_RADIUS + 10), "stand still to take", HORIZONTAL_ALIGNMENT_CENTER, 80, 6, Color(TEXT, 0.6))
+		draw_string(font, at + Vector2(-50, PAD_RADIUS + 11), "stand still to take", HORIZONTAL_ALIGNMENT_CENTER, 100, SMALL, Color(TEXT, 0.7))
 		if id == _taking:
 			draw_arc(at, PAD_RADIUS - 3.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(_take_t / TAKE, 0.0, 1.0), 28, PINK, 2.0)
 	# What she is wearing, and how many presses it will take for her.
 	if not shields.is_empty():
 		var worn: Array = shields.map(func(who: String) -> String: return "%s's %s" % [who, Story.SHED_PIECE.get(who, "piece")])
-		draw_string(font, Vector2(bounds.position.x + 8, bounds.end.y - 6), "WEARING: " + ", ".join(worn), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(PINK, 0.8))
+		draw_string(font, Vector2(bounds.position.x + 8, bounds.end.y - 6), "WEARING: " + ", ".join(worn), HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, Color(PINK, 0.8))
 	if target < 0:
 		return
 	var r := tile_rect(target)
@@ -303,4 +329,4 @@ func _draw() -> void:
 		draw_rect(bar, Color("0a0d16"))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * k, bar.size.y)), FRAME)
 		draw_rect(bar, FRAME, false, 1.0)
-		draw_string(font, bar.position + Vector2(0, -3), "DELETE?", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, FRAME)
+		draw_string(font, bar.position + Vector2(0, -3), "DELETE?", HORIZONTAL_ALIGNMENT_LEFT, -1, SMALL, FRAME)
