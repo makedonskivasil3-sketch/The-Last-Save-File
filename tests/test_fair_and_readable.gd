@@ -245,6 +245,10 @@ func test_the_static_stops_getting_quicker_at_the_cap() -> void:
 	check(Area.static_interval(4) < Area.static_interval(0), "it is quicker at purge 4 than at none")
 	check_eq(Area.static_interval(5), Area.static_interval(4), "and no quicker at 5")
 	check_eq(Area.static_interval(6), Area.static_interval(Area.STATIC_PURGE_CAP), "nor at 6")
+	for purge in OwnerMemory.MAX_PURGE + 1:
+		var rate := Area.static_burst(purge) / Area.static_interval(purge)
+		check(rate <= Area.STATIC_MAX_RATE + 0.01, "purge %d: %.1f cells a second, never over the cap" % [purge, rate])
+		check(rate * Erasure.CELL <= 45.0, "which is under half her walking speed (%.0f px/s)" % (rate * Erasure.CELL))
 
 
 func test_the_static_waits_while_it_is_held() -> void:
@@ -275,3 +279,31 @@ func test_a_reload_gives_two_seconds_and_shows_them() -> void:
 	check_eq(rings.size(), 1, "a ring is drawn round her")
 	await wait(0.5)
 	check(rings[0].left < OwnerMoves.GRACE and rings[0].left > 0.0, "and it is closing")
+
+
+func test_a_reload_takes_back_the_static_grown_since_the_autosave() -> void:
+	var w := await start_session()
+	await go_to(w, "square", "house")
+	var e: Erasure = w.area.erasure
+	e.seed_at(w.player.global_position + Vector2(120, 0))
+	e._t += 30.0  # that cell is old: it was in the autosave
+	var old := e.cell_count()
+	e.seed_at(w.player.global_position + Vector2(40, 0))
+	e.seed_at(w.player.global_position + Vector2(48, 0))
+	check_eq(e.cell_count(), old + 2, "two cells grew since")
+	check_eq(e.rewind(10.0), 2, "the reload takes exactly those back")
+	check_eq(e.cell_count(), old, "and leaves what was already there")
+	check(not e.is_void(w.player.global_position + Vector2(40, 0)), "the ground she is dragged back over is floor again")
+
+
+func test_the_static_never_starts_beside_her() -> void:
+	var w := await start_session()
+	await go_to(w, "square", "house")
+	var e: Erasure = w.area.erasure
+	# Stand in a corner, where two edges are within reach, and seed many times.
+	w.player.global_position = e.bounds.position + Vector2(10, 10)
+	for i in 200:
+		e.rng.seed = i
+		e.seed_on_edge()
+	check_eq(e.nearest_cell(w.player.global_position, Erasure.SEED_CLEARANCE - Erasure.CELL), Vector2.INF, "200 seeds, none within the clearance of where she stands")
+	check(e.cell_count() > 20, "and it does still seed (%d cells)" % e.cell_count())

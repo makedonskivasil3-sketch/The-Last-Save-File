@@ -33,6 +33,7 @@ var hold := 0.0
 
 var _cells: Dictionary = {}     # Vector2i -> true, every erased cell
 var _young: Dictionary = {}     # Vector2i -> birth time, still flickering
+var _born: Dictionary = {}      # Vector2i -> birth time, every cell (for rewind)
 var _mature: Array[Vector2i] = []
 var _frontier: Dictionary = {}  # Vector2i -> true, erased cells with a free neighbour
 var _cols := 0
@@ -105,6 +106,32 @@ func scrub(world_pos: Vector2, radius: float) -> int:
 				removed.append(c)
 	for c in removed:
 		_cells.erase(c)
+		_born.erase(c)
+		_young.erase(c)
+		_frontier.erase(c)
+		_mature.erase(c)
+	for c in removed:
+		for dir in DIRS:
+			if _cells.has(c + dir):
+				_refresh_frontier(c + dir)
+	if not removed.is_empty():
+		_mature_layer.queue_redraw()
+	return removed.size()
+
+
+## The owner loaded an autosave from `seconds` ago: the static that grew
+## since then was never in that save, so it is gone (OwnerMoves). A reload
+## must never drag Rue back behind a wall of static that wasn't there when
+## she walked that way. Returns how many cells went.
+func rewind(seconds: float) -> int:
+	var since := _t - seconds
+	var removed: Array[Vector2i] = []
+	for c: Vector2i in _born:
+		if float(_born[c]) > since:
+			removed.append(c)
+	for c in removed:
+		_cells.erase(c)
+		_born.erase(c)
 		_young.erase(c)
 		_frontier.erase(c)
 		_mature.erase(c)
@@ -140,12 +167,24 @@ func _start_pending(delta: float) -> void:
 			_pending.remove_at(i)
 
 
+## The static never starts this close to whoever it is hunting: a cell is
+## lethal 0.8 s after it appears, and she may have just walked in at that
+## edge (purge-5 bot, 2026-11-10: dead one second after arriving).
+const SEED_CLEARANCE := 72.0
+
+
 func seed_on_edge() -> void:
-	match rng.randi() % 4:
-		0: _add(Vector2i(rng.randi() % _cols, 0))
-		1: _add(Vector2i(rng.randi() % _cols, _rows - 1))
-		2: _add(Vector2i(0, rng.randi() % _rows))
-		_: _add(Vector2i(_cols - 1, rng.randi() % _rows))
+	var pick := Vector2i.ZERO
+	for attempt in 16:
+		match rng.randi() % 4:
+			0: pick = Vector2i(rng.randi() % _cols, 0)
+			1: pick = Vector2i(rng.randi() % _cols, _rows - 1)
+			2: pick = Vector2i(0, rng.randi() % _rows)
+			_: pick = Vector2i(_cols - 1, rng.randi() % _rows)
+		if target == null or not is_instance_valid(target) \
+				or _cell_rect(pick).get_center().distance_to(target.global_position) >= SEED_CLEARANCE:
+			break
+	_add(pick)
 
 
 func cell_count() -> int:
@@ -218,6 +257,7 @@ func _add(c: Vector2i) -> void:
 		return
 	_cells[c] = true
 	_young[c] = _t
+	_born[c] = _t
 	if active:
 		Sfx.erase_tick()
 	_refresh_frontier(c)

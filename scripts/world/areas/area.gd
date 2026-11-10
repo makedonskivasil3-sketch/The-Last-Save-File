@@ -51,9 +51,22 @@ var has_dust := false
 const STATIC_PURGE_CAP := 4
 
 
+## The most cells the static may grow in a second, whatever the purge: 5.5
+## cells of 8 px is 44 px/s, under half of Rue's walking speed (90 px/s),
+## so ground it is heading for can always be left on foot.
+const STATIC_MAX_RATE := 5.5
+
+
+## Cells grown per tick at a purge level.
+static func static_burst(purge: int) -> int:
+	@warning_ignore("integer_division")
+	return 1 + mini(purge, STATIC_PURGE_CAP) / 3
+
+
 ## Seconds between the static's growth ticks at a purge level.
 static func static_interval(purge: int) -> float:
-	return maxf(0.2, 0.45 - 0.04 * mini(purge, STATIC_PURGE_CAP))
+	var plain := maxf(0.2, 0.45 - 0.04 * mini(purge, STATIC_PURGE_CAP))
+	return maxf(plain, static_burst(purge) / STATIC_MAX_RATE)
 
 
 func light_surfaces(ambient_level: float, surface_boost: float) -> void:
@@ -342,7 +355,7 @@ func start_erasure(extra_seeds: Array[Vector2] = [], seed_deaths := true) -> voi
 	# Quicker with every purge step up to STATIC_PURGE_CAP, and no quicker
 	# after: late runs must stay walkable (improvement prompt A6).
 	erasure.interval = static_interval(OwnerMemory.purge)
-	erasure.burst = 1 + OwnerMemory.purge / 3
+	erasure.burst = static_burst(OwnerMemory.purge)
 	if seed_deaths:
 		# (Not where you're standing: arriving onto static you can't see
 		# yet isn't a fair death.)

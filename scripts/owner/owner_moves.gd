@@ -247,6 +247,9 @@ func load_last_save(force := false) -> void:
 		_end_rewind()
 		return
 	_apply(snap)
+	var erasure: Variant = world.area.get("erasure")
+	if erasure is Erasure:
+		erasure.rewind(_clock - float(snap.t))  # that static wasn't in the autosave
 	_undo_glitches()
 	_history.resize(mini(target + 1, _history.size()))
 	_end_rewind()
