@@ -696,6 +696,11 @@ static func _epilogue_people(ending: String) -> Array:
 	if OwnerMemory.guestbook_restored and ending not in DARK_ENDINGS:
 		lines.append("tobben's guest book lies open: two names, two handwritings.")
 	if ending not in DARK_ENDINGS:
+		if OwnerMemory.has_event("mira.sill_full"):
+			lines.append("on mira's windowsill: a wick end, a blank page, a piece of the dark. she tells the room about each of them." if ending != "message"
+				else "the owner stops at mira's window. three things on the sill that he never put in the game. he leaves them where they are.")
+		if OwnerMemory.has_event("tobben.fireworks_lit"):
+			lines.append("tobben is writing an order for more fireworks. there is nobody to send it to. he is writing it anyway.")
 		if OwnerMemory.has_event("archivist.walked"):
 			lines.append("in the archive the desk is empty. the archivist is at the window, eleven steps away, watching the square he used to file.")
 		elif ArchiveArea.line_decided():
@@ -1056,6 +1061,8 @@ static func secrets() -> Array:
 		["Mira saw the square", "Someone has never left her room.", OwnerMemory.mira_quest == "pinned"],
 		["The second controller", "Arin's front door is only locked. Look under the couch.", OwnerMemory.found_controller],
 		["A last line", "Someone was cut before anybody wrote how he ends.", OwnerMemory.has_event("archivist.line_written") or OwnerMemory.has_event("archivist.line_left")],
+		["The windowsill", "Someone who can't leave her room would like to know what else there is.", OwnerMemory.has_event("mira.sill_full")],
+		["Three years late", "Something from the festival is still under a counter. It wants an audience.", OwnerMemory.has_event("tobben.fireworks_lit")],
 	]
 
 

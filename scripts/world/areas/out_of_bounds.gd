@@ -73,6 +73,7 @@ func _init() -> void:
 
 func build() -> void:
 	setup_common()
+	Keepsake.place_in(self)  # for Mira's sill, once she has asked
 	add_boundary()
 
 	pillar = Passage.new()

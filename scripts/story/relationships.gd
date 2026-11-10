@@ -71,10 +71,20 @@ const EVENTS := {
 	"rue.own_press": "At Arin's save point you stopped tapping twice first, and pressed once.",
 	"mira.board_checked": "You checked the board for Mira: her note is still up.",
 	"mira.festival": "Mira watched the lantern festival from the window. She saw you light the last one.",
+	"mira.asked_beyond": "Mira asked you to bring her something from the places she can't go.",
+	"mira.keep_wick": "Took a wick end from the lantern workshop, for Mira.",
+	"mira.keep_page": "Took a blank page from the Archive, for Mira.",
+	"mira.keep_dark": "Took a piece of where the floor isn't, from under the well, for Mira.",
+	"mira.gave_wick": "Gave Mira the wick end. It smells like the festival she only watched.",
+	"mira.gave_page": "Gave Mira the blank page: the only thing in her room nobody has decided yet.",
+	"mira.gave_dark": "Gave Mira a piece of what's under the world. She put it at the far end of the sill.",
+	"mira.sill_full": "Mira's windowsill holds three places she will never stand in.",
 	"wren.lantern": "Wren told you the lantern by the well has been lit since the festival.",
 	"tobben.met": "Met Tobben at his stall.",
 	"tobben.fireworks": "Tobben still keeps the festival's fireworks under his counter.",
 	"tobben.guestbook": "You wrote RUE back in Tobben's guest book.",
+	"tobben.fireworks_offered": "Tobben said he would light the festival fireworks, if somebody stood by the well to watch.",
+	"tobben.fireworks_lit": "Tobben lit the festival fireworks, three years late. You watched from the well. So did Arin.",
 	"tobben.caught": "You caught Tobben on his way to the notice board. He went back to his stall.",
 	"tobben.crossed_out": "Tobben scratched his own name off the notice board.",
 	"tobben.restored": "You brought Tobben back from the Recycle Bin.",
@@ -329,14 +339,80 @@ static func wren_lines() -> Array:
 		+ WREN_GAME_START + [WREN_GAME_NUDGE] + WREN_GAME_SHOW + [WREN_GAME_WALKING] + WREN_GAME_OK + WREN_GAME_NO + [WREN_R_FIXED, WREN_CHALK_ASK_AGAIN]
 
 
+## Mira's own story (the expansion): she has seen the square once and can't
+## go again, so Rue brings the rest of the world to her sill, a piece at a
+## time (Keepsake). One step a conversation.
+const MIRA_BEYOND := [
+	"I've seen the square now. Once. I keep thinking there must be more behind it.",
+	"I can't go again. He's watched the door since the note. But you go everywhere.",
+	"Bring me something from where I can't go? Anything small. I'll keep it on the sill.",
+]
+const MIRA_BEYOND_CARRIED := "My note's on the board. A piece of me got out, at least. I keep thinking about what's past it."
+const MIRA_GIVEN := {
+	"wick": [
+		"A wick end. It smells like the festival. I watched that whole afternoon through glass and never smelled it.",
+		"There's a workshop under the Archive? ...There's an Archive?",
+	],
+	"page": [
+		"A blank page. From a place that keeps everything written down.",
+		"I like that it's blank. It's the only thing in this room nobody has decided yet.",
+	],
+	"dark": [
+		"It's... nothing. A piece of where the floor isn't. It's cold.",
+		"So that's what's under us. I'm putting it at the far end of the sill.",
+	],
+}
+const MIRA_SILL_FULL := [
+	"Three places I'll never stand in. I can see all of them from the table now.",
+	"That's more of the world than Arin ever brought back, and he's the hero.",
+]
+
+
+static func _mira_window() -> Dictionary:
+	if not has("mira.asked_beyond"):
+		var ask: Array = MIRA_BEYOND.duplicate()
+		if not has("mira.pinned"):
+			ask[0] = MIRA_BEYOND_CARRIED  # she never saw the square: her note did
+		return {"lines": ask, "id": "mira.beyond", "commit": ["mira.asked_beyond"]}
+	var item := Keepsake.carried()
+	if item == "":
+		return {}
+	var lines: Array = MIRA_GIVEN[item].duplicate()
+	var commit: Array = ["mira.gave_" + item]
+	var last := Keepsake.ORDER.all(func(other: String) -> bool: return other == item or Keepsake.given(other))
+	if last:
+		lines.append_array(MIRA_SILL_FULL)
+		commit.append("mira.sill_full")
+	return {"lines": lines, "id": "mira.gave_" + item, "commit": commit}
+
+
 static func mira_lines() -> Array:
-	return MIRA_ESCORT + MIRA_ASK_AGAIN + [MIRA_HUSHED] + MIRA_AFTER_DEATH + MIRA_AFTER_RESTORE + MIRA_AFTER_PINNED + MIRA_STILL_UP \
+	return MIRA_BEYOND + [MIRA_BEYOND_CARRIED] + MIRA_GIVEN.wick + MIRA_GIVEN.page + MIRA_GIVEN.dark + MIRA_SILL_FULL + MIRA_ESCORT + MIRA_ASK_AGAIN + [MIRA_HUSHED] + MIRA_AFTER_DEATH + MIRA_AFTER_RESTORE + MIRA_AFTER_PINNED + MIRA_STILL_UP \
 		+ MIRA_AFTER_NOTE_LOST + [MIRA_WREN_GONE, MIRA_WREN_SAFE, MIRA_GREETING, MIRA_GREETING_FADED, MIRA_GREETING_HUSHED] \
 		+ [MIRA_FESTIVAL_OPEN] + MIRA_FESTIVAL_HOW.values() + [MIRA_FESTIVAL_LAST]
 
 
 static func tobben_lines() -> Array:
-	return [TOBBEN_GREETING, TOBBEN_GREETING_BOOK] + TOBBEN_FESTIVAL
+	return [TOBBEN_GREETING, TOBBEN_GREETING_BOOK] + TOBBEN_FESTIVAL + TOBBEN_FIREWORKS_OFFER + [TOBBEN_FIREWORKS_AGAIN] + TOBBEN_AFTER_FIREWORKS
+
+
+## Tobben's own story (the expansion): the fireworks he never set off. He
+## will only light them for an audience: two names in the book, and
+## somebody standing by the well to see.
+const TOBBEN_FIREWORKS_OFFER := [
+	"Two names in the book again. That's two of us who remember the festival.",
+	"The fireworks. I'd light them. Three years I've said I would, if anybody stood by the well to watch.",
+	"It'd be loud. He'd hear. He'd stop and look up, mind. Everybody does.",
+]
+const TOBBEN_FIREWORKS_AGAIN := "They're still under the counter. Say the word and stand by the well."
+const TOBBEN_AFTER_FIREWORKS := [
+	"Three years. Worth it. Don't tell him I said so.",
+	"He was looking up as well. Did you see? Same as when he was little.",
+]
+const FIREWORKS_ASK := "Tobben will light the festival fireworks if you stand by the well. Loud: the owner hears (+%d awareness), and Arin stops to watch."
+const FIREWORKS_CHOICES := ["Light them", "Not now"]
+## The session Rue last said "not now" (he doesn't ask twice in one).
+static var fireworks_declined_session := -1
 
 
 ## Records an event once; the session it happened in is kept.
@@ -510,6 +586,11 @@ static func _mira_news(ask_ready: bool) -> Dictionary:
 			told = _once("mira.still_up", MIRA_STILL_UP)
 			if not told.is_empty():
 				return told
+	# Her own story, once her note is up (walked there herself, or carried).
+	if OwnerMemory.mira_quest == "pinned" and (not has("mira.pinned") or OwnerMemory.has_conversation("mira.after_pinned")):
+		var sill := _mira_window()
+		if not sill.is_empty():
+			return sill
 	# What the save's list tells her (not what she saw: she can't leave).
 	if OwnerMemory.is_deleted("wren"):
 		var told := _once("mira.wren_gone:%d" % OwnerMemory.event_count("wren.promise_broken"), [MIRA_WREN_GONE])
@@ -551,6 +632,14 @@ static func tobben() -> Dictionary:
 		var told := _once("tobben.name_back", [_recall("tobben", "found_guestbook")])
 		if not told.is_empty():
 			return told
+	if has("tobben.fireworks_lit"):
+		var told := _once("tobben.after_fireworks", TOBBEN_AFTER_FIREWORKS)
+		if not told.is_empty():
+			return told
+	elif OwnerMemory.guestbook_restored and has("tobben.fireworks") and fireworks_declined_session != OwnerMemory.sessions:
+		if not has("tobben.fireworks_offered"):
+			return {"lines": TOBBEN_FIREWORKS_OFFER, "id": "tobben.fireworks_offer", "commit": ["tobben.fireworks_offered"], "offer": "fireworks"}
+		return {"lines": [TOBBEN_FIREWORKS_AGAIN], "id": "", "commit": [], "offer": "fireworks"}
 	if OwnerMemory.is_deleted("wren"):
 		var told := _once("tobben.wren_gone:%d" % OwnerMemory.event_count("wren.promise_broken"), [_recall("tobben", "wren_lost")])
 		if not told.is_empty():

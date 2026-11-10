@@ -410,6 +410,9 @@ func interact_extra(node: Node2D) -> void:
 func on_dialogue_closed(who: Node) -> void:
 	if who == tobben:
 		await _offer_guestbook()
+		if _tobben_offer and is_inside_tree():
+			_tobben_offer = false
+			await _offer_fireworks()
 		return
 	if who == wren and _wren_offer:
 		_wren_offer = false
@@ -691,6 +694,7 @@ func area_process(delta: float) -> void:
 	_notice_doodles()
 	_tobben_before_walk(delta)
 	_walk_tobben(delta)
+	_fireworks_process()
 	_well_process(delta)
 	_wren_beckon(delta)
 	_mark_process()
@@ -925,6 +929,7 @@ func _tobben_lines() -> Variant:
 		return _tobben_caught()
 	# What happened between you comes first (Relationships.tobben).
 	var told := Relationships.tobben()
+	_tobben_offer = told.get("offer", "") == "fireworks"
 	if not told.is_empty():
 		return told
 	var i := _tobben_line
@@ -944,6 +949,82 @@ func _with_festival(line: String, met: bool, festival: Callable) -> Variant:
 			told["usual"] = true
 			return told
 	return [line]
+
+
+# --- Tobben's fireworks (docs/production/EXPANSION_2026-11-09.md §6) -------------
+
+## What the show costs in awareness: said in the question before it is paid.
+const FIREWORKS_COST := 25.0
+## How near the well counts as standing by it.
+const FIREWORKS_WELL_RANGE := 46.0
+const FIREWORKS_ARMED := "Tobben has the fireworks out. Stand by the well when you're ready."
+const FIREWORKS_SELF := "(three years late. they still work.)"
+const FIREWORKS_OWNER := ["...who lit those.", "we never set those off. she'd gone home before the fireworks."]
+const FIREWORKS_WREN := "They're real! I drew them wrong. They go UP."
+const FIREWORKS_OVER := "(the sky's dark again. arin is looking down.)"
+
+## Tobben just offered (Relationships.tobben): ask when his box closes.
+var _tobben_offer := false
+## Rue said yes: the show starts when she stands by the well.
+var fireworks_armed := false
+var fireworks: Fireworks
+
+
+func _offer_fireworks() -> void:
+	if Relationships.has("tobben.fireworks_lit") or fireworks_armed or not world.hud.dialogue_finished or world.ending != "":
+		return
+	world.player.frozen = true
+	var pick: int = await world.choose_safely(Relationships.FIREWORKS_ASK % int(FIREWORKS_COST), Relationships.FIREWORKS_CHOICES)
+	if not is_inside_tree() or pick < 0:
+		return
+	world.player.frozen = false
+	if pick != 0:
+		Relationships.fireworks_declined_session = OwnerMemory.sessions
+		return
+	fireworks_armed = true
+	tobben.doing = "holding a taper"
+	world.hud.say(FIREWORKS_ARMED, "system")
+
+
+func _fireworks_process() -> void:
+	if not fireworks_armed or fireworks or world.ending != "" or world.is_talking():
+		return
+	if tobben == null or not is_instance_valid(tobben) or not tobben.is_present() or _tobben_errand != "":
+		return
+	if world.player.global_position.distance_to(WELL.get_center()) <= FIREWORKS_WELL_RANGE:
+		start_fireworks()
+
+
+## The show: everybody looks up, the owner included. Paid for at once and
+## out loud (the question named the price), remembered for good.
+func start_fireworks() -> void:
+	fireworks_armed = false
+	Relationships.add("tobben.fireworks_lit")
+	fireworks = Fireworks.new()
+	add_child(fireworks)
+	fireworks.finished.connect(_fireworks_over)
+	tobben.doing = ""
+	tobben.emote("♪", 3.0)
+	if arin and is_instance_valid(arin):
+		arin.held = Fireworks.DURATION  # he stops and looks up; he touches nothing
+	world.director.notice(FIREWORKS_COST, "fireworks")
+	world.hud.say(FIREWORKS_SELF, "self")
+	world.director.say(FIREWORKS_OWNER[0])
+	get_tree().create_timer(6.0).timeout.connect(func() -> void:
+		if is_inside_tree() and world.ending == "":
+			world.director.say(FIREWORKS_OWNER[1]))
+	if wren and is_instance_valid(wren) and wren.is_present():
+		wren.emote("!", 2.5)
+		world.hud.say(FIREWORKS_WREN, "npc", "WREN")
+	if not Settings.reduce_flashing:
+		world.fx.spike(0.25 * Settings.flash_scale(), 0.4)
+	PlaytestLog.mark("tobben: fireworks lit")
+
+
+func _fireworks_over() -> void:
+	fireworks = null
+	if is_inside_tree() and world.ending == "":
+		world.hud.say(FIREWORKS_OVER, "self")
 
 
 ## With the torn page found: write Rue's name back into Tobben's book.

@@ -53,6 +53,12 @@ func _draw() -> void:
 		"pinned":
 			_cup(Vector2(-3, -1), false, true)
 			_cup_at(sill, true)  # the other one is at the window with her
+			# What Rue has brought her from the places she can't go (Keepsake).
+			var n := 0
+			for item in Keepsake.ORDER:
+				if Keepsake.given(item):
+					n += 1
+					Keepsake.paint(self, sill - position + Vector2(-7.0 * n, -0.5), item)
 		"lost":
 			_cup(Vector2(-3.5, -1), false, false)
 			_upturned(Vector2(3.5, -0.5))

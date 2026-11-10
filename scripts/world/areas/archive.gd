@@ -45,6 +45,7 @@ func _init() -> void:
 
 func build() -> void:
 	setup_common()
+	Keepsake.place_in(self)  # for Mira's sill, once she has asked
 	set_backdrop(_paint)
 	# Quiet and safe: one lamp on the Archivist's desk, the shelves fading
 	# into the dark around it.
