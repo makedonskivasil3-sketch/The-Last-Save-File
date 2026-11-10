@@ -14,6 +14,20 @@
   Ten places, seven endings, eleven secrets, six chapters.
 - Verification on this machine is recorded in the branch's last commit message and the pull request,
   not here: this page states only what was run.
+- **Milestone M1 of the improvement prompt (2026-11-10), partly done.** Built with tests
+  (`tests/test_fair_and_readable.gd`): the purge's Kind and Full modes (Kind is the default: Records
+  kept); a checkpoint at Slot 2 before the system menu; the menu's first press always lands on a tile
+  she has left; cut-room snapping, direction arrows, timed hints and a reset lever; two safe seconds
+  after an owner reload, shown as a closing ring, with the static held too; a reload takes back the
+  static grown since its autosave; the static never starts within 72 px of her and never grows faster
+  than 44 px/s. Decisions: `production/DECISIONS_2026-11-10.md`.
+- **M1 gate not met:** the purge-5 escape bot passed 5 of 7 runs on the final code (the purge-3 bot
+  5 of 5). Both failures are in the hunted square after the Archive, with no reload involved: the
+  bot is steered into the north-east corner by its own dodging. Whether a person is trapped there
+  is unknown. **Not done in M1:** the smaller HUD (C4), the web "saving / saved" mark (D4), and
+  raising the 23 older text sizes under 8 px (only the expansion's files are at the floor; a test
+  stops the older count growing). Per-place checkpoints were not built: they contradict
+  `NARRATIVE_CONTRACT.md` section 5 (one earned anchor), so that needs the author.
 - **Not verified:** no person has played any of it. The cut room is proven solvable by search, not
   proven enjoyable; the system menu's timings are designed to the 0.6 s fairness floor, not tuned.
   No bot route reaches OUT, solves the cut room or plays any of the new arcs. Two further places

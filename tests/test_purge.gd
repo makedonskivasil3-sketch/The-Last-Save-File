@@ -46,7 +46,7 @@ func test_restoring_needs_a_second_yes() -> void:
 	await wait_until(func() -> bool: return w.hud.is_choosing(), World.PURGED_CARD_DELAY + 2.0, "the purge card")
 	w.hud._chosen.emit(0)
 	await frames(3)
-	check(w.hud.is_choosing() and w.hud._choice_question.text == Story.PURGED_CONFIRM, "restoring asks first")
+	check(w.hud.is_choosing() and w.hud._choice_question.text == Story.PURGED_CONFIRM_KIND, "restoring asks first, and by default says the Records are kept")
 	w.hud._chosen.emit(1)  # No
 	await frames(3)
 	check(memory().is_purged(), "saying no keeps everything")
