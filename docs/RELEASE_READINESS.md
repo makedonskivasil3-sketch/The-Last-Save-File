@@ -109,6 +109,11 @@
   20 s, with a ring that empties. Each name is on the prompt before the hold is paid for. Tested
   by firing the glitches through the controller, not with held input; no bot route uses them.
   **Not done in A2:** an obstacle per place with exactly one clean glitch answer.
+- **Escorts and the side places (2026-11-12):** found while re-measuring Wren's route: the owner
+  kept trying to delete her during the two detours and succeeded. He can no longer take anyone
+  from the cut room, the older saves or the screenshots (`OwnerMoves.UNWATCHED`,
+  `tests/test_escort_detours.gd`). Wren's bot route takes both detours again and passes (one run,
+  331 s, at the Edge at 78).
 - **Awareness budget (A3, 2026-11-11):** `docs/production/AWARENESS_BUDGET.md` lists every rate
   and cost, and a bot test measures the two players it is tuned for: careful reaches the Edge at
   48, careless at 90, the hunt starts at 75; both match the table. Found and fixed on the way:

@@ -78,6 +78,6 @@ The careful player has 27 points to spare at the Edge: three PHASEs, or one REST
 
 ## What this does not cover
 
-- **Wren's ending.** With both detours on her route the bar reached 100 and the owner deleted her before the Edge (bot, 11 November, before the stand-still fix and before the two places eased the bar). The bot now skips the detours on that route. Whether her route survives them after the two fixes has not been re-measured.
+- **Wren's ending.** With both detours on her route the owner deleted her before the Edge. The bar was not the cause after all: while Wren walks with Rue and the bar is at 40 or more, he keeps trying to delete her, and the detours gave him 115 more seconds to do it. Fixed on 12 November: he cannot take anyone from the cut room, the older saves or the screenshots, because he is not looking there. Re-measured with both detours: the bot reaches Wren's ending in one session, 331 s, arriving at the Edge at 78 (hunted). One run.
 - **A second session.** Each purge starts the bar higher (10 a purge, up to 35) and makes it rise faster. The table is for a first run at purge 0. The purge 3 and purge 5 routes reached the Edge at 73 before the fixes: under the hunt by two points.
 - **People.** Every number here is a bot's. A person reads slower, backtracks and stands still.

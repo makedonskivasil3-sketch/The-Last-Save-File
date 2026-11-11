@@ -434,6 +434,11 @@ func _update_save(delta: float) -> void:
 
 # --- DELETE WREN ---------------------------------------------------------------------
 
+## Places the owner is not looking at while she is in them: whoever walks
+## with her is safe from him there.
+const UNWATCHED := ["cutroom", "saves", "shots"]
+
+
 func _update_wren(delta: float, aw: float) -> void:
 	var who := world.escort_id()
 	if world.bench_immune:
@@ -443,6 +448,10 @@ func _update_wren(delta: float, aw: float) -> void:
 	if who == "" or (who == "wren" and OwnerMemory.wren_saved) or (who == "mira" and world.area.area_id == "room"):
 		wren_delete = -1.0
 		_next_wren = INF
+		return
+	# He cannot take someone from a place he is not looking at: the cut room
+	# and his own older saves and screenshots. A ring already closing waits.
+	if world.area.area_id in UNWATCHED:
 		return
 	var ring_time := MIRA_RESET_TIME if who == "mira" else WREN_DELETE_TIME
 	if wren_delete >= 0.0:

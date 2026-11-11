@@ -487,11 +487,11 @@ func _archive(w: Node, with_bin: bool) -> bool:
 	# Memory 4 is under the session log now, in the owner's older saves.
 	# (Not on Wren's route: she is deleted when the bar gets high, and that
 	# route has no awareness to spare for two detours.)
-	if _ending != "wren" and w.flags.get("pointer", false) and not w.purged and not memory().has_fragment("argument"):
+	if w.flags.get("pointer", false) and not w.purged and not memory().has_fragment("argument"):
 		if not await _older_saves(w):
 			return false
 	# The screenshots folder: optional, and the bot goes every time it can.
-	if _ending != "wren" and w.flags.get("pointer", false) and not w.purged and not Screenshots.seen():
+	if w.flags.get("pointer", false) and not w.purged and not Screenshots.seen():
 		if not await _screenshots(w):
 			return false
 	if _ending == "rue" and Story.truth_ready() and not memory().knows_truth:
