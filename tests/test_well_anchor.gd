@@ -85,7 +85,7 @@ func test_the_well_follows_its_steps_in_order() -> void:
 	await wait(WellSequence.ANSWER_SECONDS + 0.4)
 	check(WellSequence.done("answered"), "stayed long enough: answered")
 	check(w.director.awareness >= before + WellSequence.ANSWER_AWARENESS * 0.8, "it cost something: the owner noticed (%.0f -> %.0f)" % [before, w.director.awareness])
-	check(memory().anchor.is_empty(), "answering keeps no place by itself")
+	check(memory().anchor.get("id", "") != "oob:pillar", "answering keeps no place under the well by itself (a door checkpoint may exist: DECISIONS #9)")
 	# What it proves: it plays her own answer back.
 	await wait(1.0)
 	await _listen(w)
@@ -149,7 +149,7 @@ func test_after_a_death_you_wake_under_the_well() -> void:
 	memory().event_at("wren.promised", 1)
 	var w := await start_session()
 	check(w.set_anchor("oob:pillar"), "anchor set")
-	check_eq(memory().anchor.keys(), ["id", "version", "session"], "a place by id: no items, no choices, no coordinates")
+	check_eq(memory().anchor.keys(), ["id", "version", "session", "progress"], "a place by id and how far along she was: no items, no choices, no coordinates")
 	await go_to(w, "square", "house")
 	var purge_before: int = memory().purge
 	w.kill("overwritten", "arin")
