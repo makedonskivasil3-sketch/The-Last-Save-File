@@ -40,6 +40,11 @@
   headless Chrome on a test export, CPU throttled four times: a save written at about 59 s reached
   IndexedDB at about 90 s and was called saved only after that. That is a software-rendered
   machine; the lag on a real device is not measured. The published build does not have this yet.
+- **Opening timings (D1, 2026-11-11), measured, nothing cut:** `tests/tour_opening_timing.gd`,
+  injected input in real time. A reader who reads every line for its reading time and does each
+  festival step as soon as asked: card over at 17 s, first control at 17 s (target 20), free in
+  Arin's room at 106 s (target 240). A skipper: 1.6 s and 11 s. The reader in this run never
+  hesitates on a step; a person will take longer, and that is not measured.
 - **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
   more story progress than the last checkpoint sets one at that door; a death wakes her there with
   the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.
