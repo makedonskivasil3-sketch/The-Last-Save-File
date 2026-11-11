@@ -1105,6 +1105,8 @@ static func death_body(reason: String, area: String, times: int, escorting: bool
 			return "the static caught up with you. it was never in a hurry."
 		"bin":
 			return "emptied with the trash. for a moment you were with everyone else the owner threw away."
+		"unloaded":
+			return "the console loaded its newest save. the east side of the square was never in it, and you were standing there."
 		"select":
 			if times >= 2:
 				return "highlighted. confirmed. he didn't even read what the tile said."
@@ -1226,6 +1228,9 @@ const DEATHS := {
 	"bin": ["EMPTIED", "the owner emptied the recycle bin. you were in it.",
 		"When the bin empties, stand in a system file's cyan shadow, on the side away from the line.",
 		"pause", "Hold {interact} standing still to PAUSE the owner: the bin can't empty while time stops."],
+	"unloaded": ["NOT IN THIS SAVE", "the console loaded its newest save. the ground you stood on was never in it.",
+		"The bar under the year shows when the newest save reloads. Be off the east side before it empties.",
+		"phase", "The bar under the year shows when the newest save reloads. Be off the east side before it empties."],
 	"select": ["HIGHLIGHTED · DELETED", "the owner pressed delete on the tile you stood on.",
 		"The frame blinks on the tile you're nearest, lands, then DELETE fills. Be nearer a different tile before it's full.",
 		"pause", "Hold {interact} standing still to PAUSE the owner: DELETE can't fill while time stops."],

@@ -70,9 +70,17 @@
   Archive's session log once she holds the pointer. One mechanic: standing still on a save point
   loads that year around her, and each year blocks something different, so the memory takes two
   loads in the right order (a test proves it cannot be walked straight). Memory 4, THE LAST TIME,
-  is here now; only memory 5 is at the Edge. **Not yet (step 2b):** no threat in the place; the bot
-  does not know it, so every bot route that needs five memories is expected to fail until then;
-  the one-run RUE route is unproven; nothing requires the place on the way to the Edge.
+  is here now; only memory 5 is at the Edge. **Step 2b (same day):** the place has its threat: the console reloads its newest save 14 s after
+  any load, warned for the last 4 s; standing on the east side then is the one death there
+  ("NOT IN THIS SAVE"), and a third save point means she can never be shut in. The bot plays the
+  place with real input (about 35 s of game time). All nine routes were run: eight passed first
+  time with 5/5 memories in one session where the route collects them; the one-run RUE route
+  failed twice and passed on the third run after the bot was taught to draw the cursor west before
+  leaving the Edge, with three deaths on the way (cursor at the Edge, static in the square, static
+  at the Edge). So a first run can now hold all five memories before the slot, but that route is
+  not yet reliable for the bot, and the Edge's road home with the cursor near it deserves a look
+  with a person. **Still open in A1:** the second new place, the step before each memory, the
+  three-times-longer route (the routes are 210 to 290 s of game time now).
 - **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
   more story progress than the last checkpoint sets one at that door; a death wakes her there with
   the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.

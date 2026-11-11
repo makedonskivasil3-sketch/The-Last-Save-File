@@ -71,7 +71,18 @@ func test_the_route_is_two_loads_and_cannot_be_walked_straight() -> void:
 	await frames(3)
 	check(reach.call(SaveStates.POINT_MIDDLE, SaveStates.MEMORY_POS), "the festival save has the east side")
 	check(not reach.call(SaveStates.ENTRY, SaveStates.MEMORY_POS), "which the crowd keeps from the entrance: it has to be loaded from the middle")
-	check(reach.call(SaveStates.MEMORY_POS, SaveStates.POINT_MIDDLE), "and she can come back")
+	check(reach.call(SaveStates.MEMORY_POS, SaveStates.POINT_SOUTH), "from the memory she can reach the south point")
+	check(not reach.call(SaveStates.MEMORY_POS, SaveStates.ENTRY), "the crowd still stands between her and the way out")
+	a.load_year(SaveStates.Year.TWO)
+	await frames(3)
+	check(reach.call(SaveStates.POINT_SOUTH, SaveStates.ENTRY), "loading two years ago there opens the way out")
+	# Reverted while north of the hedge: never shut in.
+	a.revert()
+	await frames(3)
+	check(not reach.call(SaveStates.POINT_MIDDLE, SaveStates.ENTRY), "last year: the hedge is back")
+	a.load_year(SaveStates.Year.FESTIVAL)
+	await frames(3)
+	check(reach.call(SaveStates.POINT_MIDDLE, SaveStates.POINT_SOUTH), "but the middle point still loads the festival, and the south point is reachable from there")
 
 
 func test_memory_four_lives_here_now() -> void:
@@ -85,3 +96,52 @@ func test_memory_four_lives_here_now() -> void:
 		found = found or (c is MemoryFragment and c.global_position.distance_to(SaveStates.MEMORY_POS) < 2.0)
 	check(found, "and stands on the east side")
 	check_eq(w.current_goal().get_slice(Quests.SEP, 1).get_slice("\n", 0), SaveStates.GOAL, "the goal names the mechanic")
+
+
+func test_the_newest_save_reloads_itself_with_a_warning() -> void:
+	var w := await _in_saves()
+	var a: SaveStates = w.area
+	check(SaveStates.REVERT_WARN >= 0.6, "the warning is longer than the fairness floor")
+	w.player.global_position = SaveStates.ENTRY
+	a.area_process(5.0)
+	check_eq(a.year, SaveStates.Year.LAST, "nothing counts down in the newest save")
+	a.load_year(SaveStates.Year.TWO)
+	check(absf(a.revert_in - SaveStates.REVERT_TIME) < 0.01, "a load starts the console's clock")
+	a.area_process(SaveStates.REVERT_TIME - SaveStates.REVERT_WARN - 0.5)
+	check_eq(w.hud.warning_text(), "", "quiet until the last seconds")
+	a.area_process(0.6)
+	check_eq(w.hud.warning_text(), SaveStates.REVERT_ALERT, "then it says so")
+	check_eq(a.year, SaveStates.Year.TWO, "and has not happened yet")
+	a.area_process(SaveStates.REVERT_WARN)
+	check_eq(a.year, SaveStates.Year.LAST, "then the newest save is back")
+	check_eq(w.ending, "", "on ground that save has, she is fine")
+
+
+func test_standing_on_the_east_side_when_it_reloads_is_the_only_death() -> void:
+	var w := await _in_saves()
+	var a: SaveStates = w.area
+	a.load_year(SaveStates.Year.FESTIVAL)
+	# In the hedge's row when it comes back: set down beside it.
+	w.player.global_position = SaveStates.HEDGE.get_center() + Vector2(0, 2)
+	a.revert()
+	check_eq(w.ending, "", "the hedge never grows through her")
+	check(not SaveStates.HEDGE.grow(6.0).has_point(w.player.global_position), "she is set down beside it")
+	a.load_year(SaveStates.Year.FESTIVAL)
+	w.player.global_position = SaveStates.MEMORY_POS
+	a.revert()
+	check_eq(w.ending, "death", "the east side goes, and she with it")
+	check_eq(w.last_death, "unloaded", "by its own name")
+	check(Story.DEATHS.has("unloaded") and Story.death_body("unloaded", "saves", 1, false).contains("east side"), "and the death screen says why")
+	await wait_for_new_session(w)
+
+
+func test_the_clock_waits_while_she_reads() -> void:
+	var w := await _in_saves()
+	var a: SaveStates = w.area
+	a.load_year(SaveStates.Year.FESTIVAL)
+	w.hud.show_dialogue("TEST", Color.WHITE, ["a line"])
+	await frames(2)
+	var before := a.revert_in
+	a.area_process(3.0)
+	check(absf(a.revert_in - before) < 0.01, "reading stops the console's clock")
+	await finish_dialogue(w)

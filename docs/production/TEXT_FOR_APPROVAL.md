@@ -338,5 +338,11 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [x] The owner kept the square three times. Something of the last time is in one of them.
 - [x] Under the Archive's session log: the owner's older saves of the square, one a year. Each has fewer people in it.
 - [x] (his older saves. the same square, kept three times.)
+- [x] RELOADING THE NEWEST SAVE
+- [x] AUTOLOAD  ·  %s  ·  %s
+- [x] NOT IN THIS SAVE
+- [x] the console loaded its newest save. the ground you stood on was never in it.
+- [x] The bar under the year shows when the newest save reloads. Be off the east side before it empties.
+- [x] the console loaded its newest save. the east side of the square was never in it, and you were standing there.
 
 `%s` and `%d` stand for a name or number filled in during play. ` / ` marks a line break.

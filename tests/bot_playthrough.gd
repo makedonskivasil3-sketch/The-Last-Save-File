@@ -194,6 +194,8 @@ func _play_session(w: Node, ending: String) -> String:
 	if woke == "square":
 		_step(w, "in the square (checkpoint)")
 	else:
+		if woke != "room":
+			_step(w, "woke in %s: a place the bot has no way out of" % woke)
 		# Arin's room.
 		if not memory().has_fragment("controller"):
 			if not await _room_memory(w):
@@ -441,12 +443,83 @@ func _archive(w: Node, with_bin: bool) -> bool:
 			await _go(w, [Vector2(360, 170), Vector2(525, 170), Vector2(525, 100), f.pos], 14.0)
 			await _wait_cutscene(w)
 			_step(w, "memory: %s" % f.id)
+	# Memory 4 is under the session log now, in the owner's older saves.
+	if w.flags.get("pointer", false) and not w.purged and not memory().has_fragment("argument"):
+		if not await _older_saves(w):
+			return false
 	if _ending == "rue" and Story.truth_ready() and not memory().knows_truth:
 		await _read_character_file(w)
 	if with_bin and not memory().npc_fates.is_empty():
 		await _bin(w)
 	await _go(w, [Vector2(525, 170), Vector2(300, 170), Vector2(110, 180), Vector2(80, 180)], 18.0)
 	return await _arrived(w, "square")
+
+
+## SLOT 1 · OLDER SAVES, played: load the years in the order the square
+## needs, take memory 4 off the east side before the newest save reloads,
+## and come back out. Decided each step from where she is and which year it
+## is, so a reload in the middle of it only costs time.
+func _older_saves(w: Node) -> bool:
+	if memory().has_fragment("argument"):
+		return true
+	var t0 := _now()
+	await _go(w, [Vector2(200, 172), ArchiveArea.SAVES_HATCH_POS + Vector2(0, 16)], 14.0)
+	await _interact_until_gone(w, "archive")
+	if not await _arrived(w, "saves"):
+		return false
+	for turn in 30:
+		if w.ending != "" or w.area.area_id != "saves":
+			break
+		var a: SaveStates = w.area
+		var p: Vector2 = w.player.global_position
+		var west := p.x < SaveStates.LANE_X
+		var have: bool = memory().has_fragment("argument")
+		var stand := Vector2.INF  # a save point to stand on
+		var want: int = a.year
+		if have and (west or a.year == SaveStates.Year.TWO):
+			await _go(w, [SaveStates.ENTRY, Vector2(SaveStates.ENTRY.x, a.bounds.end.y + 12.0)], 16.0)
+			continue
+		if not have and a.year == SaveStates.Year.FESTIVAL and not west:
+			if a.revert_in < 7.0:
+				await _until(func() -> bool: return not is_instance_valid(a) or a.year != SaveStates.Year.FESTIVAL, 9.0)
+				continue  # too late to cross: let it reload and load it fresh
+			await _go(w, [SaveStates.MEMORY_POS], 8.0)
+			await _wait_cutscene(w)
+			if memory().has_fragment("argument"):
+				_step(w, "memory: argument (older saves, %.0f s)" % (_now() - t0))
+				await _go(w, [Vector2(350, 120)], 6.0)  # off the east side first
+			continue
+		if west:
+			if a.year == SaveStates.Year.TWO:
+				await _go(w, [SaveStates.POINT_MIDDLE], 14.0)
+				continue
+			stand = SaveStates.POINT_WEST
+			want = SaveStates.Year.TWO
+		elif not have and (a.year == SaveStates.Year.TWO or p.y < SaveStates.HEDGE.position.y):
+			stand = SaveStates.POINT_MIDDLE
+			want = SaveStates.Year.FESTIVAL
+		elif a.year == SaveStates.Year.LAST and p.y < SaveStates.HEDGE.position.y:
+			stand = SaveStates.POINT_MIDDLE
+			want = SaveStates.Year.FESTIVAL
+		else:
+			stand = SaveStates.POINT_SOUTH
+			want = SaveStates.Year.TWO
+		await _go(w, [stand], 12.0)
+		_release_all()
+		await _until(func() -> bool: return not is_instance_valid(a) or a.year == want, 3.0)
+	if w.ending != "":
+		return false
+	if not await _arrived(w, "archive"):
+		return false
+	_step(w, "back from the older saves: memory 4 %s" % memory().has_fragment("argument"))
+	return memory().has_fragment("argument")
+
+
+## Waits for `done` or the time, and fails nothing either way.
+func _until(done: Callable, seconds: float) -> void:
+	var until := _now() + seconds
+	while _now() < until and not done.call():
+		await frames(1)
 
 
 ## The cut room, played: walk each placeholder onto its plate (it copies her
@@ -684,6 +757,10 @@ func _edge(w: Node, ending: String) -> String:
 		return await _back_to_edge(w, ending)
 	if _one_playthrough and not memory().knows_truth:
 		# Every memory now: go back for the truth rather than take the slot.
+		# (Memory 4 used to stand in the west corner, and fetching it drew the
+		# cursor away from the road home. It is in the older saves now, so the
+		# bot draws the cursor west on purpose before it turns for the road.)
+		await _go(w, [Vector2(320, 262), Vector2(92, 262)], 15.0)
 		if not await _leave_edge_south(w):
 			return "death" if w.ending == "death" else "stuck:leaving the edge"
 		if not await _truth_pieces(w):

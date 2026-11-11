@@ -19,8 +19,14 @@ extends Area
 ##
 ## What only this place holds: memory 4, THE LAST TIME (moved here from the
 ## Edge so a first run can hold four memories before it).
-## No threat yet (the next step of the brief adds one): the owner is not
-## playing these saves, so nothing here raises awareness.
+## The threat: the console wants its newest save. REVERT_TIME after any
+## load it reloads LAST YEAR by itself, warned for the last REVERT_WARN
+## seconds (a bar, a tick, an alert). The hedge comes back (she is set down
+## beside it, never inside it) and the east side goes: standing on it then
+## is the one way to die here. The clock stops while she reads or talks.
+## The owner is not playing these saves, so nothing here raises awareness.
+## Three save points mean she can never be shut in: the south one loads
+## 2 YEARS AGO again for the way out.
 
 enum Year { FESTIVAL, TWO, LAST }
 
@@ -44,7 +50,15 @@ const EAST := Rect2(380, 36, 164, 256)
 const EAST_EDGE := Rect2(380, 36, 10, 256)
 const POINT_WEST := Vector2(160, 110)
 const POINT_MIDDLE := Vector2(310, 90)
+const POINT_SOUTH := Vector2(310, 250)
+const POINTS := [POINT_WEST, POINT_MIDDLE, POINT_SOUTH]
+## The year each point loads.
+const POINT_YEARS := [Year.TWO, Year.FESTIVAL, Year.TWO]
 const POINT_R := 14.0
+const REVERT_TIME := 14.0
+const REVERT_WARN := 4.0
+const REVERT_ALERT := "RELOADING THE NEWEST SAVE"
+const REVERT_LINE := "AUTOLOAD  ·  %s  ·  %s"
 const MEMORY_POS := Vector2(470, 160)
 
 const FIRST_SELF := "(his saves. the square, three times. every year there are fewer of us in it.)"
@@ -68,6 +82,10 @@ var _on_point := -1
 var _t := 0.0
 var _bumped := {}
 var _flash := 0.0
+## Seconds until the console reloads LAST YEAR (only counts in another year).
+var revert_in := 0.0
+var _warned := false
+var _tick := 0.0
 
 
 func _init() -> void:
@@ -131,11 +149,36 @@ func load_year(y: Year) -> void:
 		return
 	year = y
 	_flash = 1.0
+	revert_in = REVERT_TIME
+	_warned = false
 	_apply()
 	Sfx.play("ui_confirm", -4.0, 0.7 + 0.15 * int(y), 0.0)
 	world.fx.spike(0.25 * Settings.flash_scale(), 0.3)
 	world.hud.say(LOAD_LINE % [YEAR_FILES[y], YEAR_NAMES[y]], "system")
 	PlaytestLog.mark("older saves: loaded", YEAR_NAMES[y])
+
+
+## The console reloads its newest save. Whoever is standing where that save
+## has no floor goes with it.
+func revert() -> void:
+	var p := world.player.global_position
+	year = Year.LAST
+	_flash = 1.0
+	revert_in = 0.0
+	_warned = false
+	_apply()
+	world.hud.say(REVERT_LINE % [YEAR_FILES[Year.LAST], YEAR_NAMES[Year.LAST]], "system")
+	world.fx.spike(0.3 * Settings.flash_scale(), 0.3)
+	PlaytestLog.mark("older saves: reverted", "to last year")
+	if p.x > EAST.position.x:
+		world.kill("erased", "unloaded")
+	elif HEDGE.grow(7.0).has_point(p):
+		# Never inside the hedge: set down on the side she was nearer.
+		world.player.global_position.y = HEDGE.position.y - 9.0 if p.y < HEDGE.get_center().y else HEDGE.end.y + 9.0
+
+
+func _busy() -> bool:
+	return world.is_talking() or world.hud.is_cinematic() or world.hud.is_dialogue_open()
 
 
 func catch_up() -> void:
@@ -155,19 +198,21 @@ func goal_text() -> String:
 
 
 func guide_point() -> Vector2:
+	var p := world.player.global_position
 	if OwnerMemory.has_fragment("argument"):
-		return ENTRY
-	if year == Year.FESTIVAL and world.player.global_position.x > LANE_X:
+		return ENTRY if year == Year.TWO or p.x < LANE_X else (POINT_SOUTH if year == Year.FESTIVAL or p.y > HEDGE.end.y else POINT_MIDDLE)
+	if year == Year.FESTIVAL and p.x > LANE_X:
 		return MEMORY_POS
+	if p.x > LANE_X and year == Year.LAST:
+		return POINT_MIDDLE if p.y < HEDGE.position.y else POINT_SOUTH
 	return POINT_MIDDLE if year == Year.TWO else POINT_WEST
 
 
-## Which save point she is standing on (-1: none): 0 west, 1 middle.
+## Which save point she is standing on (-1: none): 0 west, 1 middle, 2 south.
 func point_at(p: Vector2) -> int:
-	if p.distance_to(POINT_WEST) <= POINT_R:
-		return 0
-	if p.distance_to(POINT_MIDDLE) <= POINT_R:
-		return 1
+	for i in POINTS.size():
+		if p.distance_to(POINTS[i]) <= POINT_R:
+			return i
 	return -1
 
 
@@ -180,7 +225,21 @@ func area_process(delta: float) -> void:
 	_flash = maxf(0.0, _flash - delta * 2.5)
 	var p := world.player.global_position
 	var at := point_at(p)
-	var target: Year = Year.TWO if at == 0 else Year.FESTIVAL
+	var target: Year = POINT_YEARS[at] if at >= 0 else year
+	# The console's own clock.
+	if year != Year.LAST and not _busy() and world.ending == "":
+		revert_in -= delta
+		if revert_in <= REVERT_WARN:
+			if not _warned:
+				_warned = true
+				world.hud.alert(REVERT_ALERT)
+			_tick -= delta
+			if _tick <= 0.0:
+				_tick = 0.5
+				Sfx.play("ui_move", -8.0, 1.4, 0.0)
+		if revert_in <= 0.0:
+			revert()
+			return
 	if at >= 0 and target != year and world.player.velocity.length() < STILL and not world.is_talking():
 		_on_point = at
 		_still += delta
@@ -236,16 +295,27 @@ func _paint(ci: CanvasItem) -> void:
 		ci.draw_rect(Rect2(s + Vector2(-3, -9), Vector2(6, 9)), coats[i])
 		ci.draw_circle(s + Vector2(0, -12), 3.0, Color("e2c4a4"))
 	# Save points: a ring, filling while she stands still on it.
-	for i in 2:
-		var at: Vector2 = POINT_WEST if i == 0 else POINT_MIDDLE
-		var target: Year = Year.TWO if i == 0 else Year.FESTIVAL
+	for i in POINTS.size():
+		var at: Vector2 = POINTS[i]
+		var target: Year = POINT_YEARS[i]
 		var live := target != year
 		var col := Color(0.55, 0.95, 1.0, 0.85 if live else 0.3)
 		ci.draw_arc(at, POINT_R - 2.0, 0.0, TAU, 28, col, 1.5)
-		ci.draw_string(UiStyle.system_font(), at + Vector2(-34, -POINT_R - 4), "LOAD  %s" % ["2 YEARS AGO", "FESTIVAL"][i], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
+		ci.draw_string(UiStyle.system_font(), at + Vector2(-34, -POINT_R - 4), "LOAD  %s" % ["2 YEARS AGO", "FESTIVAL", "2 YEARS AGO"][i], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, col)
 		if _on_point == i and live:
 			ci.draw_arc(at, POINT_R - 6.0, -PI * 0.5, -PI * 0.5 + TAU * load_progress(), 28, Color(1, 1, 1, 0.95), 3.0)
 	# Which save this is, always on screen.
 	ci.draw_string(UiStyle.system_font(), bounds.position + Vector2(8, 14), "SLOT 1  ·  %s  ·  people: %d" % [YEAR_NAMES[year], PEOPLE[year]], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1.0, 0.9, 0.7, 0.8))
+	# The console's clock: a bar that empties, red for the last seconds.
+	if year != Year.LAST:
+		var left := clampf(revert_in / REVERT_TIME, 0.0, 1.0)
+		var hot := revert_in <= REVERT_WARN
+		var bar := Rect2(bounds.position + Vector2(8, 20), Vector2(150, 4))
+		ci.draw_rect(bar, Color(0, 0, 0, 0.5))
+		ci.draw_rect(Rect2(bar.position, Vector2(bar.size.x * left, bar.size.y)), Color(1.0, 0.35, 0.3) if hot else Color(1.0, 0.9, 0.7, 0.8))
+		ci.draw_string(UiStyle.system_font(), bar.position + Vector2(156, 5), "newest save reloads in %d" % ceili(revert_in), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1.0, 0.45, 0.4) if hot else Color(1.0, 0.9, 0.7, 0.7))
+		if hot and not b.east:
+			# What is about to go, shown going.
+			ci.draw_rect(EAST, Color(1.0, 0.3, 0.3, 0.10 + 0.08 * sin(_t * 12.0) if not Settings.reduce_flashing else 0.14))
 	if _flash > 0.0 and not Settings.reduce_flashing:
 		ci.draw_rect(bounds, Color(1, 1, 1, 0.18 * _flash))
