@@ -40,6 +40,29 @@ func test_full_game_escape() -> void:
 	await _playthrough("escape", 0)
 
 
+## The awareness budget, measured (improvement brief A3): a careful first
+## run reaches the Edge under the hunt, a careless one arrives hunted, and
+## both are within 15 percent of docs/production/AWARENESS_BUDGET.md.
+const BUDGET_CAREFUL := 48.0
+const BUDGET_CARELESS := 90.0
+const BUDGET_TOLERANCE := 0.15
+
+
+func test_budget_careful_and_careless() -> void:
+	_careless = false
+	await _playthrough("escape", 0)
+	var careful := _edge_aw
+	_careless = true
+	await _playthrough("escape", 0)
+	var careless := _edge_aw
+	_careless = false
+	print("BUDGET  careful %.0f (table %.0f) · careless %.0f (table %.0f) · hunt at %.0f" % [careful, BUDGET_CAREFUL, careless, BUDGET_CARELESS, OwnerDirector.HUNT])
+	check(careful >= 0.0 and careful < OwnerDirector.HUNT, "a careful first run reaches the Edge under the hunt (%.0f)" % careful)
+	check(careless >= OwnerDirector.HUNT, "a careless one arrives hunted (%.0f)" % careless)
+	check(absf(careful - BUDGET_CAREFUL) <= BUDGET_CAREFUL * BUDGET_TOLERANCE, "careful is within 15%% of the table (%.0f against %.0f)" % [careful, BUDGET_CAREFUL])
+	check(absf(careless - BUDGET_CARELESS) <= BUDGET_CARELESS * BUDGET_TOLERANCE, "careless is within 15%% of the table (%.0f against %.0f)" % [careless, BUDGET_CARELESS])
+
+
 func test_full_game_message() -> void:
 	await _playthrough("message", 0)
 
@@ -110,6 +133,11 @@ func test_full_game_unseen() -> void:
 
 ## The overwrite route glitches at every chance (a reckless player).
 var _reckless := false
+## The awareness budget's two players (docs/production/AWARENESS_BUDGET.md).
+var _careless := false
+var _careless_paid := false
+## The bar on first reaching the Edge (-1: not yet).
+var _edge_aw := -1.0
 
 
 ## The ending this run is playing for.
@@ -133,6 +161,8 @@ func _playthrough(ending: String, purge: int, square_deaths: Array = []) -> void
 	_runs = 0
 	_edge_returns = 0
 	_reckless = false  # the overwrite route turns reckless at the Edge (_be_reckless)
+	_careless_paid = false
+	_edge_aw = -1.0
 	memory().wipe()
 	memory().last_exit = "death"  # skip the boot cinematic
 	if purge > 0:
@@ -229,6 +259,8 @@ func _play_session(w: Node, ending: String) -> String:
 	if not await _north(w):
 		return _why(w, "the north road")
 	_step(w, "at the Edge")
+	if _edge_aw < 0.0:
+		_edge_aw = w.director.awareness
 	return await _edge(w, ending)
 
 
@@ -767,6 +799,19 @@ func _read_character_file(w: Node) -> void:
 
 
 func _north(w: Node) -> bool:
+	if _careless and not _careless_paid:
+		# What a careless first run spends before the Edge that a careful one
+		# does not (docs/production/AWARENESS_BUDGET.md): paid through the
+		# game's own prices, not performed.
+		_careless_paid = true
+		for id in ["phase", "freeze", "phase", "freeze"]:
+			w.glitch._pay(id)
+			await wait(1.2)
+		w.director.notice(5.0, "a note on the board")
+		w.director.notice(4.0, "read the owner's note")
+		w.director.notice(OwnerDirector.IDLE_WARN_COST, "you stood still")
+		w.director.notice(6.0, "tobben mentioned you")
+		_step(w, "careless spending paid")
 	# Planned again from wherever Rue is if the first try didn't get there
 	# (the owner's reload can move her back, e.g. to just south of the well).
 	for attempt in 2:

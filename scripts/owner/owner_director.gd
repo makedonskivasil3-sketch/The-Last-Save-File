@@ -175,7 +175,9 @@ func _process(delta: float) -> void:
 	else:
 		add_awareness(rate * delta)
 	var hidden := _world.player.sheltered
-	if not _idle_warned and not hidden and _world.player.idle_time > IDLE_WARN and awareness >= NOTICE and not _world.is_talking():
+	# (Only where he is looking: the older saves and the screenshots ask her
+	# to stand and wait, and nobody is playing those.)
+	if not _idle_warned and not hidden and _world.area.awareness_rate > 0.0 and _world.player.idle_time > IDLE_WARN and awareness >= NOTICE and not _world.is_talking():
 		_idle_warned = true
 		warn("you stopped moving. i noticed that too.")
 		notice(IDLE_WARN_COST, "you stood still")

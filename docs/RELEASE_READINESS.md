@@ -96,6 +96,12 @@
   cost a player going for Wren's ending will meet, not only a bot matter: it belongs in the
   awareness budget (A3), which is not done. Both places ease the bar slightly (rate -0.4), yet the
   bar still rose 7 points during the screenshots visit on that route; the cause was not found.
+- **Awareness budget (A3, 2026-11-11):** `docs/production/AWARENESS_BUDGET.md` lists every rate
+  and cost, and a bot test measures the two players it is tuned for: careful reaches the Edge at
+  48, careless at 90, the hunt starts at 75; both match the table. Found and fixed on the way:
+  standing still cost 5 points even in places where nobody is looking, and the two new places ask
+  her to stand and wait. The careless run's extra spending is paid through the game's prices, not
+  performed. Wren's route with the detours is not re-measured.
 - **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
   more story progress than the last checkpoint sets one at that door; a death wakes her there with
   the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.
