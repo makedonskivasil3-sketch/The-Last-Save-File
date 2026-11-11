@@ -180,13 +180,27 @@ func _playthrough(ending: String, purge: int, square_deaths: Array = []) -> void
 
 ## One session; returns "ending:<id>", "death" or "stuck:<where>".
 func _play_session(w: Node, ending: String) -> String:
-	# Arin's room.
-	if not memory().has_fragment("controller"):
-		if not await _room_memory(w):
-			return _why(w, "room memory")
-	if not await _leave_room(w):
-		return _why(w, "leaving the room")
-	_step(w, "out of the room")
+	# A death wakes her at the last place checkpoint, not always in the room.
+	var woke: String = w.area.area_id
+	if woke == "edge":
+		_step(w, "woke at the Edge's checkpoint")
+		return await _edge(w, ending)
+	if woke == "archive":
+		_step(w, "woke at the Archive's checkpoint")
+		await _go(w, [Vector2(110, 180), Vector2(80, 180)], 18.0)
+		if not await _arrived(w, "square"):
+			return _why(w, "leaving the Archive after waking there")
+		woke = "square"
+	if woke == "square":
+		_step(w, "in the square (checkpoint)")
+	else:
+		# Arin's room.
+		if not memory().has_fragment("controller"):
+			if not await _room_memory(w):
+				return _why(w, "room memory")
+		if not await _leave_room(w):
+			return _why(w, "leaving the room")
+		_step(w, "out of the room")
 	# Ashvale. Wren first, if she's coming along.
 	if ending == "wren" and w.escort == null and not memory().is_deleted("wren"):
 		if not await _take_wren(w):
