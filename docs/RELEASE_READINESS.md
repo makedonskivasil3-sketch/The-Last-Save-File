@@ -65,6 +65,14 @@
   with the earlier order switched on (`ArchiveArea.page_first = false`), which is the returning
   player's path. **A1 is not met:** the two new places, the playable step before each memory and
   the three-times-longer route are not built.
+- **SLOT 1 · OLDER SAVES (A1/A5, step 2a, 2026-11-11):** built with tests
+  (`scripts/world/areas/save_states.gd`, `tests/test_save_states.gd`). Reached by a hatch beside the
+  Archive's session log once she holds the pointer. One mechanic: standing still on a save point
+  loads that year around her, and each year blocks something different, so the memory takes two
+  loads in the right order (a test proves it cannot be walked straight). Memory 4, THE LAST TIME,
+  is here now; only memory 5 is at the Edge. **Not yet (step 2b):** no threat in the place; the bot
+  does not know it, so every bot route that needs five memories is expected to fail until then;
+  the one-run RUE route is unproven; nothing requires the place on the way to the Edge.
 - **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
   more story progress than the last checkpoint sets one at that door; a death wakes her there with
   the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.

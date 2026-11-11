@@ -60,6 +60,7 @@ const VOICE_BACK := {
 	"house": "(arin's house. the couch is still warm.)",
 	"edge": "(the edge again. it hasn't been drawn any further.)",
 	"cutroom": "(the cut room. nobody finished it while i was gone.)",
+	"saves": "(his older saves. the same square, kept three times.)",
 }
 const VOICE := {
 	"wake_first": ["...where is this?", "this body isn't mine. it's barely a body.", "i'm not supposed to be here. i can feel the save pushing back."],
@@ -150,7 +151,7 @@ const FRAGMENTS := [
 		"id": "argument",
 		"title": "MEMORY · THE LAST TIME",
 		"replay": "REPLAY · P2 · 41:07:12",
-		"area": "edge", "pos": Vector2(92, 262),
+		"area": "saves", "pos": Vector2(470, 160),
 		"lines": [
 			"boxes in the hall. my half of the room already empty.",
 			"\"you'll visit.\"  \"every weekend.\"  \"you won't.\"",

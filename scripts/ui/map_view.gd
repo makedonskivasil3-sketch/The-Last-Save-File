@@ -20,9 +20,10 @@ const NODES := {
 	"workshop": ["WORKSHOP", Vector2(0.64, 0.84)],
 	"house": ["ARIN'S HOUSE", Vector2(0.12, 0.12)],
 	"cutroom": ["CUT ROOM", Vector2(0.64, 0.12)],
+	"saves": ["OLDER SAVES", Vector2(0.89, 0.84)],
 	"sysmenu": ["SYSTEM MENU", Vector2(0.89, 0.12)],
 }
-const LINKS := [["room", "square"], ["square", "archive"], ["square", "edge"], ["square", "oob"], ["archive", "bin"], ["square", "house"], ["archive", "workshop"], ["archive", "cutroom"]]
+const LINKS := [["room", "square"], ["square", "archive"], ["square", "edge"], ["square", "oob"], ["archive", "bin"], ["square", "house"], ["archive", "workshop"], ["archive", "cutroom"], ["archive", "saves"]]
 const BOX := Vector2(84, 22)
 const CYAN := Color("8cf2ff")
 const TEXT := Color("c8b8a0")

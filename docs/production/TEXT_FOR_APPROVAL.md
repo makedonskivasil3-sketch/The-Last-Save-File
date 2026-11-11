@@ -322,4 +322,21 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [x] (the line went straight through me. it wasn't looking for me this time. it will be.)
 - [x] (it clicked on me. it missed by nothing at all. it won't miss again.)
 
+### 3.12 Added 2026-11-11: SLOT 1 · OLDER SAVES
+
+*Where:* The new place under the Archive's session log. Written and marked by Claude under the same delegation; the author can overrule. New fact: the owner kept three saves of the square, one a year, and stopped walking to its east side after the festival.
+
+- [x] (his saves. the square, three times. every year there are fewer of us in it.)
+- [x] LOADED  ·  %s  ·  %s
+- [x] (this is that save already.)
+- [x] (the festival crowd. they don't move. nobody was playing them.)
+- [x] (nobody trimmed it. nobody was here to.)
+- [x] (there's no east side in this save. he stopped walking that far.)
+- [x] Stand still on a save point to load that year. The square is not the same in each.
+- [x] The east side of the square only exists in the festival save.
+- [x] THE SAME SQUARE, THREE TIMES
+- [x] The owner kept the square three times. Something of the last time is in one of them.
+- [x] Under the Archive's session log: the owner's older saves of the square, one a year. Each has fewer people in it.
+- [x] (his older saves. the same square, kept three times.)
+
 `%s` and `%d` stand for a name or number filled in during play. ` / ` marks a line break.
