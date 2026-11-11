@@ -472,7 +472,16 @@ func _archive(w: Node, with_bin: bool) -> bool:
 			return false
 	for f in Story.fragments_in("archive"):
 		if not memory().has_fragment(f.id):
-			await _go(w, [Vector2(360, 170), Vector2(525, 170), Vector2(525, 100), f.pos], 14.0)
+			# The library ladder stands across the alcove: lean on it till it rolls clear.
+			await _go(w, [Vector2(360, 170), Vector2(525, 170), Vector2(ArchiveArea.LADDER_X, 127)], 14.0)
+			var ladder: RollingLadder = w.area.ladder
+			var until := _now() + 6.0
+			while _now() < until and not ladder.is_clear() and w.ending == "":
+				_steer(w, Vector2.UP)
+				await frames(1)
+			_release_all()
+			_step(w, "ladder rolled clear: %s" % ladder.is_clear())
+			await _go(w, [Vector2(ArchiveArea.LADDER_X, 100), f.pos], 10.0)
 			await _wait_cutscene(w)
 			_step(w, "memory: %s" % f.id)
 	# Memory 4 is under the session log now, in the owner's older saves.

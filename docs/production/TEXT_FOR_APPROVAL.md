@@ -366,4 +366,9 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [x] The wall's place is hatched while a picture is up, and red before the next one. Don't be standing in it.
 - [x] The last screenshot on the console is the load screen, the cursor on Slot 2, DELETE under it. He took a picture first.
 
+### 3.14 Added 2026-11-11: the library ladder
+
+- [x] (a library ladder, on a rail. it rolls if i lean on it.)
+- [x] (it rolled. the alcove's open.)
+
 `%s` and `%d` stand for a name or number filled in during play. ` / ` marks a line break.

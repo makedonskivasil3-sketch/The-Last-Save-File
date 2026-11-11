@@ -27,6 +27,17 @@ const CUT_DOOR_POS := Vector2(113, 54)
 ## beat): at the high window, eleven steps away.
 const WINDOW_SPOT := Vector2(320, 92)
 
+## The east alcove's west end, and the ladder across its east mouth.
+const ALCOVE_CAP := Rect2(362, 76, 8, 42)
+const LADDER_X := 516.0
+const LADDER_SHUT_Y := 97.0
+const LADDER_OPEN_Y := 56.0
+const LADDER_SELF := "(a library ladder, on a rail. it rolls if i lean on it.)"
+const LADDER_OPEN_SELF := "(it rolled. the alcove's open.)"
+var ladder: RollingLadder
+var _ladder_said := false
+var _ladder_open_said := false
+
 var archivist: Npc
 var cut_door: CutDoor
 
@@ -60,6 +71,13 @@ func build() -> void:
 	for s in SHELVES:
 		add_solid(s)
 	add_solid(DESK)
+	# The east alcove (the record of THE OWNER and the third memory) is
+	# closed at its west end and has the library ladder across its mouth.
+	add_solid(ALCOVE_CAP)
+	ladder = RollingLadder.new()
+	ladder.rail = Vector2(LADDER_OPEN_Y, LADDER_SHUT_Y)
+	ladder.position = Vector2(LADDER_X, LADDER_OPEN_Y if OwnerMemory.has_fragment("new_game") else LADDER_SHUT_Y)
+	add_child(ladder)
 	add_exit(Rect2(bounds.position.x - 8, WEST_GAP.x, 8, WEST_GAP.y - WEST_GAP.x), "square", "east")
 
 	add_sign(Vector2(bounds.position.x + 32, WEST_GAP.x - 10), "ASHVALE", Vector2.LEFT)
@@ -146,6 +164,26 @@ func build() -> void:
 	add_child(shots_hatch)
 	interactables.append(shots_hatch)
 	world.conversation_completed.connect(_on_completed)
+
+
+func area_process(delta: float) -> void:
+	if ladder == null or world.is_talking():
+		return
+	var was := ladder.is_clear()
+	var p := world.player.global_position
+	var v: Vector2 = world.player.velocity
+	if ladder.lean(p, v.normalized() if v.length() > 4.0 else Input.get_vector("move_left", "move_right", "move_up", "move_down"), delta):
+		geometry_changed(Rect2(LADDER_X - 10, 30, 20, 100))
+		if not _ladder_said:
+			_ladder_said = true
+			world.hud.say(LADDER_SELF, "self")
+	elif not _ladder_said and not ladder.is_clear() and p.distance_to(ladder.position) < 30.0:
+		_ladder_said = true
+		world.hud.say(LADDER_SELF, "self")
+	if ladder.is_clear() and not was and not _ladder_open_said:
+		_ladder_open_said = true
+		world.hud.say(LADDER_OPEN_SELF, "self")
+		PlaytestLog.mark("archive: ladder rolled clear", "")
 
 
 const SAVES_HATCH_POS := Vector2(150, 138)

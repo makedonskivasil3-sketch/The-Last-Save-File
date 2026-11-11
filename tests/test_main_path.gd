@@ -63,3 +63,43 @@ func test_a_save_that_holds_the_pointer_skips_it() -> void:
 	await interact_with(w, w.area.archivist)
 	check(str(w.hud._dialogue_lines[0]) != ArchiveArea.ARCHIVIST_ASKS[0], "he does not start over")
 	await finish_dialogue(w)
+
+
+# --- a thing to move before the third memory (brief A1) ----------------------
+
+func _reach(w: Node, from: Vector2, to: Vector2) -> bool:
+	var grid := NavGrid.new()
+	var skip: Array[RID] = [w.player.get_rid()]
+	grid.build(w.area.get_world_2d().direct_space_state, w.area.bounds, w.player.collision_mask, skip, OwnerAvatar.RADIUS)
+	return not grid.path(from, to, false).is_empty()
+
+
+func test_the_ladder_closes_the_alcove_until_she_leans_on_it() -> void:
+	var w := await start_session()
+	await go_to(w, "archive", "west")
+	await frames(3)
+	var a: ArchiveArea = w.area
+	var memory_pos: Vector2 = Story.fragments_in("archive")[0].pos
+	check(not a.ladder.is_clear(), "the ladder starts across the alcove's mouth")
+	check(not _reach(w, a.entry_point("west"), memory_pos), "the third memory cannot be walked to")
+	# Standing beside it does nothing; walking into its end rolls it.
+	w.player.global_position = Vector2(ArchiveArea.LADDER_X, a.ladder.position.y + RollingLadder.SIZE.y * 0.5 + 4.0)
+	check(not a.ladder.lean(w.player.global_position, Vector2.ZERO, 0.5), "standing still does not move it")
+	check(not a.ladder.lean(w.player.global_position, Vector2.RIGHT, 0.5), "nor walking past it")
+	var steps := 0
+	while not a.ladder.is_clear() and steps < 200:
+		steps += 1
+		a.ladder.lean(Vector2(ArchiveArea.LADDER_X, a.ladder.position.y + RollingLadder.SIZE.y * 0.5 + 4.0), Vector2.UP, 0.05)
+	check(a.ladder.is_clear(), "leaning on its south end rolls it north to the end of the rail")
+	check(steps * 0.05 < 2.5, "in a couple of seconds (%.1f)" % (steps * 0.05))
+	a.geometry_changed()
+	await frames(4)
+	check(_reach(w, a.entry_point("west"), memory_pos), "and the alcove is open")
+	check(_reach(w, a.entry_point("west"), ArchiveArea.RECORD_SPOTS[3] + Vector2(0, 14)), "the record of THE OWNER with it")
+
+
+func test_the_ladder_stays_open_for_someone_who_has_the_memory() -> void:
+	memory().fragments.append("new_game")
+	var w := await start_session()
+	await go_to(w, "archive", "west")
+	check(w.area.ladder.is_clear(), "already rolled clear")

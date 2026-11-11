@@ -96,6 +96,11 @@
   cost a player going for Wren's ending will meet, not only a bot matter: it belongs in the
   awareness budget (A3), which is not done. Both places ease the bar slightly (rate -0.4), yet the
   bar still rose 7 points during the screenshots visit on that route; the cause was not found.
+- **A step before each memory (A1, 2026-11-11):** four of the five already had one (the cracked
+  wall, the streaming floor, the older saves, the cursor at the Edge). The third did not: it now
+  sits in an alcove with the Archive's library ladder across its mouth, which rolls when she walks
+  into its end (`scripts/world/rolling_ladder.gd`, tests in `tests/test_main_path.gd`). The bot
+  rolls it with real input. The message route is now 319 s of game time.
 - **Awareness budget (A3, 2026-11-11):** `docs/production/AWARENESS_BUDGET.md` lists every rate
   and cost, and a bot test measures the two players it is tuned for: careful reaches the Edge at
   48, careless at 90, the hunt starts at 75; both match the table. Found and fixed on the way:
