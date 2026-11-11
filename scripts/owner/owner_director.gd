@@ -310,7 +310,7 @@ func _intro(previous_exit: String) -> void:
 	if OwnerMemory.patched_glitch != "":
 		var pid := OwnerMemory.patched_glitch
 		say(Glitch.OWNER_PATCHED % str(Glitch.DEFS[pid].name))
-		hud.say("%s  ·  %s costs +%d this session. Anything else you use moves the patch." % [Glitch.PATCH_TAG, Glitch.DEFS[pid].name, int(Glitch.cost(pid))], "system")
+		hud.say("%s  ·  %s costs +%d this session. Lean on a different one and the patch follows it next session." % [Glitch.PATCH_TAG, Glitch.DEFS[pid].name, int(Glitch.cost(pid))], "system")
 	# The owner starts to recognise who you are.
 	var known := 0
 	for n in Story.OWNER_RECOGNITION:

@@ -411,7 +411,7 @@ const TOBBEN_FIREWORKS_OFFER := [
 const TOBBEN_FIREWORKS_AGAIN := "They're still under the counter. Say the word and stand by the well."
 const TOBBEN_AFTER_FIREWORKS := [
 	"Three years. Worth it. Don't tell him I said so.",
-	"He was looking up as well. Did you see? Same as when he was little.",
+	"Even he stopped. Whoever he is now, he stopped.",
 ]
 const FIREWORKS_ASK := "Tobben will light the festival fireworks if you stand by the well. Loud: the owner hears (+%d awareness), and Arin stops to watch."
 const FIREWORKS_CHOICES := ["Light them", "Not now"]

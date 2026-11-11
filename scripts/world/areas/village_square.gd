@@ -959,7 +959,7 @@ const FIREWORKS_COST := 25.0
 const FIREWORKS_WELL_RANGE := 46.0
 const FIREWORKS_ARMED := "Tobben has the fireworks out. Stand by the well when you're ready."
 const FIREWORKS_SELF := "(three years late. they still work.)"
-const FIREWORKS_OWNER := ["...who lit those.", "we never set those off. she'd gone home before the fireworks."]
+const FIREWORKS_OWNER := ["...who lit those.", "we never set those off. i'd put the controller down before the fireworks."]
 const FIREWORKS_WREN := "They're real! I drew them wrong. They go UP."
 const FIREWORKS_OVER := "(the sky's dark again. arin is looking down.)"
 

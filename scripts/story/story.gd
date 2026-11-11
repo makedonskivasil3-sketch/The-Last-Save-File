@@ -657,7 +657,7 @@ static func epilogue(ending: String, found: int, pip: bool, message := 0) -> Arr
 ## What each piece she still wears does, out there (the "out" epilogue).
 const OUT_WEARING := {
 	"wren": "the pointer goes in little hops, the way a girl with a ribbon used to walk.",
-	"mira": "the wallpaper turns the pink of a dress, in a room its owner never left.",
+	"mira": "the wallpaper turns the pink of a dress. the girl who wore it never left her room.",
 	"tobben": "the speakers clear their throat. it is a shopkeeper's voice. it says: welcome.",
 }
 

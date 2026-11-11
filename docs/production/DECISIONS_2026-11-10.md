@@ -13,3 +13,7 @@ The author answered three questions himself and asked for the rest to be decided
 | 7 | Demo progress | **Does not carry over.** Demo saves stay separate. | Delegated | Simplest and safest for saves; the demo is short enough to replay. |
 | 8 | Release route | **Store page and demo, Steam Next Fest (February 2027), launch in the weeks after.** | Delegated | Follows the project's own commercial plan. Dates must be rechecked on Steamworks before he registers. |
 | 9 | Checkpoints at every place (11 November) | **Yes.** Whenever Rue enters a place having got further in the story than her last checkpoint, the save keeps her place at that door; a death wakes her there. | Author | This replaces the "one earned anchor" rule of `NARRATIVE_CONTRACT.md` section 5. The well's anchor and the Slot 2 checkpoint remain. The purge still counts every death; a quit still starts in Arin's room; she never wakes already hunted. |
+
+## 10. The expansion's text is reviewed (2026-11-11)
+
+The author asked Claude to make the marks in `TEXT_FOR_APPROVAL.md` for him. 199 lines kept, 4 changed, none cut. Two of the new facts under decision 5 are withdrawn: that the girl went home before the fireworks (the canon table says the owner left first; his line now says he put the controller down), and that Tobben remembers the owner as a child. The author can overrule any of it.
