@@ -67,6 +67,7 @@ const SAME_LINE := "(this is that save already.)"
 const CROWD_SELF := "(the festival crowd. they don't move. nobody was playing them.)"
 const HEDGE_SELF := "(nobody trimmed it. nobody was here to.)"
 const EAST_SELF := "(there's no east side in this save. he stopped walking that far.)"
+const PHASE_HINT := "PHASE goes through this. So does loading the right year, for nothing."
 const POINT_TITLES := ["SAVE POINT  ·  2 YEARS AGO", "SAVE POINT  ·  3 YEARS AGO"]
 const GOAL := "Stand still on a save point to load that year. The square is not the same in each."
 const GOAL_FESTIVAL := "The east side of the square only exists in the festival save."
@@ -82,6 +83,7 @@ var _on_point := -1
 var _t := 0.0
 var _bumped := {}
 var _flash := 0.0
+var _phase_named := false
 ## Seconds until the console reloads LAST YEAR (only counts in another year).
 var revert_in := 0.0
 var _warned := false
@@ -177,6 +179,12 @@ func revert() -> void:
 		world.player.global_position.y = HEDGE.position.y - 9.0 if p.y < HEDGE.get_center().y else HEDGE.end.y + 9.0
 
 
+## PHASE asks this before it lands anyone: the east side is not floor in a
+## save that does not have it.
+func floor_at(q: Vector2) -> bool:
+	return q.x < EAST.position.x or year == Year.FESTIVAL
+
+
 func _busy() -> bool:
 	return world.is_talking() or world.hud.is_cinematic() or world.hud.is_dialogue_open()
 
@@ -255,6 +263,11 @@ func area_process(delta: float) -> void:
 		if what[3] and not _bumped.has(what[0]) and (what[1] as Rect2).grow(9.0).has_point(p):
 			_bumped[what[0]] = true
 			world.hud.say(what[2], "self")
+			# Each has one clean glitch answer; it is named the first time
+			# the obstacle stops her (improvement brief A2).
+			if what[0] != "east" and not _phase_named:
+				_phase_named = true
+				world.hud.say(PHASE_HINT, "system")
 	if _backdrop:
 		_backdrop.queue_redraw()
 

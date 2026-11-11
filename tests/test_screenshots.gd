@@ -88,3 +88,22 @@ func test_the_last_picture_reads_only_while_it_is_up_and_reading_stops_the_viewe
 	await frames(3)
 	check(Screenshots.seen(), "and the journal keeps what it showed")
 	check(Quests.done("last_picture"), "the errand is done")
+
+
+func test_phase_goes_through_a_standing_wall() -> void:
+	var w := await _in_shots()
+	var a: Screenshots = w.area
+	a.advance()  # IMG_0002 up: the first wall is standing
+	await frames(3)
+	var g: GlitchController = w.glitch
+	var wall := Screenshots.wall_piece(0)
+	w.player.global_position = Vector2(wall.position.x - 7.0, wall.get_center().y)
+	w.player._sprite.facing = Vector2.RIGHT
+	await frames(2)
+	var landing := g.phase_landing()
+	check(landing != Vector2.INF and landing.x > wall.end.x, "PHASE lands past the wall (%s)" % str(landing))
+	a.area_process(0.1)
+	var said: Array = w.hud._queue.map(func(h: Dictionary) -> String: return str(h.text))
+	check(said.has(Screenshots.PHASE_HINT) or w.hud.console_history.has(Screenshots.PHASE_HINT), "the wall names the glitch the first time it stops her")
+	# The answer without a glitch costs time: at most two pictures' wait.
+	check(Screenshots.SHOW * 2.0 >= 10.0, "waiting for its picture is the slow way (up to %.0f s)" % (Screenshots.SHOW * 2.0))

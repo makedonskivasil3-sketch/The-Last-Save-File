@@ -45,6 +45,7 @@ const CAPTION_CLOSED := "(a grey rectangle. the viewer isn't showing this one ri
 const FIRST_SELF := "(his screenshots. the viewer shows them one at a time. inside the one that's up, the room is the picture.)"
 const WALL_SELF := "(the wall wasn't in the photograph. while that picture's up, it isn't here either.)"
 const WARN_ALERT := "NEXT PICTURE"
+const PHASE_HINT := "PHASE goes through this wall. So does waiting for its picture, for nothing."
 const GOAL := "The picture on show is a way through the wall it lies across. Be out of the wall's place before the next one."
 const GOAL_LAST := "IMG_0003 can only be read while it is the picture on show."
 const GOAL_DONE := "Go back up to the Archive."
@@ -58,6 +59,7 @@ var _layer: Node2D
 var _t := 0.0
 var _warned := false
 var _wall_said := false
+var _phase_named := false
 var caption: Readable
 
 
@@ -183,6 +185,13 @@ func area_process(delta: float) -> void:
 		if left <= 0.0:
 			advance()
 			return
+	# A wall that is standing stops her: say once that PHASE goes through,
+	# and so does waiting for the picture (improvement brief A2).
+	if not _phase_named:
+		for i in 2:
+			if shown != i and wall_piece(i).grow(9.0).has_point(world.player.global_position):
+				_phase_named = true
+				world.hud.say(PHASE_HINT, "system")
 	if not _wall_said and shown < 2 and wall_piece(shown).grow(2.0).has_point(world.player.global_position):
 		_wall_said = true
 		world.hud.say(WALL_SELF, "self")

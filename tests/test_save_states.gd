@@ -145,3 +145,34 @@ func test_the_clock_waits_while_she_reads() -> void:
 	a.area_process(3.0)
 	check(absf(a.revert_in - before) < 0.01, "reading stops the console's clock")
 	await finish_dialogue(w)
+
+
+# --- one clean glitch answer, one costly one without (brief A2) --------------
+
+func test_phase_goes_through_the_hedge_and_never_onto_missing_floor() -> void:
+	var w := await _in_saves()
+	var a: SaveStates = w.area
+	await frames(3)
+	var g: GlitchController = w.glitch
+	# South of the hedge in LAST YEAR, facing it.
+	w.player.global_position = Vector2(300, SaveStates.HEDGE.end.y + 7.0)
+	w.player._sprite.facing = Vector2.UP
+	await frames(2)
+	var landing := g.phase_landing()
+	check(landing != Vector2.INF and landing.y < SaveStates.HEDGE.position.y, "PHASE lands north of the hedge (%s)" % str(landing))
+	check_eq(Glitch.cost("phase"), 8.0, "for its usual price")
+	# The costly answer without a glitch is the two loads (proved above).
+	# The east side with no floor is not somewhere PHASE will put her.
+	w.player.global_position = Vector2(SaveStates.EAST.position.x - 7.0, 200)
+	w.player._sprite.facing = Vector2.RIGHT
+	await frames(2)
+	check_eq(g.phase_landing(), Vector2.INF, "no landing on a side this save does not have")
+	check(not a.floor_at(SaveStates.MEMORY_POS) , "which is not floor")
+	a.load_year(SaveStates.Year.FESTIVAL)
+	check(a.floor_at(SaveStates.MEMORY_POS), "until the festival save is loaded")
+	# The obstacle names the glitch the first time it stops her.
+	a.load_year(SaveStates.Year.LAST)
+	w.player.global_position = Vector2(300, SaveStates.HEDGE.end.y + 5.0)
+	a.area_process(0.1)
+	var said: Array = w.hud._queue.map(func(h: Dictionary) -> String: return str(h.text))
+	check(said.has(SaveStates.PHASE_HINT) or w.hud.console_history.has(SaveStates.PHASE_HINT), "and it says PHASE would do it")
