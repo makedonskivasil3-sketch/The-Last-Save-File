@@ -101,6 +101,14 @@
   sits in an alcove with the Archive's library ladder across its mouth, which rolls when she walks
   into its end (`scripts/world/rolling_ladder.gd`, tests in `tests/test_main_path.gd`). The bot
   rolls it with real input. The message route is now 319 s of game time.
+- **Three named combinations (A2, second part, 2026-11-12):** built with tests
+  (`tests/test_combos.gd`). GHOST STEP (FREEZE then PHASE): phase straight through frozen Arin, and
+  his touch does nothing for 2.5 s; she is drawn half there. WRONG HALF (DECOY then BLIND): the
+  cursor searches the half of the place she is not in for 8 s, a question mark on it. KEPT STILL
+  (RESTORE then PAUSE): the person just restored stands where they are and cannot be deleted for
+  20 s, with a ring that empties. Each name is on the prompt before the hold is paid for. Tested
+  by firing the glitches through the controller, not with held input; no bot route uses them.
+  **Not done in A2:** an obstacle per place with exactly one clean glitch answer.
 - **Awareness budget (A3, 2026-11-11):** `docs/production/AWARENESS_BUDGET.md` lists every rate
   and cost, and a bot test measures the two players it is tuned for: careful reaches the Edge at
   48, careless at 90, the hunt starts at 75; both match the table. Found and fixed on the way:

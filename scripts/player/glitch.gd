@@ -102,6 +102,33 @@ static func cost(id: String) -> float:
 	return ceilf(base * PATCH_FACTOR) if is_patched(id) else base
 
 
+## Three chains have a name and do something more than cost less
+## (improvement brief A2). The name is on the prompt before the hold is paid
+## for (ActionPreview), and the effect is one the player can see.
+##   FREEZE then PHASE   GHOST STEP: phase straight through frozen Arin, and
+##                       his touch does nothing for GHOST_TIME
+##   DECOY then BLIND    WRONG HALF: the cursor goes to search the half of
+##                       the map she is not in, for WRONG_HALF_TIME
+##   RESTORE then PAUSE  KEPT STILL: the person just restored stands where
+##                       they are and cannot be deleted for KEPT_TIME: time
+##                       to come and walk them out
+const COMBOS := {"freeze>phase": "GHOST STEP", "decoy>blind": "WRONG HALF", "restore>pause": "KEPT STILL"}
+const COMBO_LINES := {
+	"GHOST STEP": "GHOST STEP  ·  through him. his touch is nothing for a moment.",
+	"WRONG HALF": "WRONG HALF  ·  it's searching where you aren't.",
+	"KEPT STILL": "KEPT STILL  ·  they'll stay where they are, and he can't take them, until you come.",
+}
+const GHOST_TIME := 2.5
+const WRONG_HALF_TIME := 8.0
+const KEPT_TIME := 20.0
+const GHOST_REACH := 44.0
+const GHOST_PAST := 20.0
+
+
+static func combo_name(last: String, id: String) -> String:
+	return str(COMBOS.get("%s>%s" % [last, id], ""))
+
+
 static func is_patched(id: String) -> bool:
 	return id != "" and OwnerMemory.patched_glitch == id
 

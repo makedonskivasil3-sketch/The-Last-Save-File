@@ -38,6 +38,7 @@ Modifiers: an escort in view multiplies a rising rate by 1.4. Hidden beside some
 | RESTORE | 20 |
 | The same glitch within 3 s of the last (a chain) | half price |
 | The owner's patched glitch, this session | 1.5 times |
+| A named combination (GHOST STEP, WRONG HALF, KEPT STILL) | the chain's half price, nothing more |
 | A memory | 6 |
 | The planted memory | 20 |
 | Reading the owner's note (room) | 4 |

@@ -75,7 +75,20 @@ func setup(initial: State) -> void:
 
 
 ## The owner removes them. Returns false if there's nothing left to remove.
+## KEPT STILL (RESTORE then PAUSE): stands where they are and cannot be
+## deleted until the time is up or Rue takes them along.
+var kept := 0.0
+
+
+func keep_still(seconds: float) -> void:
+	kept = maxf(kept, seconds)
+	frozen = maxf(frozen, seconds)
+	queue_redraw()
+
+
 func delete() -> bool:
+	if kept > 0.0:
+		return false
 	if state == State.DELETING or state == State.DELETED:
 		return false
 	state = State.DELETING
@@ -279,6 +292,12 @@ func interact() -> Dictionary:
 
 
 func _process(delta: float) -> void:
+	if kept > 0.0:
+		kept -= delta
+		if escorted:
+			kept = 0.0
+			frozen = 0.0
+		queue_redraw()
 	var s := sprite()
 	if frozen > 0.0:
 		frozen -= delta
@@ -316,6 +335,9 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	if kept > 0.0:
+		# Kept still: a steady ring that empties as the time runs out.
+		draw_arc(Vector2(0, 4), 13.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(kept / Glitch.KEPT_TIME, 0.0, 1.0), 28, Color(0.55, 0.95, 1.0, 0.9), 2.0)
 	if hide_radius > 0.0 and is_present():
 		draw_circle(Vector2(0, 4), hide_radius, Color(0.55, 0.95, 1.0, 0.05 + 0.12 * clampf(_offer_t, 0.0, 1.0)))
 		if _offer_t > 0.0:

@@ -593,6 +593,10 @@ func _publish_web_state(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_spared_t = maxf(0.0, _spared_t - delta)
+	if ghost_t > 0.0:
+		ghost_t -= delta
+		if ghost_t <= 0.0:
+			player.modulate.a = 1.0
 	update_camera(delta)
 	_observe_t -= delta
 	if _observe_t <= 0.0:
@@ -2027,6 +2031,16 @@ const SPARED := {
 	"bin": "(the line went straight through me. it wasn't looking for me this time. it will be.)",
 	"cursor": "(it clicked on me. it missed by nothing at all. it won't miss again.)",
 }
+## GHOST STEP (FREEZE then PHASE): seconds left in which Arin's touch does
+## nothing. Rue is drawn half there while it lasts.
+var ghost_t := 0.0
+
+
+func ghost_step(seconds: float) -> void:
+	ghost_t = maxf(ghost_t, seconds)
+	player.modulate.a = 0.5
+
+
 const SPARE_GRACE := 2.0
 var _spared_t := 0.0
 
@@ -2061,6 +2075,8 @@ func kill(cause: String, reason := "") -> void:
 		return
 	if _spared_t > 0.0 or _spare(cause, reason):
 		return
+	if reason == "arin" and ghost_t > 0.0:
+		return  # GHOST STEP: his touch is nothing for a moment
 	var warned := hud.warning_text()
 	PlaytestLog.mark("DIED", "%s (%s) in %s at %s, awareness %d, warning on screen: %s" % [
 		reason, cause, area.area_id, player.global_position.round(), int(director.awareness), ("\"%s\"" % warned) if warned != "" else "none"])

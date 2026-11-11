@@ -371,4 +371,10 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [x] (a library ladder, on a rail. it rolls if i lean on it.)
 - [x] (it rolled. the alcove's open.)
 
+### 3.15 Added 2026-11-12: the three named combinations
+
+- [x] GHOST STEP  ·  through him. his touch is nothing for a moment.
+- [x] WRONG HALF  ·  it's searching where you aren't.
+- [x] KEPT STILL  ·  they'll stay where they are, and he can't take them, until you come.
+
 `%s` and `%d` stand for a name or number filled in during play. ` / ` marks a line break.

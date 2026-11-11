@@ -55,6 +55,39 @@ func chains(id: String) -> bool:
 	return _last_id != "" and id != _last_id and id != "shed" and _t - _last_at <= Glitch.CHAIN_WINDOW
 
 
+## The named combination that firing `id` now would complete ("" if none):
+## a chain whose pair has a name, with what the first half touched still
+## there to be used (frozen Arin, the person just restored).
+func combo(id: String) -> String:
+	if not chains(id):
+		return ""
+	var title := Glitch.combo_name(_last_id, id)
+	match title:
+		"GHOST STEP":
+			return title if _ghost_landing() != Vector2.INF else ""
+		"KEPT STILL":
+			return title if _last_node is Npc and is_instance_valid(_last_node) and (_last_node as Npc).is_present() else ""
+	return title
+
+
+## Where GHOST STEP lands: the far side of frozen Arin, on free ground.
+func _ghost_landing() -> Vector2:
+	if world.area == null:
+		return Vector2.INF
+	var arin: Variant = world.area.get("arin")
+	if not (arin is OwnerAvatar) or arin.stunned <= 0.0:
+		return Vector2.INF
+	var p := world.player.global_position
+	var to: Vector2 = arin.global_position - p
+	if to.length() > Glitch.GHOST_REACH or to.length() < 1.0:
+		return Vector2.INF
+	var q: Vector2 = arin.global_position + to.normalized() * Glitch.GHOST_PAST
+	return Vector2.INF if not world.area.bounds.has_point(q) or _obstacle(q) else q
+
+
+var _last_node: Variant = null
+
+
 func _ready() -> void:
 	z_index = 16
 	_probe_shape.size = Vector2(7, 7)
@@ -229,6 +262,11 @@ func find_target() -> Dictionary:
 		var landing := phase_landing()
 		if landing != Vector2.INF:
 			return {"id": "phase", "node": null, "pos": landing}
+	# GHOST STEP: straight after freezing Arin, PHASE means through him.
+	if unlocked("phase") and chains("phase") and _last_id == "freeze":
+		var through := _ghost_landing()
+		if through != Vector2.INF:
+			return {"id": "phase", "node": null, "pos": through, "through": true}
 	var best := {}
 	var best_score := INF
 	var candidates: Array = []
@@ -351,9 +389,10 @@ func _fire(t: Dictionary) -> void:
 		return
 	var pos: Vector2 = t.pos
 	var burst_size := Vector2(24, 30)
+	var named := combo(id)
 	match id:
 		"phase":
-			var landing := phase_landing()
+			var landing := _ghost_landing() if t.get("through", false) else phase_landing()
 			if landing == Vector2.INF or landing.distance_to(t.pos) > 2.0:
 				# Revalidate, but never silently replace the promised landing
 				# when Rue turns/moves or a crate/floor changes during the hold.
@@ -390,8 +429,21 @@ func _fire(t: Dictionary) -> void:
 		"pause":
 			world.pause_owner(Glitch.PAUSE_TIME)
 			burst_size = Vector2(40, 40)
+	match named:
+		"GHOST STEP":
+			world.ghost_step(Glitch.GHOST_TIME)
+		"WRONG HALF":
+			if node is OwnerCursor:
+				node.mislead(Glitch.WRONG_HALF_TIME)
+		"KEPT STILL":
+			(_last_node as Npc).keep_still(Glitch.KEPT_TIME)
+	if named != "":
+		PlaytestLog.mark("combination", named)
+		world.hud.say(Glitch.COMBO_LINES[named], "system")
+		GlitchBurst.at(world, pos, burst_size * 1.6, 0.5)
 	GlitchBurst.at(world, pos, burst_size)
 	GlitchScar.leave(world.area, pos, Glitch.cost(id))
+	_last_node = node
 	_pay(id)
 	_cancel()
 	_cooldown = COOLDOWN

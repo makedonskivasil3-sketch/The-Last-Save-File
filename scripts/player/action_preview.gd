@@ -40,6 +40,10 @@ static func describe(t: Dictionary, world: Node) -> Dictionary:
 	if controller is GlitchController and (controller as GlitchController).chains(id):
 		out.cost = Glitch.chained(out.cost)
 		notes.append(Glitch.CHAIN_TAG)
+		# A named combination says its name before it is paid for.
+		var named: String = (controller as GlitchController).combo(id)
+		if named != "":
+			notes.append(named)
 	out.note = "  ·  ".join(notes)
 	out.reloads = world.owner_moves.next_glitch_reloads()
 	return out

@@ -103,6 +103,25 @@ func is_selecting() -> bool:
 	return _select > 0.0
 
 
+## WRONG HALF (DECOY then BLIND): it goes to search the half of the place
+## she is not in, and stays there. It sees nothing meanwhile.
+var misled := 0.0
+
+
+func mislead(seconds: float) -> void:
+	misled = maxf(misled, seconds)
+	_select = 0.0
+	_goal = _far_point()
+
+
+func _far_point() -> Vector2:
+	var west: bool = is_instance_valid(player) and player.global_position.x >= bounds.get_center().x
+	var half := Rect2(bounds.position, Vector2(bounds.size.x * 0.5, bounds.size.y))
+	if not west:
+		half.position.x += bounds.size.x * 0.5
+	return Vector2(rng.randf_range(half.position.x + 10.0, half.end.x - 10.0), rng.randf_range(half.position.y + 10.0, half.end.y - 10.0))
+
+
 func blind(seconds: float) -> void:
 	blinded = maxf(blinded, seconds)
 	_select = 0.0
@@ -122,6 +141,17 @@ func _physics_process(delta: float) -> void:
 		_tracking = false
 		_select = 0.0
 		_whine.volume_db = -80.0
+		return
+	if misled > 0.0:
+		misled -= delta
+		if position.distance_to(_goal) < 6.0:
+			_goal = _far_point()
+		var away := _goal - position
+		position += away.normalized() * minf(speed * Settings.pace("cursor") * delta, away.length())
+		_tracking = false
+		_select = 0.0
+		_whine.volume_db = -80.0
+		queue_redraw()
 		return
 	var decoy: Vector2 = lure.call() if lure.is_valid() else Vector2.INF
 	var visible_target: bool = blinded <= 0.0 and decoy == Vector2.INF and is_instance_valid(player) \
@@ -166,6 +196,9 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	if misled > 0.0:
+		# Searching the wrong half: a question mark rides on it.
+		draw_string(ThemeDB.fallback_font, Vector2(14, -4), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.9, 0.5))
 	var glitch := Settings.glitch_intensity
 	if blinded > 0.0:
 		# Blind: a grey pointer full of static.
