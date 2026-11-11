@@ -25,6 +25,7 @@ func skip(reason: String) -> void:
 
 func before_each() -> void:
 	memory().wipe()
+	ArchiveArea.page_first = false  # the older order (the returning player's); test_main_path turns it on
 	# Each case starts a fresh profile; a preceding festival must not leave
 	# its one-shot "boot already shown" handoff in this case's new game.
 	Prologue.boot_shown = false

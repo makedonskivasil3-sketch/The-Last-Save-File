@@ -103,7 +103,7 @@ func build() -> void:
 	cut_door.object_name = "A DOOR WITH NO TEXTURE"
 	cut_door.prompt = "go through"
 	cut_door.arrival = "door"
-	cut_door.target_area = "cutroom" if OwnerMemory.met_archivist else ""
+	cut_door.target_area = "cutroom" if OwnerMemory.met_archivist or asked_for_page() else ""
 	cut_door.taken.connect(_through_cut_door)
 	add_child(cut_door)
 	interactables.append(cut_door)
@@ -263,7 +263,7 @@ static func archivist_at_window() -> bool:
 ## the thing between them ({} when it isn't). The pointer always comes
 ## first: a first meeting is never replaced.
 func _arc_lines() -> Dictionary:
-	if not world.flags.get("pointer", false) or not Relationships.has("archivist.introduced"):
+	if not (world.flags.get("pointer", false) or asked_for_page()) or not Relationships.has("archivist.introduced"):
 		return {}
 	if CutRoom.page_found() and not line_decided():
 		var first := not Relationships.has("archivist.page_read")
@@ -345,6 +345,8 @@ func _on_completed(node: Node) -> void:
 	if node == _file and _file_whole and not OwnerMemory.knows_truth:
 		world.reveal_truth()
 	_file_whole = false
+	if node == archivist and _line_pending and asked_for_page():
+		_give_pointer()  # before the question: walking away from it loses nothing
 	if node == archivist and _line_pending and not line_decided():
 		_ask_last_line()
 	_line_pending = false
@@ -362,6 +364,48 @@ func _fragment_comment() -> String:
 
 ## A returning visitor (the pointer already in your save) is greeted once.
 var _greeted := false
+
+## The cut room is on the main path (decided 2026-11-10, built 2026-11-11,
+## improvement brief A1): on a first meeting he asks for his page, and the
+## pointer to Slot 2 is given when she brings it. A save that already holds
+## the pointer (OwnerMemory.met_archivist) skips all of it. Tests written
+## for the older order turn this off (tests/test_case.gd).
+static var page_first := true
+
+const ARCHIVIST_ASKS := [
+	"Oh. A visitor. Nobody visits.",
+	"I'm the Archivist. I was cut from this game before it shipped. The owner has never seen me.",
+	"You want out. There is a way: a pointer to Slot 2, the slot the owner thinks is gone. I have it filed.",
+	"One thing first. The door behind me, the one nobody textured. I was cut from that room and I've never been in.",
+	"There's a page about me in there. How I was meant to end. Bring it, and the pointer's yours.",
+]
+const ARCHIVIST_WAITING := "The door with no texture. My page. I'd go myself, but nobody wrote me a reason to leave this desk."
+const ARCHIVIST_PAYS := [
+	"A page for a pointer. That's fair filing.",
+	"Here: Slot 2. It opens the north road.",
+	"Reach Slot 2 and you can write yourself into it. A save of your own. Nothing here could delete you then.",
+]
+const GOAL_PAGE := "Bring the Archivist his page: it's through the door with no texture, behind his desk."
+
+
+## He has asked for his page and not yet given the pointer.
+static func asked_for_page() -> bool:
+	return Relationships.has("archivist.asked") and not OwnerMemory.met_archivist
+
+
+func goal_text() -> String:
+	return GOAL_PAGE if asked_for_page() and not CutRoom.page_found() else ""
+
+
+func _give_pointer() -> void:
+	world.flags["pointer"] = true
+	_greeted = true
+	PlaytestLog.mark("got the pointer (north road open)", "for the page", true)
+	OwnerMemory.met_archivist = true
+	Relationships.add("archivist.pointer")  # saves
+	for l in ARCHIVIST_PAYS:
+		world.hud.say(l, "npc", "THE ARCHIVIST")
+	world.hud.say("RECEIVED: slot_2.ptr", "system")
 
 
 func _archivist_core(commit: Array) -> Array:
@@ -384,6 +428,16 @@ func _archivist_core(commit: Array) -> Array:
 			back.append(_erased_line())
 		back.append(ARCHIVIST_AGAIN)
 		return back
+	if page_first:
+		# The first meeting: he asks for his page. The pointer comes for it.
+		if not Relationships.has("archivist.asked"):
+			_greeted = true
+			Relationships.add("archivist.asked")  # saves; the door behind him opens
+			cut_door.target_area = "cutroom"
+			add_light(CUT_DOOR_POS + Vector2(0, 6), Color(1.0, 0.3, 0.9), 0.35, 40.0)
+			commit.append("archivist.introduced")
+			return ARCHIVIST_ASKS.duplicate()
+		return [ARCHIVIST_WAITING]
 	# The first meeting: the pointer, kept in the save from now on.
 	world.flags["pointer"] = true
 	_greeted = true

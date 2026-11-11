@@ -109,6 +109,8 @@ static func line(area_id: String, edge_goal := "", pointer := false) -> String:
 		"oob":
 			return OOB_DONE if OwnerMemory.found_pip else OOB
 		"archive":
+			if edge_goal != "":
+				return edge_goal  # he has asked for his page (ArchiveArea.goal_text)
 			return NORTH if pointer or OwnerMemory.met_archivist else ARCHIVE
 		"room":
 			if story_mission(pointer) == "fifth_lantern":

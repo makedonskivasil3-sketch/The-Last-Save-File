@@ -31,6 +31,11 @@ var _in_rewind := false
 var _stalls := 0
 
 
+
+func before_each() -> void:
+	super.before_each()
+	ArchiveArea.page_first = true  # the game as shipped: the cut room is on the main path
+
 func test_full_game_escape() -> void:
 	await _playthrough("escape", 0)
 
@@ -412,6 +417,11 @@ func _archive(w: Node, with_bin: bool) -> bool:
 		await _read_press()
 		await frames(4)
 		await _read_dialogue(w)
+	# A first run: he wants his page before he gives the pointer.
+	if not w.flags.get("pointer", false) and ArchiveArea.asked_for_page():
+		_step(w, "the Archivist asked for his page")
+		if not await _cut_room(w):
+			return false
 	for f in Story.fragments_in("archive"):
 		if not memory().has_fragment(f.id):
 			await _go(w, [Vector2(360, 170), Vector2(525, 170), Vector2(525, 100), f.pos], 14.0)
@@ -423,6 +433,97 @@ func _archive(w: Node, with_bin: bool) -> bool:
 		await _bin(w)
 	await _go(w, [Vector2(525, 170), Vector2(300, 170), Vector2(110, 180), Vector2(80, 180)], 18.0)
 	return await _arrived(w, "square")
+
+
+## The cut room, played: walk each placeholder onto its plate (it copies her
+## steps mirrored, and a notch holds it while she steps back), read the page,
+## take it back, and be paid with the pointer. One lattice step at a time,
+## re-planned from where things really are after each.
+func _cut_room(w: Node) -> bool:
+	var t0 := _now()
+	await _go(w, [Vector2(200, 172), ArchiveArea.CUT_DOOR_POS + Vector2(0, 18)], 14.0)
+	await _interact_until_gone(w, "archive")
+	if not await _arrived(w, "cutroom"):
+		return false
+	var room: CutRoom = w.area
+	# placeholder_01: a vertical track, longer than her pen. Walk it up, park
+	# it in a notch (it goes right when she goes left), walk back down
+	# without it, fetch it, and again.
+	var g := func(i: int) -> Vector2: return room.guards[i]
+	# (Never DOWN in the door's two columns: that is the way out.)
+	await _cut_walk(w, Vector2.UP, func() -> bool: return w.player.global_position.y <= 236.0, 3.0)
+	await _cut_walk(w, Vector2.RIGHT, func() -> bool: return false)
+	await _cut_walk(w, Vector2.DOWN, func() -> bool: return false)
+	for band: float in [180.0, 100.0]:
+		await _cut_walk(w, Vector2.UP, func() -> bool: return room.locked[0] or g.call(0).y <= band)
+		var x0: float = g.call(0).x
+		await _cut_walk(w, Vector2.LEFT, func() -> bool: return g.call(0).x >= x0 + 12.0, 0.6)
+		await _cut_walk(w, Vector2.DOWN, func() -> bool: return false)
+		await _cut_walk(w, Vector2.RIGHT, func() -> bool: return g.call(0).x <= x0 + 1.0, 0.6)
+	await _cut_walk(w, Vector2.UP, func() -> bool: return room.locked[0])
+	if not room.locked[0]:
+		_say("cut room: placeholder 1 never reached its plate (at %s)" % g.call(0).round())
+		return false
+	_step(w, "cut room: placeholder 1 on its plate")
+	# placeholder_02: a horizontal track; it goes down into a notch when she
+	# goes up. She works along the pen's bottom wall.
+	await _cut_walk(w, Vector2.LEFT, func() -> bool: return false)
+	await _cut_walk(w, Vector2.DOWN, func() -> bool: return false)
+	for band: float in [224.0, 304.0]:
+		if g.call(1).x < band:
+			await _cut_walk(w, Vector2.RIGHT, func() -> bool: return room.locked[1] or g.call(1).x >= band)
+		var y0: float = g.call(1).y
+		await _cut_walk(w, Vector2.UP, func() -> bool: return g.call(1).y >= y0 + 12.0, 0.6)
+		await _cut_walk(w, Vector2.LEFT, func() -> bool: return false)
+		await _cut_walk(w, Vector2.DOWN, func() -> bool: return false, 0.6)
+	await _cut_walk(w, Vector2.RIGHT, func() -> bool: return room.locked[1])
+	if not room.locked[1]:
+		_say("cut room: placeholder 2 never reached its plate (at %s)" % g.call(1).round())
+		return false
+	_step(w, "cut room: placeholder 2 on its plate")
+	await _go(w, [CutRoom.LOCKER_POS + Vector2(0, 14)], 8.0)
+	for i in 4:
+		if CutRoom.page_found():
+			break
+		await _read_press()
+		await frames(4)
+		await _read_dialogue(w)
+		await frames(4)
+	if not CutRoom.page_found():
+		_say("cut room: the page was not read")
+		return false
+	_step(w, "cut room: page found (%.0f s in all)" % (_now() - t0))
+	await _go(w, [CutRoom.DOOR_ENTRY, Vector2(CutRoom.DOOR_ENTRY.x, room.bounds.end.y + 12.0)], 10.0)
+	if not await _arrived(w, "archive"):
+		return false
+	await _go(w, [Vector2(200, 172), Vector2(320, 172)], 12.0)
+	await _read_press()
+	await frames(4)
+	await _read_dialogue(w)
+	await frames(6)
+	if w.hud.is_choosing():
+		await _read_press()  # the first answer: she writes his last line
+		await frames(6)
+	_step(w, "paid for the page: pointer %s" % w.flags.get("pointer", false))
+	return w.flags.get("pointer", false)
+
+
+## Holds the stick one way in the cut room until `done`, a wall (no progress
+## for a quarter second) or the time is up.
+func _cut_walk(w: Node, dir: Vector2, done: Callable, timeout := 4.0) -> void:
+	var until := _now() + timeout
+	var last: Vector2 = w.player.global_position
+	var still := 0.0
+	while _now() < until and w.ending == "" and not done.call():
+		_steer(w, dir)
+		await frames(1)
+		var p: Vector2 = w.player.global_position
+		still = still + tree.root.get_process_delta_time() if p.distance_to(last) < 0.2 else 0.0
+		last = p
+		if still > 0.25:
+			break
+	_release_all()
+	await frames(2)
 
 
 func _bin(w: Node) -> void:

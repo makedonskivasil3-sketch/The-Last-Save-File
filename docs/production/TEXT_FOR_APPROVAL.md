@@ -306,4 +306,20 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [x] The Archivist was cut from a room nobody finished. A page about him is still in it.
 - [x] Past the slot there is only the console's own menu, and a way off the console.
 
+### 3.11 Added 2026-11-11: the cut room on the main path, and first uses
+
+*Where:* The Archivist's first meeting on a first run (he asks for his page before giving the pointer), his waiting line, his payment, the goal line, the journal entry; and Rue's three "the first one is free" thoughts. Written and marked by Claude under the same delegation; the author can overrule.
+
+- [x] You want out. There is a way: a pointer to Slot 2, the slot the owner thinks is gone. I have it filed.
+- [x] One thing first. The door behind me, the one nobody textured. I was cut from that room and I've never been in.
+- [x] There's a page about me in there. How I was meant to end. Bring it, and the pointer's yours.
+- [x] The door with no texture. My page. I'd go myself, but nobody wrote me a reason to leave this desk.
+- [x] A page for a pointer. That's fair filing.
+- [x] Here: Slot 2. It opens the north road.
+- [x] Bring the Archivist his page: it's through the door with no texture, behind his desk.
+- [x] The Archivist has the pointer to Slot 2. He wants his page first: through the door with no texture.
+- [x] (arin walked into me. everything i am slid sideways, and came back. it won't come back twice.)
+- [x] (the line went straight through me. it wasn't looking for me this time. it will be.)
+- [x] (it clicked on me. it missed by nothing at all. it won't miss again.)
+
 `%s` and `%d` stand for a name or number filled in during play. ` / ` marks a line break.

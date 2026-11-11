@@ -58,6 +58,13 @@
   problem" in the pause menu, the playtest kit (`docs/playtest/`), the game's own timing log.
   **Not done:** a Windows build. Only web export templates are on the build machine, and a
   Windows build cannot be run there.
+- **The cut room is on the main path (A1, first part, 2026-11-11):** built with tests
+  (`tests/test_main_path.gd`). On a first run the Archivist asks for his page and gives the pointer
+  to Slot 2 when she brings it; a save that already holds the pointer skips this. The bot now plays
+  the room with real input (22 s of game time on the message route, 211 s in all). Older tests run
+  with the earlier order switched on (`ArchiveArea.page_first = false`), which is the returning
+  player's path. **A1 is not met:** the two new places, the playable step before each memory and
+  the three-times-longer route are not built.
 - **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
   more story progress than the last checkpoint sets one at that door; a death wakes her there with
   the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.
