@@ -16,6 +16,9 @@ func test_the_goal_sits_under_the_map_and_above_the_console() -> void:
 		w.hud._console_box.visible = false  # measured with an empty console first
 		w.hud.show_objective("Explore the village. The road east leads somewhere old and the well looks deeper than it should.", Progression.HINT_INVESTIGATE)
 		await frames(3)
+		check(w.hud._objective.size.y <= w.hud._objective.get_line_height() + 6.0, "large %s: the goal arrives as one row" % big)
+		w.hud.expand_objective()  # the whole goal and its hint: the tallest it gets
+		await frames(3)
 		var o: Label = w.hud._objective
 		var top: float = o.position.y
 		var bottom: float = o.position.y + o.size.y + w.hud._objective_hint.size.y + 1.0

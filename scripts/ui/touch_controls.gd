@@ -5,7 +5,8 @@ signal orientation_changed(portrait: bool)
 ## touched (or on a mobile browser / device), then:
 ##   - a joystick wherever your thumb lands on the left side of the screen;
 ##   - an "E" button (interact, advance text, confirm) bottom right;
-##   - a pause button "II" under the awareness meter.
+##   - a pause button "II" under the awareness meter, and "?" under it
+##     (the whole goal).
 ## In portrait it asks you to turn the phone sideways.
 ##
 ## Buttons send the same input actions as the keyboard, so everything else in
@@ -18,6 +19,7 @@ const STICK_ZONE := Rect2(0, 60, 300, 300)
 const BUTTONS := {
 	"interact": {"center": Vector2(588, 292), "radius": 30.0, "label": "E", "actions": ["interact", "confirm"]},
 	"pause": {"center": Vector2(612, 90), "radius": 15.0, "label": "II", "actions": ["pause"]},
+	"goal": {"center": Vector2(612, 126), "radius": 13.0, "label": "?", "actions": ["goal"]},
 }
 const CYAN := Color("8cf2ff")
 ## Identity of a virtual gesture, independent of render-frame timing.

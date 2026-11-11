@@ -24,9 +24,22 @@
 - **M1 gate not met:** the purge-5 escape bot passed 5 of 7 runs on the final code (the purge-3 bot
   5 of 5). Both failures are in the hunted square after the Archive, with no reload involved: the
   bot is steered into the north-east corner by its own dodging. Whether a person is trapped there
-  is unknown. **Not done in M1:** the smaller HUD (C4), the web "saving / saved" mark (D4), and
+  is unknown. **Not done in M1:**
   raising the 23 older text sizes under 8 px (only the expansion's files are at the floor; a test
   stops the older count growing).
+- **Smaller HUD (C4, 2026-11-11):** built with tests. The goal arrives as one row, cut on a word,
+  with the key that opens the rest (Q / Tab, Y on a pad, "?" on touch); the whole goal and its hint
+  show while read. The console fades four seconds after its last line has been read; its lines stay
+  in the History. Measured in a test: at its busiest ordinary moment (full console, goal, prompts)
+  the HUD draws on 17.5% of the screen, 20.6% while the whole goal is open. The goal key is not yet
+  in the rebinding list.
+- **Web save mark (D4, 2026-11-11):** built with tests (`scripts/autoload/save_sync.gd`). After each
+  write the page reads IndexedDB until the stored copy has the same length and SHA-256 as what was
+  written; the HUD says "saving..." until then, "saved" after, and "not saved yet - keep this tab
+  open" past ten seconds. The browser's leave warning also covers an unconfirmed save. Checked in
+  headless Chrome on a test export, CPU throttled four times: a save written at about 59 s reached
+  IndexedDB at about 90 s and was called saved only after that. That is a software-rendered
+  machine; the lag on a real device is not measured. The published build does not have this yet.
 - **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
   more story progress than the last checkpoint sets one at that door; a death wakes her there with
   the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.

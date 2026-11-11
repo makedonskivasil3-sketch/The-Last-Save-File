@@ -196,6 +196,18 @@ func _ready() -> void:
 	_meter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_meter)
 
+	# "saving" / "saved" under the save header (browser builds: SaveSync).
+	_save_mark = _make_label(root, SAFE + Vector2(0, 14), Vector2(160, 10), 8, Color(SYSTEM_COLOR, 0.9))
+	_save_mark.modulate.a = 0.0
+	# Its own clock, running while the game is paused too: the pause menu is
+	# where people decide to close the tab.
+	var save_clock := Timer.new()
+	save_clock.wait_time = SAVE_MARK_TICK
+	save_clock.autostart = true
+	save_clock.process_mode = Node.PROCESS_MODE_ALWAYS
+	save_clock.timeout.connect(func() -> void: _update_save_mark(SAVE_MARK_TICK))
+	root.add_child(save_clock)
+
 	# The current goal, under the save header (World shows it when it changes).
 	_objective = _make_label(root, SAFE + Vector2(0, 15), Vector2(400, 12), 9, Color("c8b8a0"))
 	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1424,25 +1436,91 @@ static func first_thought(goal: String) -> String:
 	return ("TRUCE  ·  " + first) if truce else first
 
 
+## The goal shows as ONE row when it changes (improvement brief C4): its
+## first words, cut with "…" where it would wrap, and the key that opens the
+## rest. The whole goal and the quiet hint under it come up on that key
+## (expand_objective) and go again once read. The world keeps the screen.
 func show_objective(text: String, hint := "") -> void:
 	text = first_thought(text)
+	_goal_full = text
+	_goal_hint = hint if text != "" else ""
+	_show_goal(false)
+
+
+## The whole goal, wrapped, with its hint: on the goal key (Q / Tab, Y on a
+## pad, "?" on touch). Nothing to show, nothing happens.
+func expand_objective() -> void:
+	if _goal_full == "" or _cinematic or _dialogue.visible or _choice.visible:
+		return
+	_show_goal(true)
+
+
+func is_objective_expanded() -> bool:
+	return _goal_open and _objective.visible and _objective.modulate.a > 0.05
+
+
+## The goal has more than its one row shows (cut words, or a hint under it).
+func objective_has_more() -> bool:
+	return _goal_full != "" and (_goal_hint != "" or _one_row(_goal_full, false) != "· " + _goal_full)
+
+
+func _show_goal(open: bool) -> void:
 	if _objective_tween:
 		_objective_tween.kill()
 	_objective_tween = null
-	_objective.text = "· " + text if text != "" else ""
-	_fit_objective()
-	_objective_hint.text = hint if text != "" else ""
-	_objective_hint.visible = _objective_hint.text != ""
-	if text == "":
+	_goal_open = open and _goal_full != ""
+	if _goal_full == "":
+		_objective.text = ""
+		_objective_hint.text = ""
+		_objective_hint.visible = false
 		_objective.modulate.a = 0.0
 		_objective.visible = false
 		return
+	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if open else TextServer.AUTOWRAP_OFF
+	_objective.text = ("· " + _goal_full) if open else _one_row(_goal_full, true)
+	_fit_objective()
+	_objective_hint.text = _goal_hint if open else ""
+	_objective_hint.visible = _objective_hint.text != ""
+	var read := _goal_full + " " + _goal_hint if open else _objective.text
 	_objective_tween = create_tween()
-	_objective_tween.tween_property(_objective, "modulate:a", 1.0, 0.4)
-	_objective_tween.tween_interval(StoryPacing.reading_time(text) + 3.0)
+	_objective_tween.tween_property(_objective, "modulate:a", 1.0, 0.25 if open else 0.4)
+	_objective_tween.tween_interval(StoryPacing.reading_time(read) + 3.0)
 	_objective_tween.tween_property(_objective, "modulate:a", 0.0, 1.2)
-	_objective_tween.finished.connect(func() -> void: _objective_tween = null)
+	_objective_tween.finished.connect(func() -> void:
+		_objective_tween = null
+		_goal_open = false)
 	_update_objective_priority()
+
+
+## The goal cut to one row: whole words, then "…", then (with_key) the key
+## that opens the rest. A goal that fits and has no hint is shown whole.
+func _one_row(goal: String, with_key: bool) -> String:
+	var font := _objective.get_theme_font("font")
+	var fs := _objective.get_theme_font_size("font_size")
+	var more := _goal_hint != ""
+	var key := "   [%s]" % goal_key_label()
+	var room := OBJECTIVE_W - 6.0
+	var row := "· " + goal
+	if font.get_string_size(row + (key if more else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		more = true
+		var words := goal.split(" ")
+		while words.size() > 1:
+			words.remove_at(words.size() - 1)
+			row = "· " + " ".join(words).rstrip(",;:.") + "…"
+			if font.get_string_size(row + key, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room:
+				break
+	return row + (key if more and with_key else "")
+
+
+static func goal_key_label() -> String:
+	if Settings.using_touch:
+		return "?"
+	return "Y" if Settings.using_gamepad else "Q"
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("goal") and not event.is_echo():
+		expand_objective()
 
 
 ## The goal's backing is as wide as its words (up to OBJECTIVE_W), not a
@@ -1463,6 +1541,11 @@ func _fit_objective() -> void:
 	_objective.size.y = 0.0
 
 
+var _goal_full := ""
+var _goal_hint := ""
+var _goal_open := false
+
+
 func objective_text() -> String:
 	return _objective.text if _objective.visible and _objective.modulate.a > 0.05 else ""
 
@@ -1473,7 +1556,7 @@ func objective_text() -> String:
 ## signs whenever it wrapped (2026-11-03 calibration captures).
 func _place_objective() -> void:
 	var floor_y := 360.0 - SAFE.y
-	if _console_box.visible and _console_box.size.y > 0.0:
+	if _console_box.visible and _console_box.size.y > 0.0 and _console_box.modulate.a > 0.05:
 		floor_y = _console_box.position.y
 	var h := _objective.size.y
 	if _objective_hint.visible:
@@ -1609,6 +1692,7 @@ func _process(delta: float) -> void:
 	_meter.value = _awareness
 	_trim_console()  # text size may have changed
 	_update_typing(delta)
+	_update_console_fade(delta)
 	_update_corruption(delta)
 	_update_death_title()
 	_update_dialogue(delta)
@@ -1715,6 +1799,76 @@ func _update_typing(delta: float) -> void:
 	_trim_console(true)
 	_typing = line
 	_typed = 0.0
+
+
+## The save mark (improvement brief D4): "saving" from the write until the
+## browser's own copy is confirmed (SaveSync), then "saved" for a moment.
+## "not saved yet" if that takes too long: the truth, and the leave guard
+## is still up. Desktop builds show nothing: SafeFile already read it back.
+const SAVE_MARK_HOLD := 1.6
+const SAVE_MARK_TICK := 0.1
+const SAVE_MARK_TEXT := {SaveSync.SAVING: "saving...", SaveSync.SAVED: "saved", SaveSync.LATE: "not saved yet - keep this tab open"}
+var _save_mark: Label
+var _save_poll := 0.0
+var _save_seen := 0
+var _save_hold := 0.0
+
+
+func save_mark_text() -> String:
+	return _save_mark.text if _save_mark.modulate.a > 0.05 else ""
+
+
+func _update_save_mark(delta: float) -> void:
+	if not SaveSync.active():
+		_save_mark.modulate.a = 0.0
+		return
+	_save_poll -= delta
+	if _save_poll <= 0.0:
+		_save_poll = SaveSync.POLL
+		SaveSync.poll()
+	var st := SaveSync.state()
+	if st == SaveSync.SAVING or st == SaveSync.LATE:
+		_save_seen = SaveSync.serial
+		_save_mark.text = SAVE_MARK_TEXT[st]
+		_save_mark.modulate.a = 1.0
+		_save_hold = SAVE_MARK_HOLD
+	elif st == SaveSync.SAVED and _save_seen == SaveSync.serial and _save_hold > 0.0:
+		_save_mark.text = SAVE_MARK_TEXT[SaveSync.SAVED]
+		_save_hold -= delta
+		_save_mark.modulate.a = clampf(_save_hold / 0.4, 0.0, 1.0)
+	else:
+		_save_mark.modulate.a = 0.0
+
+
+## The console steps back once it has nothing new to say (improvement brief
+## C4): CONSOLE_FADE seconds after the last line's own reading time, it fades
+## and its lines go (they stay in the History, pause menu). A new line brings
+## it straight back.
+const CONSOLE_FADE := 4.0
+const CONSOLE_FADE_TIME := 0.8
+var _console_idle := 0.0
+
+
+func _update_console_fade(delta: float) -> void:
+	if _typing != null or not _queue.is_empty() or _pause > 0.0:
+		_console_idle = 0.0
+		_console_box.modulate.a = 1.0
+		return
+	if _console.get_child_count() == 0:
+		return
+	_console_idle += delta
+	if _console_idle < CONSOLE_FADE:
+		return
+	_console_box.modulate.a = move_toward(_console_box.modulate.a, 0.0, delta / CONSOLE_FADE_TIME)
+	if _console_box.modulate.a <= 0.0:
+		for line in _console.get_children():
+			_console.remove_child(line)
+			line.queue_free()
+		_owner_lines.clear()
+		_corrupted = null
+		_console_box.visible = false
+		_console_box.modulate.a = 1.0
+		_console_idle = 0.0
 
 
 ## Drop the oldest lines beyond what fits (one fewer with large text), and

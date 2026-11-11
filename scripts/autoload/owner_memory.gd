@@ -692,7 +692,8 @@ func mark_unsafe() -> void:
 ## that is IndexedDB, which a private window or blocked storage can refuse:
 ## then nothing "saved" would be there next visit. A write there is copied
 ## to IndexedDB after the file closes; the engine does not report when that
-## finishes, so "saved" on the web means written and persistence available.
+## finishes, so SaveSync watches IndexedDB itself and the HUD says "saving"
+## until the copy is there.
 static func storage_persistent() -> bool:
 	return not OS.has_feature("web") or OS.is_userfs_persistent()
 
@@ -1039,8 +1040,11 @@ func save_memory() -> bool:
 		"festival_choice": festival_choice,
 		"archive_seen": archive_seen,
 	}
-	last_save_ok = SafeFile.write_atomic(_path, JSON.stringify(data, "\t"))
+	var text := JSON.stringify(data, "\t")
+	last_save_ok = SafeFile.write_atomic(_path, text)
 	unsaved = not last_save_ok
+	if last_save_ok:
+		SaveSync.begin(_path, text)  # the browser's copy is confirmed apart (HUD save mark)
 	return last_save_ok
 
 
@@ -1432,7 +1436,7 @@ static func _leave_guard(on: bool) -> void:
 		if (!window.__tlsfGuard) {
 			window.__tlsfGuard = true;
 			window.addEventListener('beforeunload', function (e) {
-				if (window.__tlsfRunning) { e.preventDefault(); e.returnValue = ''; }
+				if (window.__tlsfRunning || window.__tlsfPending) { e.preventDefault(); e.returnValue = ''; }
 			});
 		}
 		window.__tlsfRunning = %s;
@@ -1449,6 +1453,7 @@ func _register_input() -> void:
 	_add_action("confirm", [KEY_ENTER, KEY_KP_ENTER], [JOY_BUTTON_A])
 	_add_action("pause", [KEY_ESCAPE], [JOY_BUTTON_START])
 	_add_action("wipe_memory", [KEY_F9], [])
+	_add_action("goal", [KEY_Q, KEY_TAB], [JOY_BUTTON_Y])  # the whole goal (Hud.expand_objective)
 	# Menus with a gamepad: make sure the built-in ui actions take the stick,
 	# the d-pad, A and B (whatever the engine's defaults are).
 	_ensure_pad("ui_up", JOY_BUTTON_DPAD_UP, JOY_AXIS_LEFT_Y, -1.0)

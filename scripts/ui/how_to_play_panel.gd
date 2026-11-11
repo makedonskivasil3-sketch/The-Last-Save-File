@@ -46,10 +46,10 @@ func _ready() -> void:
 ## [what, how] rows for the device you're using.
 static func controls() -> Array:
 	if Settings.using_touch or OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
-		return [["Move", "drag on the left side"], ["Talk / read", "tap E"], ["Glitch", "hold E"], ["Pause", "tap II"]]
+		return [["Move", "drag on the left side"], ["Talk / read", "tap E"], ["Glitch", "hold E"], ["Goal", "tap ?"], ["Pause", "tap II"]]
 	if Settings.using_gamepad:
-		return [["Move", "left stick / d-pad"], ["Talk / read", "tap A"], ["Glitch", "hold A"], ["Pause / map", "Start"], ["Back", "B"]]
-	return [["Move", "WASD / arrow keys"], ["Talk / read", "tap E / Space"], ["Glitch", "hold E / Space"], ["Pause / map", "Esc"]]
+		return [["Move", "left stick / d-pad"], ["Talk / read", "tap A"], ["Glitch", "hold A"], ["Goal", "Y"], ["Pause / map", "Start"], ["Back", "B"]]
+	return [["Move", "WASD / arrow keys"], ["Talk / read", "tap E / Space"], ["Glitch", "hold E / Space"], ["Goal", "Q / Tab"], ["Pause / map", "Esc"]]
 
 
 func _section(parent: Control, title: String, text: String) -> void:

@@ -384,3 +384,158 @@ func test_an_ending_clears_the_checkpoint() -> void:
 	await go_to(w, "square", "house")
 	m.record_win("escape")
 	check(m.anchor.is_empty(), "an ending is a new start")
+
+
+# --- a smaller HUD (improvement brief C4) ------------------------------------
+
+func test_the_goal_is_one_row_until_asked_for() -> void:
+	var w := await start_session()
+	var goal := "Explore the village and ask who kept the fifth lantern burning, then follow the road east to the Archive before the light goes."
+	w.hud.show_objective(goal, Progression.HINT_INVESTIGATE)
+	await frames(3)
+	var o: Label = w.hud._objective
+	check(o.visible, "the goal shows when it changes")
+	check(o.get_line_count() == 1, "as one row (%d)" % o.get_line_count())
+	check(o.size.x <= Hud.OBJECTIVE_W + 0.5, "inside its band (%.0f)" % o.size.x)
+	check(o.text.contains("…") and o.text.ends_with("[Q]"), "cut on a word, with the key that opens it (%s)" % o.text)
+	check(not w.hud._objective_hint.visible, "the hint waits with the rest")
+	check(w.hud.objective_has_more(), "and it knows there is more")
+	var ev := InputEventAction.new()
+	ev.action = "goal"
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await frames(3)
+	check(w.hud.is_objective_expanded(), "the goal key opens it")
+	check(o.text == "· " + goal, "every word of it")
+	check(w.hud._objective_hint.visible and w.hud._objective_hint.text == Progression.HINT_INVESTIGATE, "with the hint under it")
+	check(o.position.y + o.size.y + w.hud._objective_hint.size.y <= 360.0 - Hud.SAFE.y + 1.0, "still on screen")
+	# A short goal with nothing under it needs no key.
+	w.hud.show_objective("Find the well.")
+	await frames(2)
+	check_eq(o.text, "· Find the well.", "a short goal is shown whole")
+	check(not w.hud.objective_has_more(), "with nothing more behind it")
+
+
+func test_the_goal_key_has_a_touch_button_and_a_how_to_play_row() -> void:
+	check(TouchControls.BUTTONS.has("goal") and "goal" in TouchControls.BUTTONS.goal.actions, "a ? button on touch")
+	var p: Dictionary = TouchControls.BUTTONS.pause
+	var g: Dictionary = TouchControls.BUTTONS.goal
+	check(p.center.distance_to(g.center) >= p.radius + g.radius + 6.0, "clear of the pause button")
+	check(InputMap.has_action("goal"), "the action exists")
+	var rows := HowToPlayPanel.controls()
+	var found := false
+	for r in rows:
+		found = found or r[0] == "Goal"
+	check(found, "and How to Play names it")
+
+
+func test_the_console_steps_back_after_four_quiet_seconds() -> void:
+	# A HUD of its own: in a session the world keeps talking.
+	var hud := Hud.new()
+	tree.root.add_child(hud)
+	await frames(2)
+	hud.say("(one line, then quiet.)", "self")
+	await wait_until(func() -> bool: return hud._console.get_child_count() > 0 and not hud.is_console_busy() and hud._pause <= 0.0, 20.0, "the line is typed and read")
+	check(hud._console_box.visible and hud._console_box.modulate.a > 0.95, "it stays while it is being read")
+	await wait(Hud.CONSOLE_FADE - 0.6)
+	check(hud._console_box.visible and hud._console_box.modulate.a > 0.95, "and for four seconds after")
+	await wait(0.6 + Hud.CONSOLE_FADE_TIME + 0.4)
+	check(not hud._console_box.visible, "then it is gone")
+	check_eq(hud._console.get_child_count(), 0, "lines and all")
+	check(hud.console_history.has("(one line, then quiet.)"), "the History keeps it")
+	hud.say("(and a new one.)", "self")
+	await wait_until(func() -> bool: return hud._console.get_child_count() > 0, 10.0, "a new line")
+	await frames(2)
+	check(hud._console_box.visible and hud._console_box.modulate.a > 0.95, "a new line brings it straight back")
+	hud.queue_free()
+	await frames(2)
+
+
+## The share of the 640 x 360 screen the HUD draws on: boxes with a backing
+## count whole, bare labels count as their words (a label's own rect is
+## mostly empty air).
+func _hud_share(hud: Hud) -> float:
+	var area := 0.0
+	for c: Control in [hud._slot, hud._save_mark, hud._meter, hud._status, hud._objective, hud._objective_hint, hud._console_box, hud._prompt, hud._glitch_prompt, hud._tip, hud._warning]:
+		if not c.is_visible_in_tree() or c.modulate.a <= 0.05:
+			continue
+		var size := c.get_global_rect().size
+		if c is Label:
+			var l := c as Label
+			if l.text == "":
+				continue
+			if not l.has_theme_stylebox_override("normal"):
+				var words := l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+				size = Vector2(minf(words, size.x), l.get_line_count() * l.get_line_height())
+		area += size.x * size.y
+		if OS.get_environment("HUD_PARTS") != "":
+			print("   part %s %s" % [str(size), (c as Label).text.left(30) if c is Label else c.name])
+	return area / (640.0 * 360.0)
+
+
+func test_ordinary_play_leaves_four_fifths_of_the_screen_to_the_world() -> void:
+	var w := await start_session()
+	await go_to(w, "square", "house")
+	# The busiest ordinary moment: a full console, a new goal, a prompt.
+	for i in Hud.MAX_LINES:
+		w.hud.say("(a thought long enough to run most of the way across the console box.)", "self")
+	w.hud.show_objective("Explore the village and ask who kept the fifth lantern burning, then follow the road east.", Progression.HINT_INVESTIGATE)
+	await wait_until(func() -> bool: return w.hud._console.get_child_count() >= Hud.MAX_LINES - 1, 60.0, "a full console")
+	await frames(3)
+	var busy := _hud_share(w.hud)
+	check(busy <= 0.2, "at its busiest the HUD takes %.0f%% of the screen (at most 20)" % (busy * 100.0))
+	print("HUD SHARE  busiest %.1f%%" % (busy * 100.0))
+	# ...and with the whole goal open on top of that.
+	w.hud.expand_objective()
+	await frames(3)
+	var open := _hud_share(w.hud)
+	check(open <= 0.25, "with the whole goal open, %.0f%% (at most 25, and only while it is read)" % (open * 100.0))
+	print("HUD SHARE  goal open %.1f%%" % (open * 100.0))
+
+
+# --- the save mark (improvement brief D4) ------------------------------------
+
+func test_saved_is_only_said_once_the_copy_is_confirmed() -> void:
+	var w := await start_session()
+	var landed := [false, false]  # [done, late]
+	SaveSync.reset()
+	SaveSync.probe = func(_serial: int) -> Dictionary: return {"done": landed[0], "late": landed[1]}
+	OwnerMemory.save_memory()
+	await wait(0.4)
+	check_eq(SaveSync.state(), SaveSync.SAVING, "written, not yet confirmed")
+	check_eq(w.hud.save_mark_text(), "saving...", "the HUD says saving")
+	check(SaveSync.pending(), "and the save counts as pending (the leave guard)")
+	await wait(1.0)
+	check_eq(w.hud.save_mark_text(), "saving...", "for as long as it takes: never 'saved' early")
+	landed[1] = true
+	await wait(0.6)
+	check(w.hud.save_mark_text().begins_with("not saved yet"), "a slow one says so (%s)" % w.hud.save_mark_text())
+	landed[0] = true
+	await wait(0.6)
+	check_eq(w.hud.save_mark_text(), "saved", "confirmed: saved")
+	check(not SaveSync.pending(), "nothing pending")
+	await wait(Hud.SAVE_MARK_HOLD + 0.3)
+	check_eq(w.hud.save_mark_text(), "", "and the mark goes")
+	# A second write while the first is unconfirmed: only the newest counts.
+	landed[0] = false
+	landed[1] = false
+	OwnerMemory.save_memory()
+	OwnerMemory.save_memory()
+	await wait(0.4)
+	check_eq(w.hud.save_mark_text(), "saving...", "a new write is saving again")
+	SaveSync.reset()
+	await wait(0.4)
+	check_eq(w.hud.save_mark_text(), "", "desktop builds show no mark")
+
+
+func test_a_failed_write_never_starts_a_saved_mark() -> void:
+	await start_session()
+	SaveSync.reset()
+	SaveSync.probe = func(_serial: int) -> Dictionary: return {"done": true}
+	SafeFile.fail_at = "open"
+	OwnerMemory.save_memory()
+	SafeFile.fail_at = ""
+	check_eq(SaveSync.serial, 0, "nothing was written, nothing to confirm")
+	check_eq(SaveSync.state(), SaveSync.IDLE, "so no mark at all (NOT SAVED is said by the world)")
+	OwnerMemory.save_memory()
+	SaveSync.reset()

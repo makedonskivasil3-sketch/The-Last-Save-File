@@ -293,6 +293,7 @@ func test_dialogue_fits_with_largest_text_and_a_portrait() -> void:
 	check(w.hud._dialogue_text.position.x + w.hud._dialogue_text.size.x <= box.size.x, "and ends inside the box")
 	w.hud.close_dialogue()
 	w.hud.show_objective("Explore the village. The road east leads somewhere old.", Progression.HINT_INVESTIGATE)
+	w.hud.expand_objective()  # one row until asked for (brief C4)
 	await frames(3)
 	var hint: Label = w.hud._objective_hint
 	check(hint.text == Progression.HINT_INVESTIGATE, "the hint shows under the goal")

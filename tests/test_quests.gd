@@ -30,6 +30,8 @@ func test_the_first_mission_is_the_fifth_lantern() -> void:
 	var w := await start_session()
 	await wait(0.3)
 	check(w.current_goal().begins_with("THE FIFTH LANTERN"), "the room's mission (%s)" % w.current_goal())
+	w.hud.expand_objective()  # one row until asked for (brief C4)
+	await frames(2)
 	check(w.hud.objective_text().contains("Find who kept the fifth lantern burning"), "on screen, with its reason (%s)" % w.hud.objective_text())
 	check(w.hud.objective_text().contains("get out of Arin's room"), "and the way to start it")
 
