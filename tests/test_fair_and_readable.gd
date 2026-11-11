@@ -539,3 +539,62 @@ func test_a_failed_write_never_starts_a_saved_mark() -> void:
 	check_eq(SaveSync.state(), SaveSync.IDLE, "so no mark at all (NOT SAVED is said by the world)")
 	OwnerMemory.save_memory()
 	SaveSync.reset()
+
+
+# --- a rule's first use is safe (improvement brief D2) -----------------------
+
+func test_tips_only_name_controls() -> void:
+	check_eq(Tutorial.TIPS.keys(), ["move", "interact", "crack", "glitch"], "four tips, each for a control")
+	for id in Tutorial.TIPS:
+		var body: String = Tutorial.TIPS[id][1]
+		check(body.contains("{move}") or body.contains("{interact}"), "%s names its control" % id)
+		check(body.length() <= 80, "%s is one short line (%d)" % [id, body.length()])
+
+
+func test_the_first_touch_sweep_and_click_do_not_kill() -> void:
+	for reason in World.SPARED:
+		settings().tutorial_tips = true
+		settings().tips_seen.clear()
+		var w := await start_session()
+		await go_to(w, "square", "house")
+		var door: Vector2 = w.area.entry_point(w.area.arrival)
+		w.player.global_position = door + Vector2(120, 40)
+		w.kill("overwritten", reason)
+		await frames(2)
+		check_eq(w.ending, "", "%s: the first one ever does not kill" % reason)
+		check(w.player.global_position.distance_to(door) < 2.0, "%s: she is back at the door she came in by" % reason)
+		check_eq(w.hud.warning_text(), World.SPARED[reason], "%s: and says what happened" % reason)
+		w.kill("overwritten", reason)
+		check_eq(w.ending, "", "%s: two safe seconds follow" % reason)
+		await wait(World.SPARE_GRACE + 0.2)
+		w.kill("overwritten", reason)
+		check_eq(w.ending, "death", "%s: the second one does" % reason)
+		await wait_for_new_session(w)
+	# Tips off (a returning player): no free pass.
+	settings().tutorial_tips = false
+	var w2 := await start_session()
+	w2.kill("overwritten", "arin")
+	check_eq(w2.ending, "death", "tips off: the rule applies from the start")
+	await wait_for_new_session(w2)
+
+
+func test_other_deaths_are_never_spared() -> void:
+	settings().tutorial_tips = true
+	settings().tips_seen.clear()
+	var w := await start_session()
+	w.kill("erased", "eraser")
+	check_eq(w.ending, "death", "the static is not a first-use rule")
+	await wait_for_new_session(w)
+	settings().tutorial_tips = false
+
+
+func test_the_first_chime_gives_twice_the_time() -> void:
+	settings().tutorial_tips = true
+	settings().tips_seen.clear()
+	var w := await start_session()
+	await go_to(w, "house", "front")
+	w.area.next_visit = ArinsHouse.CHIME_LEAD + 0.1
+	await wait_until(func() -> bool: return w.area._chimed, 3.0, "the chime")
+	check(w.area.next_visit > ArinsHouse.CHIME_LEAD * 1.8, "first ever: %.1f s to find a closet" % w.area.next_visit)
+	check(not FirstUse.fresh("house"), "used up")
+	settings().tutorial_tips = false

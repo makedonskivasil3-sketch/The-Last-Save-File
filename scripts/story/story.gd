@@ -1158,8 +1158,6 @@ static func _times(n: int) -> String:
 
 
 ## The first glitch's lesson (after it, once).
-const PRICE_TIP := ["THE PRICE", "That jump on the bar was the owner feeling it. Glitches are how you get out, and how they find you. Spend them like they cost something. They do."]
-
 ## The owner, as you keep glitching (by glitches this session).
 const GLITCH_ESCALATION := {
 	3: "stop doing that.",

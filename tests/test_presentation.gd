@@ -67,11 +67,11 @@ func test_contextual_tips_do_not_follow_you_into_another_area() -> void:
 	check(tutorial != null, "session has contextual tutorial")
 	if tutorial == null:
 		return
-	tutorial._show("way_out")
+	tutorial._show("crack")
 	await go_to(w, "square", "house")
 	await frames(2)
-	check(tutorial._current != "way_out", "room's locked-door lesson ends when the player leaves")
-	check(tutorial._next_tip() != "way_out", "the house door does not teach the room's seam puzzle")
+	check(tutorial._current != "crack", "the room's cracked-wall lesson ends when the player leaves")
+	check(tutorial._next_tip() != "crack", "and is not taught in the square")
 	settings().tutorial_tips = false
 
 

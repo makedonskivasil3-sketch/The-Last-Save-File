@@ -64,6 +64,11 @@ Wren noticing the light. Its ways to the Archive, Bin and Edge stay shut
 with a line pointing back to the mission, so a wrong turn can't end it
 early. Choose one after a player round. The table below evaluates the arch.
 
+**Update, 11 November 2026:** the workshop demo is now the default: `?demo=1`
+/ `--demo` / the `demo` export feature all give it. The arch ending needs
+`?demo=arch` / `--demo=arch` / `demo_arch`. Decided by Claude under the
+author's "decide the remaining questions yourself"; no player round has run.
+
 The demo ends under the Archive's arch (`COMMERCIAL_DIRECTION.md` §4).
 
 | Promise | Shown before the arch? | Evidence in the demo |

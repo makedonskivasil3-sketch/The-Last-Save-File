@@ -130,6 +130,8 @@ func area_process(delta: float) -> void:
 	next_visit -= delta
 	if next_visit <= CHIME_LEAD and not _chimed:
 		_chimed = true
+		if FirstUse.take("house"):
+			next_visit += CHIME_LEAD  # the first chime ever: twice the time to find a closet
 		Sfx.play("ui_confirm", 0.0, 0.6)  # the door chime
 		# At once, whatever the console is still typing; and seen, not only
 		# heard (the door's light, the closets' open sides: _ClosetCue).

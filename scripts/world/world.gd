@@ -592,6 +592,7 @@ func _publish_web_state(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	_spared_t = maxf(0.0, _spared_t - delta)
 	update_camera(delta)
 	_observe_t -= delta
 	if _observe_t <= 0.0:
@@ -898,22 +899,26 @@ static func demo_build() -> bool:
 ## arch) or "workshop" (the candidate, revision brief §18: the well's
 ## service ladder leads up to the workshop; the demo ends once Wren has
 ## noticed the light). Both end before the Archivist, the CHARACTER FILE,
-## the Edge or any ending. Asked for with a "demo" / "demo_workshop" export
-## feature, `-- --demo` / `-- --demo=workshop`, or ?demo=1 / ?demo=workshop.
+## the Edge or any ending. Asked for with a "demo" export feature, `-- --demo`
+## or ?demo=1 (the workshop demo); "demo_arch", `--demo=arch` or ?demo=arch
+## for the older one.
 static func demo_endpoint() -> String:
 	if demo_override != -1:
 		return "" if demo_override == 0 else (demo_endpoint_override if demo_endpoint_override != "" else "arch")
+	# The workshop demo is the default (decided 2026-11-11, brief E3): it is
+	# the one that ends on a finished mission. The older arch ending has to
+	# be asked for by name.
 	var args := OS.get_cmdline_user_args()
-	if OS.has_feature("demo_workshop") or "--demo=workshop" in args:
-		return "workshop"
-	if OS.has_feature("demo") or "--demo" in args:
+	if OS.has_feature("demo_arch") or "--demo=arch" in args:
 		return "arch"
+	if OS.has_feature("demo_workshop") or OS.has_feature("demo") or "--demo=workshop" in args or "--demo" in args:
+		return "workshop"
 	if OS.has_feature("web"):
 		var search := str(JavaScriptBridge.eval("window.location.search", true))
-		if search.contains("demo=workshop"):
-			return "workshop"
-		if search.contains("demo"):
+		if search.contains("demo=arch"):
 			return "arch"
+		if search.contains("demo"):
+			return "workshop"
 	return ""
 
 
@@ -2008,12 +2013,49 @@ func set_anchor(id: String) -> bool:
 	return true
 
 
+## The first time ever that Arin's touch, the bin's sweep or the cursor's
+## click would kill her, it does not (improvement brief D2: a rule's first
+## use is safe). The screen jolts as if it had, she is put back at the door
+## she came in by with two safe seconds (the reload's closing ring), and she
+## says what just happened. Once per rule, with the tips (FirstUse).
+const SPARED := {
+	"arin": "(arin walked into me. everything i am slid sideways, and came back. it won't come back twice.)",
+	"bin": "(the line went straight through me. it wasn't looking for me this time. it will be.)",
+	"cursor": "(it clicked on me. it missed by nothing at all. it won't miss again.)",
+}
+const SPARE_GRACE := 2.0
+var _spared_t := 0.0
+
+
+func _spare(cause: String, reason: String) -> bool:
+	if not SPARED.has(reason) or purged or not FirstUse.take(reason):
+		return false
+	PlaytestLog.mark("SPARED", "%s (%s) in %s: the first one is free" % [reason, cause, area.area_id])
+	_spared_t = SPARE_GRACE
+	fx.spike(0.5 * Settings.flash_scale(), 0.4)
+	fx.noise(0.6, 0.35)
+	Settings.buzz(80)
+	Sfx.play("unload", -6.0, 1.2)
+	player.global_position = area.entry_point(area.arrival)
+	player.velocity = Vector2.ZERO
+	var cursor: Variant = area.get("cursor")
+	if cursor is OwnerCursor:
+		cursor.blind(SPARE_GRACE)
+	var ring := GraceRing.new()
+	ring.duration = SPARE_GRACE
+	player.add_child(ring)
+	hud.alert(SPARED[reason])
+	return true
+
+
 ## cause picks the death effect ("erased", "overwritten", "selected");
 ## reason picks the explanation and tip (a key of Story.DEATHS).
 func kill(cause: String, reason := "") -> void:
 	if bench_immune:
 		return  # development benchmark only (tests/tour_benchmark.gd): nothing else changes
 	if ending != "" or _transitioning:
+		return
+	if _spared_t > 0.0 or _spare(cause, reason):
 		return
 	var warned := hud.warning_text()
 	PlaytestLog.mark("DIED", "%s (%s) in %s at %s, awareness %d, warning on screen: %s" % [

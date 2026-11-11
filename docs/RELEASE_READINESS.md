@@ -45,6 +45,19 @@
   festival step as soon as asked: card over at 17 s, first control at 17 s (target 20), free in
   Arin's room at 106 s (target 240). A skipper: 1.6 s and 11 s. The reader in this run never
   hesitates on a step; a person will take longer, and that is not measured.
+- **Tips to first uses (D2, 2026-11-11):** built with tests. 17 tip cards became 4, each naming a
+  control in one line (walk, tap, hold at the crack, hold to glitch). The rules are learned in play:
+  the first time ever that Arin's touch, the bin's sweep or the cursor's click would kill, it does
+  not (she is put back at the door with two safe seconds and says what happened); the first door
+  chime in Arin's house gives twice the time. The bar, the price of a glitch, quitting, hiding,
+  quiet places, the missing floor, Pip and the locked door already showed themselves safely, so
+  their cards were removed and nothing replaced them. That last group is a judgement, not a
+  measurement: whether players understand them without the cards needs people.
+- **Demo (E3, 2026-11-11):** the workshop demo is the default; the arch ending must be asked for.
+- **Already in place from earlier work, checked present, not re-tested by hand:** "Report a
+  problem" in the pause menu, the playtest kit (`docs/playtest/`), the game's own timing log.
+  **Not done:** a Windows build. Only web export templates are on the build machine, and a
+  Windows build cannot be run there.
 - **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
   more story progress than the last checkpoint sets one at that door; a death wakes her there with
   the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.

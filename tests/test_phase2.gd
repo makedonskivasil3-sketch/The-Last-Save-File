@@ -45,10 +45,17 @@ func test_the_owner_loses_patience() -> void:
 func test_the_first_glitch_teaches_its_price() -> void:
 	settings().tutorial_tips = true
 	var w := await start_session(true, true)
-	settings().tips_seen.append_array(["move", "watched", "quit", "wren", "interact", "way_out", "crack", "glitch"])
-	w.glitches_used = 1
-	await wait_until(func() -> bool: return w.hud.is_tip_shown(), 8.0, "a tip")  # after the act card
-	check(w.hud._tip_title.text == Story.PRICE_TIP[0], "THE PRICE (%s)" % w.hud._tip_title.text)
+	settings().tips_seen.append_array(Tutorial.TIPS.keys())
+	# Brief D2: no card explains the price. It is shown at the bar when paid.
+	var before: int = w.hud._meter.get_parent().get_child_count()
+	w.glitch._pay("phase")
+	await frames(2)
+	var shown := false
+	for c in w.hud._meter.get_parent().get_children():
+		shown = shown or (c is Label and (c as Label).text.begins_with("+"))
+	check(shown and w.hud._meter.get_parent().get_child_count() > before, "the price is written at the bar")
+	await wait(3.0)
+	check(not w.hud.is_tip_shown(), "and no tip card repeats it")
 
 
 func test_the_title_whispers_the_first_time() -> void:

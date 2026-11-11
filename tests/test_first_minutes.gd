@@ -39,15 +39,15 @@ func test_owner_banner_has_priority_over_tips() -> void:
 func test_wren_is_taught_where_the_player_can_find_her() -> void:
 	var w := await start_session(true, true)
 	settings().tutorial_tips = true
-	for id in ["move", "watched", "quit", "interact", "way_out", "crack", "glitch", "price"]:
+	for id in Tutorial.TIPS:
 		settings().mark_tip_seen(id)
 	var tutorial := _tutorial(w)
-	check(tutorial._next_tip() != "wren", "do not teach a future character in the opening room")
+	check_eq(tutorial._next_tip(), "", "nothing left to name in the opening room")
 	await go_to(w, "square", "house")
-	settings().mark_tip_seen("arin")
 	w.player.global_position = w.area.wren.global_position + Vector2(55, 0)
 	await frames(2)
-	check_eq(tutorial._next_tip(), "wren", "teach shelter when Wren is nearby")
+	# Brief D2: shelter is shown by standing in it, not by a card.
+	check_eq(tutorial._next_tip(), "", "no card about Wren: standing beside her shows it")
 	settings().tutorial_tips = false
 
 

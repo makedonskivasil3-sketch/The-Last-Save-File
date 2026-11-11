@@ -10,8 +10,10 @@ func test_tips_play_in_order_and_only_once() -> void:
 	check_eq(w.hud._tip_title.text, "MOVE", "the first tip teaches moving")
 	check("move" not in settings().tips_seen, "a tip only counts once it has been read or done")
 	w.player.global_position += Vector2(70, 0)
-	await wait_until(func() -> bool: return w.hud._tip_title.text == "THE OWNER IS WATCHING", 8.0, "second tip")
+	await wait_until(func() -> bool: return "move" in settings().tips_seen, 8.0, "the tip read and done")
 	check("move" in settings().tips_seen, "a tip read and done is remembered")
+	await wait(Tutorial.GAP + 1.0)
+	check(w.hud._tip_title.text != "THE OWNER IS WATCHING" or not w.hud.is_tip_shown(), "no tip explains the bar: its first tick does (brief D2)")
 	# Once every tip has been seen, a new session shows none of them again.
 	for id in Tutorial.TIPS:
 		settings().mark_tip_seen(id)
@@ -80,9 +82,12 @@ func test_glitch_is_taught_after_awareness() -> void:
 	settings().tutorial_tips = true
 	settings().mark_tip_seen("move")
 	var w := await start_session(true, true)
-	# FREEZE has a target from the first second; the glitch lesson still waits for the bar's.
-	await wait_until(func() -> bool: return w.hud.is_tip_shown(), 6.0, "a tip")
-	check(w.hud._tip_title.text != "GLITCH" and w.hud._tip_title.text != "A THIN WALL", "awareness comes before any glitch (%s)" % w.hud._tip_title.text)
+	# Walking is taught before glitching; with walking known, the hold is next.
+	await wait(1.0)
+	check(Tutorial._knows_awareness(), "with walking known, the hold may be taught")
+	check(w != null, "session up")
+	settings().tips_seen.erase("move")
+	check(not Tutorial._knows_awareness(), "and never the hold before the walk")
 
 
 func test_pause_is_safe_quit_says_what_it_costs() -> void:
