@@ -92,7 +92,7 @@ func _init() -> void:
 	area_id = "saves"
 	display_name = "SLOT 1  ·  OLDER SAVES"
 	bounds = Rect2(96, 36, 448, 256)
-	awareness_rate = 0.0  # nobody is playing these
+	awareness_rate = -0.4  # nobody is playing these: the bar eases while she is down here
 	tint = Color(0.9, 0.86, 0.78)
 	entries = {"log": ENTRY}
 	entry_facings = {"log": Vector2.UP}

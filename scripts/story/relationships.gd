@@ -95,6 +95,7 @@ const EVENTS := {
 	"tobben.piece_taken": "You took Tobben's voice.",
 	"tobben.piece_returned": "You gave Tobben his voice back.",
 	"archivist.met": "Met the Archivist.",
+	"owner.screenshot": "The last screenshot on the console is the load screen, the cursor on Slot 2, DELETE under it. He took a picture first.",
 	"archivist.asked": "The Archivist has the pointer to Slot 2. He wants his page first: through the door with no texture.",
 	"archivist.pointer": "The Archivist gave you a pointer to Slot 2.",
 	"archivist.introduced": "The Archivist told you what he is: cut before the game shipped, never seen by the owner.",

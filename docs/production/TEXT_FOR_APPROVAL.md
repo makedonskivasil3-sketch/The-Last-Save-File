@@ -345,4 +345,25 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [x] The bar under the year shows when the newest save reloads. Be off the east side before it empties.
 - [x] the console loaded its newest save. the east side of the square was never in it, and you were standing there.
 
+### 3.13 Added 2026-11-11: SCREENSHOTS · 3 FILES
+
+*Where:* The second new place, beside the Archive's deleted assets. Written and marked by Claude under the same delegation; the author can overrule. **New fact:** the owner photographed the load screen, cursor on Slot 2 with DELETE under it, before he deleted the slot.
+
+- [x] (his screenshots. the viewer shows them one at a time. inside the one that's up, the room is the picture.)
+- [x] (the wall wasn't in the photograph. while that picture's up, it isn't here either.)
+- [x] NEXT PICTURE
+- [x] A photograph of a screen. LOAD GAME. Two slots.
+- [x] SLOT 1 · ARIN · LV 7.   SLOT 2 · RUE · LV 7.
+- [x] The cursor is on SLOT 2. The option under it is DELETE.
+- [x] He took a picture of it first.
+- [x] (he wanted to be able to look at it. he didn't want it to be able to look back.)
+- [x] (a grey rectangle. the viewer isn't showing this one right now.)
+- [x] The picture on show is a way through the wall it lies across. Be out of the wall's place before the next one.
+- [x] IMG_0003 can only be read while it is the picture on show.
+- [x] THE LAST ONE HE TOOK
+- [x] CROPPED
+- [x] the viewer moved on. the wall came back where you were standing.
+- [x] The wall's place is hatched while a picture is up, and red before the next one. Don't be standing in it.
+- [x] The last screenshot on the console is the load screen, the cursor on Slot 2, DELETE under it. He took a picture first.
+
 `%s` and `%d` stand for a name or number filled in during play. ` / ` marks a line break.

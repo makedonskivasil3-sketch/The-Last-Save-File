@@ -10,7 +10,7 @@ extends RefCounted
 ## comes first, and the mission after it. Missions frame the story; they
 ## never gate it: the memories, the truth and all six endings are unchanged.
 
-const ORDER := ["fifth_lantern", "well_light", "under_well", "who_kept", "service_light", "what_she_left", "bring_back", "last_line", "older_saves", "slot2", "out"]
+const ORDER := ["fifth_lantern", "well_light", "under_well", "who_kept", "service_light", "what_she_left", "bring_back", "last_line", "older_saves", "last_picture", "slot2", "out"]
 const TITLES := {
 	"service_light": "A LIGHT KEPT BURNING",
 	"fifth_lantern": "THE FIFTH LANTERN",
@@ -23,6 +23,7 @@ const TITLES := {
 	"last_line": "A LAST LINE",
 	"out": "NOT A SLOT",
 	"older_saves": "THE SAME SQUARE, THREE TIMES",
+	"last_picture": "THE LAST ONE HE TOOK",
 }
 ## Why she goes: the journal's line for each (the HUD's comes from line()).
 const WHY := {
@@ -35,6 +36,7 @@ const WHY := {
 	"bring_back": "The owner deleted someone. Deleted things wait in the bin, for a while.",
 	"slot2": "Slot 2 was deleted. Something of it is left, north of the square.",
 	"last_line": "The Archivist was cut from a room nobody finished. A page about him is still in it.",
+	"last_picture": "The owner's screenshots folder has three files. The last is the one he took before he deleted Slot 2.",
 	"older_saves": "The owner kept the square three times. Something of the last time is in one of them.",
 	"out": "Past the slot there is only the console's own menu, and a way off the console.",
 }
@@ -81,6 +83,8 @@ static func active(area_id: String, pointer := false) -> String:
 			return "last_line"
 		"saves":
 			return "older_saves"
+		"shots":
+			return "last_picture"
 		"sysmenu":
 			return "out"
 		"edge":
@@ -102,7 +106,7 @@ static func line(area_id: String, edge_goal := "", pointer := false) -> String:
 	match area_id:
 		"workshop":
 			return LanternRoute.goal()
-		"cutroom", "sysmenu", "saves":
+		"cutroom", "sysmenu", "saves", "shots":
 			return edge_goal  # the place says what is happening in it
 		"edge":
 			return edge_goal if edge_goal != "" else EDGE
@@ -155,6 +159,8 @@ static func done(id: String) -> bool:
 			return not OwnerMemory.endings_seen.is_empty()
 		"older_saves":
 			return OwnerMemory.has_fragment("argument")
+		"last_picture":
+			return OwnerMemory.has_event("owner.screenshot")
 		"last_line":
 			return OwnerMemory.has_event("archivist.line_written") or OwnerMemory.has_event("archivist.line_left")
 		"out":

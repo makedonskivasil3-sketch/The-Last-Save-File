@@ -21,7 +21,7 @@ func test_the_hatch_is_there_only_with_the_pointer() -> void:
 	await interact_with(w, w.area.saves_hatch, Vector2(0, 14))
 	await wait_until(func() -> bool: return w.area.area_id == "saves", 4.0, "down into the older saves")
 	check_eq(w.area.year, SaveStates.Year.LAST, "she arrives in last year's save")
-	check_eq(w.area.awareness_rate, 0.0, "nobody is playing these")
+	check(w.area.awareness_rate < 0.0, "nobody is playing these: the bar eases")
 
 
 func test_each_year_blocks_something_different() -> void:

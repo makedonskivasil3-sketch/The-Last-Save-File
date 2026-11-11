@@ -61,6 +61,7 @@ const VOICE_BACK := {
 	"edge": "(the edge again. it hasn't been drawn any further.)",
 	"cutroom": "(the cut room. nobody finished it while i was gone.)",
 	"saves": "(his older saves. the same square, kept three times.)",
+	"shots": "(his screenshots folder. three pictures and a wall or two.)",
 }
 const VOICE := {
 	"wake_first": ["...where is this?", "this body isn't mine. it's barely a body.", "i'm not supposed to be here. i can feel the save pushing back."],
@@ -1105,6 +1106,8 @@ static func death_body(reason: String, area: String, times: int, escorting: bool
 			return "the static caught up with you. it was never in a hurry."
 		"bin":
 			return "emptied with the trash. for a moment you were with everyone else the owner threw away."
+		"cropped":
+			return "the viewer moved on to the next picture. the wall that wasn't in the last one came back, and you were where it stands."
 		"unloaded":
 			return "the console loaded its newest save. the east side of the square was never in it, and you were standing there."
 		"select":
@@ -1231,6 +1234,9 @@ const DEATHS := {
 	"unloaded": ["NOT IN THIS SAVE", "the console loaded its newest save. the ground you stood on was never in it.",
 		"The bar under the year shows when the newest save reloads. Be off the east side before it empties.",
 		"phase", "The bar under the year shows when the newest save reloads. Be off the east side before it empties."],
+	"cropped": ["CROPPED", "the viewer moved on. the wall came back where you were standing.",
+		"The wall's place is hatched while a picture is up, and red before the next one. Don't be standing in it.",
+		"phase", "The wall's place is hatched while a picture is up, and red before the next one. Don't be standing in it."],
 	"select": ["HIGHLIGHTED · DELETED", "the owner pressed delete on the tile you stood on.",
 		"The frame blinks on the tile you're nearest, lands, then DELETE fills. Be nearer a different tile before it's full.",
 		"pause", "Hold {interact} standing still to PAUSE the owner: DELETE can't fill while time stops."],

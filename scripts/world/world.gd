@@ -1021,6 +1021,7 @@ func _make_area(id: String) -> Area:
 		"workshop": return LanternWorkshop.new()
 		"cutroom": return CutRoom.new()
 		"saves": return SaveStates.new()
+		"shots": return Screenshots.new()
 		"sysmenu": return SystemMenu.new()
 	push_error("unknown area %s" % id)
 	return VillageSquare.new()
@@ -1932,13 +1933,14 @@ const CHECKPOINT := "cp"
 ## Where a checkpoint may stand: place -> the arrivals that exist there.
 const CHECKPOINT_ENTRIES := {
 	"square": ["house", "east", "north", "well"],
-	"archive": ["west", "east", "workshop", "cutroom", "saves"],
+	"archive": ["west", "east", "workshop", "cutroom", "saves", "shots"],
 	"oob": ["well", "anchor", "workshop"],
 	"bin": ["west"],
 	"house": ["front"],
 	"workshop": ["stairs", "well"],
 	"cutroom": ["door"],
 	"saves": ["log"],
+	"shots": ["hatch"],
 	"edge": ["south", "slot"],
 }
 const CHECKPOINT_SAID := "CHECKPOINT  ·  %s"
@@ -2400,7 +2402,7 @@ func _quit(to_title: bool = false) -> void:
 ## older suspends are dropped and the run starts in Arin's room.
 const SUSPEND_VERSION := 1
 ## Where a suspend can resume (the Edge is the finale: never there).
-const SUSPEND_AREAS := ["room", "square", "archive", "oob", "bin", "house", "workshop", "cutroom", "saves"]
+const SUSPEND_AREAS := ["room", "square", "archive", "oob", "bin", "house", "workshop", "cutroom", "saves", "shots"]
 const SUSPEND_WAKE := "(you came back. i stayed right here.)"
 ## This session resumed a suspended run.
 var woke_from_suspend := false

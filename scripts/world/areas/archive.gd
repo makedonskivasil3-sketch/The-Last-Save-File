@@ -39,8 +39,8 @@ func _init() -> void:
 	# last threshold reached). The one place to catch your breath.
 	awareness_rate = -0.6
 	tint = Color(0.9, 0.88, 1.0)
-	entries = {"west": Vector2(118, 180), "east": Vector2(522, 180), "workshop": Vector2(450, 266), "cutroom": CUT_DOOR_POS + Vector2(4, 30), "saves": SAVES_HATCH_POS + Vector2(0, 16)}
-	entry_facings = {"cutroom": Vector2.DOWN, "saves": Vector2.DOWN}
+	entries = {"west": Vector2(118, 180), "east": Vector2(522, 180), "workshop": Vector2(450, 266), "cutroom": CUT_DOOR_POS + Vector2(4, 30), "saves": SAVES_HATCH_POS + Vector2(0, 16), "shots": SHOTS_HATCH_POS + Vector2(0, 16)}
+	entry_facings = {"cutroom": Vector2.DOWN, "saves": Vector2.DOWN, "shots": Vector2.DOWN}
 
 
 func build() -> void:
@@ -128,11 +128,30 @@ func build() -> void:
 			saves_hatch.draw_line(Vector2(-6, -1 + i * 3), Vector2(6, -1 + i * 3), Color(1.0, 0.86, 0.6, 0.8 - i * 0.2), 1.0))
 	add_child(saves_hatch)
 	interactables.append(saves_hatch)
+	# Beside DELETED ASSETS: the owner's screenshots folder (Screenshots).
+	shots_hatch = Passage.new()
+	shots_hatch.position = SHOTS_HATCH_POS
+	shots_hatch.object_name = "SCREENSHOTS · 3 FILES"
+	shots_hatch.prompt = "go down"
+	shots_hatch.arrival = "hatch"
+	shots_hatch.target_area = "shots" if world.flags.get("pointer", false) else ""
+	shots_hatch.taken.connect(func(p: Passage) -> void: world.change_area(p.target_area, p.arrival))
+	shots_hatch.draw.connect(func() -> void:
+		if shots_hatch.target_area == "":
+			return
+		shots_hatch.draw_rect(Rect2(-9, -4, 18, 10), Color("1a1d24"))
+		shots_hatch.draw_rect(Rect2(-9, -4, 18, 10), Color(1, 1, 1, 0.7), false, 1.0)
+		for i in 3:
+			shots_hatch.draw_rect(Rect2(-7 + i * 5, -2, 4, 6), Color(0.8, 0.85, 1.0, 0.8 - i * 0.2)))
+	add_child(shots_hatch)
+	interactables.append(shots_hatch)
 	world.conversation_completed.connect(_on_completed)
 
 
 const SAVES_HATCH_POS := Vector2(150, 138)
+const SHOTS_HATCH_POS := Vector2(410, 138)
 var saves_hatch: Passage
+var shots_hatch: Passage
 
 
 func _through_cut_door(p: Passage) -> void:
@@ -427,6 +446,7 @@ func _give_pointer() -> void:
 	OwnerMemory.met_archivist = true
 	Relationships.add("archivist.pointer")  # saves
 	saves_hatch.target_area = "saves"
+	shots_hatch.target_area = "shots"
 	for l in ARCHIVIST_PAYS:
 		world.hud.say(l, "npc", "THE ARCHIVIST")
 	world.hud.say("RECEIVED: slot_2.ptr", "system")
@@ -464,6 +484,7 @@ func _archivist_core(commit: Array) -> Array:
 		return [ARCHIVIST_WAITING]
 	# The first meeting: the pointer, kept in the save from now on.
 	saves_hatch.target_area = "saves"
+	shots_hatch.target_area = "shots"
 	world.flags["pointer"] = true
 	_greeted = true
 	PlaytestLog.mark("got the pointer (north road open)", "", true)

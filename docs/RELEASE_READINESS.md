@@ -81,6 +81,21 @@
   not yet reliable for the bot, and the Edge's road home with the cursor near it deserves a look
   with a person. **Still open in A1:** the second new place, the step before each memory, the
   three-times-longer route (the routes are 210 to 290 s of game time now).
+- **SCREENSHOTS · 3 FILES (A1, the second new place, 2026-11-11):** built with tests
+  (`scripts/world/areas/screenshots.gd`, `tests/test_screenshots.gd`). A hatch beside the Archive's
+  deleted assets. The viewer shows three stills in turn, 7 s each; the still on show is a way
+  through the wall it lies across, and what was in frame is solid. When the viewer moves on the
+  wall comes back: standing in its place is the one death there ("CROPPED"), hatched the whole time
+  and red for the last 2.5 s. The last still can only be read while it is up. New fact: the owner
+  photographed the load screen, cursor on Slot 2, before he deleted it. Optional: nothing on the
+  road to the Edge requires it. The bot plays it with real input (about 50 s of game time).
+  Bot routes after both places: 257 to 314 s of game time on the single-session routes (they were
+  about 210 before this milestone), so about 1.4 times longer, not three. All nine routes run:
+  eight passed; Wren's failed because the two detours cost that route its awareness and the owner
+  deleted her, so the bot now skips both detours on Wren's route and it passes. That is a real
+  cost a player going for Wren's ending will meet, not only a bot matter: it belongs in the
+  awareness budget (A3), which is not done. Both places ease the bar slightly (rate -0.4), yet the
+  bar still rose 7 points during the screenshots visit on that route; the cause was not found.
 - **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
   more story progress than the last checkpoint sets one at that door; a death wakes her there with
   the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.

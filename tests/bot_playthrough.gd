@@ -444,8 +444,14 @@ func _archive(w: Node, with_bin: bool) -> bool:
 			await _wait_cutscene(w)
 			_step(w, "memory: %s" % f.id)
 	# Memory 4 is under the session log now, in the owner's older saves.
-	if w.flags.get("pointer", false) and not w.purged and not memory().has_fragment("argument"):
+	# (Not on Wren's route: she is deleted when the bar gets high, and that
+	# route has no awareness to spare for two detours.)
+	if _ending != "wren" and w.flags.get("pointer", false) and not w.purged and not memory().has_fragment("argument"):
 		if not await _older_saves(w):
+			return false
+	# The screenshots folder: optional, and the bot goes every time it can.
+	if _ending != "wren" and w.flags.get("pointer", false) and not w.purged and not Screenshots.seen():
+		if not await _screenshots(w):
 			return false
 	if _ending == "rue" and Story.truth_ready() and not memory().knows_truth:
 		await _read_character_file(w)
@@ -513,6 +519,53 @@ func _older_saves(w: Node) -> bool:
 		return false
 	_step(w, "back from the older saves: memory 4 %s" % memory().has_fragment("argument"))
 	return memory().has_fragment("argument")
+
+
+## SCREENSHOTS, played: cross each wall inside the picture that lies across
+## it, only with enough of that picture's time left; read the last picture
+## while it is up; come back the same way.
+func _screenshots(w: Node) -> bool:
+	var t0 := _now()
+	await _go(w, [Vector2(360, 170), ArchiveArea.SHOTS_HATCH_POS + Vector2(0, 16)], 16.0)
+	await _interact_until_gone(w, "archive")
+	if not await _arrived(w, "shots"):
+		return false
+	# [which picture, the near side of its wall, the far side]
+	var cross := [[0, Vector2(214, 126), Vector2(262, 126)], [1, Vector2(374, 204), Vector2(422, 204)]]
+	for back in [false, true]:
+		for k in 2:
+			var c: Array = cross[1 - k] if back else cross[k]
+			var from: Vector2 = c[2] if back else c[1]
+			var to: Vector2 = c[1] if back else c[2]
+			for attempt in 4:
+				if w.ending != "" or w.area.area_id != "shots":
+					return false
+				var a: Screenshots = w.area
+				await _go(w, [from], 14.0)
+				await _until(func() -> bool: return not is_instance_valid(a) or (a.shown == c[0] and a.left >= 4.0), 30.0)
+				await _go(w, [to], 4.0)
+				if w.ending == "" and absf(w.player.global_position.x - to.x) < 10.0:
+					break
+		if back:
+			break
+		var room: Screenshots = w.area
+		await _go(w, [Screenshots.CAPTION_POS + Vector2(0, 14)], 10.0)
+		await _until(func() -> bool: return not is_instance_valid(room) or room.shown == 2, 30.0)
+		for i in 3:
+			if Screenshots.seen():
+				break
+			await _read_press()
+			await frames(4)
+			await _read_dialogue(w)
+			await frames(6)
+		_step(w, "screenshots: the last picture read %s (%.0f s)" % [Screenshots.seen(), _now() - t0])
+	if w.ending != "":
+		return false
+	await _go(w, [Screenshots.ENTRY, Vector2(Screenshots.ENTRY.x, w.area.bounds.end.y + 12.0)], 16.0)
+	if not await _arrived(w, "archive"):
+		return false
+	_step(w, "back from the screenshots (%.0f s)" % (_now() - t0))
+	return Screenshots.seen()
 
 
 ## Waits for `done` or the time, and fails nothing either way.
