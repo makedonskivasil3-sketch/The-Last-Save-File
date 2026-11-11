@@ -26,8 +26,10 @@
   bot is steered into the north-east corner by its own dodging. Whether a person is trapped there
   is unknown. **Not done in M1:** the smaller HUD (C4), the web "saving / saved" mark (D4), and
   raising the 23 older text sizes under 8 px (only the expansion's files are at the floor; a test
-  stops the older count growing). Per-place checkpoints were not built: they contradict
-  `NARRATIVE_CONTRACT.md` section 5 (one earned anchor), so that needs the author.
+  stops the older count growing).
+- **Place checkpoints (2026-11-11, the author's decision):** built with tests. Entering a place with
+  more story progress than the last checkpoint sets one at that door; a death wakes her there with
+  the awareness she had, never already hunted. `NARRATIVE_CONTRACT.md` section 5 is amended.
 - **Not verified:** no person has played any of it. The cut room is proven solvable by search, not
   proven enjoyable; the system menu's timings are designed to the 0.6 s fairness floor, not tuned.
   No bot route reaches OUT, solves the cut room or plays any of the new arcs. Two further places

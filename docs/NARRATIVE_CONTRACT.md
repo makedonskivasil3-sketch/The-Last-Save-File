@@ -328,6 +328,9 @@ list, but not how.
 
 ## 5. The checkpoint: a kept place under the well (rev 2)
 
+> **Amended 2026-11-11 (author's decision, `production/DECISIONS_2026-11-10.md` #9).** The well's anchor is no longer the only checkpoint. Place checkpoints now exist: entering a place with more story progress than the last checkpoint sets one at that door (`World.checkpoint`). What stays from this section: a death still costs a purge step, a quit still starts in Arin's room, an ending clears every checkpoint, and the well's anchor still works as written below.
+
+
 **What it is.** Death recovery, not a save-and-resume system. It keeps a
 **place** (by id). It keeps no items, no choices and no coordinates. A
 quit or a crash still starts in Arin's room. The pause menu has no "Save

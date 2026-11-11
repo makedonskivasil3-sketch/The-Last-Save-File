@@ -307,3 +307,80 @@ func test_the_static_never_starts_beside_her() -> void:
 		e.seed_on_edge()
 	check_eq(e.nearest_cell(w.player.global_position, Erasure.SEED_CLEARANCE - Erasure.CELL), Vector2.INF, "200 seeds, none within the clearance of where she stands")
 	check(e.cell_count() > 20, "and it does still seed (%d cells)" % e.cell_count())
+
+
+# --- A4: place checkpoints (the author's decision of 2026-11-11) ------------------
+
+func test_nothing_done_earns_no_checkpoint() -> void:
+	var w := await start_session()
+	await go_to(w, "square", "house")
+	check(memory().anchor.is_empty(), "walking out of the room with nothing found sets no checkpoint")
+	check_eq(World.anchor_start("death"), [], "so a death there still wakes her in the room")
+
+
+func test_getting_further_sets_a_checkpoint_at_the_next_door() -> void:
+	var m := memory()
+	var w := await start_session()
+	m.fragments.append("controller")
+	w.director.awareness = 40.0
+	await go_to(w, "square", "house")
+	check_eq(m.anchor.get("id", ""), World.CHECKPOINT, "one memory, one door: a checkpoint")
+	check_eq([m.anchor.area, m.anchor.arrival], ["square", "house"], "at the door she came through")
+	check(World.anchor_valid(), "a place the game knows")
+	check_eq(World.anchor_start("death"), ["square", "house"], "a death wakes her there")
+	check_eq(World.anchor_start("quit"), [], "a quit still starts in the room")
+	check("square" in World.anchor_wake_text(), "the death card can say where: %s" % World.anchor_wake_text())
+	var said: Array = (w.hud.history + w.hud._queue).map(func(h: Dictionary) -> String: return str(h.text))
+	check(said.any(func(t: String) -> bool: return t.begins_with("CHECKPOINT")), "and the game says so when it is set")
+
+
+func test_walking_back_and_forth_never_moves_it() -> void:
+	var m := memory()
+	var w := await start_session()
+	m.fragments.append("controller")
+	await go_to(w, "square", "house")
+	await go_to(w, "archive", "west")
+	check_eq(m.anchor.area, "square", "no further in the story: the checkpoint stays")
+	m.met_archivist = true
+	await go_to(w, "square", "east")
+	check_eq([m.anchor.area, m.anchor.arrival], ["square", "east"], "further along: it moves to the door she just used")
+
+
+func test_a_checkpoint_survives_the_save_and_a_bad_one_is_dropped() -> void:
+	var m := memory()
+	var w := await start_session()
+	m.fragments.append("controller")
+	w.director.awareness = 90.0
+	await go_to(w, "square", "house")
+	m.save_memory()
+	m.load_memory()
+	check_eq([m.anchor.get("area", ""), m.anchor.get("arrival", "")], ["square", "house"], "it is in the save")
+	check(World.checkpoint_awareness(m.anchor) < OwnerDirector.HUNT, "she never wakes already hunted (%.0f kept as %.0f)" % [float(m.anchor.aw), World.checkpoint_awareness(m.anchor)])
+	m.anchor["arrival"] = "nowhere"
+	check(not World.anchor_valid(), "an arrival that doesn't exist is not a checkpoint")
+	check_eq(World.anchor_start("death"), [], "and the room is used")
+	check(m.anchor.is_empty(), "the bad one is dropped")
+
+
+func test_she_wakes_at_the_checkpoint_after_a_death() -> void:
+	var m := memory()
+	var w := await start_session()
+	m.fragments.append("controller")
+	w.director.awareness = 30.0
+	await go_to(w, "square", "house")
+	var purge: int = m.purge
+	m.record_death("square", Vector2(300, 200), "eraser")
+	var w2 := await start_session()
+	check_eq(w2.area.area_id, "square", "the next session opens in the square")
+	check(w2.woke_at_anchor, "at the checkpoint")
+	check(m.purge > purge, "the purge still counted the death (%d -> %d)" % [purge, m.purge])
+	check(w2.director.awareness >= 29.0, "awareness is what it was there (%.0f)" % w2.director.awareness)
+
+
+func test_an_ending_clears_the_checkpoint() -> void:
+	var m := memory()
+	var w := await start_session()
+	m.fragments.append("controller")
+	await go_to(w, "square", "house")
+	m.record_win("escape")
+	check(m.anchor.is_empty(), "an ending is a new start")

@@ -198,7 +198,11 @@ func _begin_session(previous: String) -> void:
 		if _resumed_escort != "":
 			hud.say("(%s went home while i was gone. we can still go.)" % _resumed_escort, "self")
 	elif woke_at_anchor:
-		hud.say(str(ANCHOR_NOTES.get(OwnerMemory.anchor.get("id", ""), WellSequence.ANCHOR_NOTE)), "self")
+		if OwnerMemory.anchor.get("id", "") == CHECKPOINT:
+			director.awareness = maxf(director.awareness, checkpoint_awareness(OwnerMemory.anchor))
+			hud.say(CHECKPOINT_NOTE, "self")
+		else:
+			hud.say(str(ANCHOR_NOTES.get(OwnerMemory.anchor.get("id", ""), WellSequence.ANCHOR_NOTE)), "self")
 	else:
 		voice("wake_first" if OwnerMemory.sessions == 1 else "wake_again")
 	var door: Variant = area.get("door")
@@ -961,6 +965,7 @@ func change_area(id: String, arrival: String) -> void:
 	var new_place := id not in OwnerMemory.places
 	_load_area(_make_area(id), arrival)
 	director.on_area_entered(area, first)
+	checkpoint(id, arrival)
 	_visited[id] = true
 	if new_place:
 		voice({"square": "square_first", "archive": "archive_first", "edge": "edge_first", "oob": "oob_first", "bin": "bin_first", "house": "house_first", "workshop": "workshop_first",
@@ -1879,7 +1884,7 @@ func _keep_in_journal(node: Node2D, result: Dictionary) -> void:
 static func death_kept_line() -> String:
 	if OwnerMemory.is_purged():
 		return ""
-	var wake := "  ·  " + str(ANCHOR_WAKES[OwnerMemory.anchor.id]) if anchor_valid() else ""
+	var wake := "  ·  " + anchor_wake_text() if anchor_valid() else ""
 	return "kept for next run: %d/%d memories, your glitches, the journal, everyone you've met  ·  purge %d/%d%s" % [
 		OwnerMemory.fragments.size(), Story.FRAGMENTS.size(), OwnerMemory.purge, OwnerMemory.MAX_PURGE, wake]
 
@@ -1903,7 +1908,76 @@ var woke_at_anchor := false
 
 static func anchor_valid() -> bool:
 	var a := OwnerMemory.anchor
-	return not a.is_empty() and ANCHORS.has(a.get("id", "")) and int(a.get("version", 0)) == ANCHOR_VERSION
+	if a.is_empty() or int(a.get("version", 0)) != ANCHOR_VERSION:
+		return false
+	if a.get("id", "") == CHECKPOINT:
+		return str(a.get("arrival", "")) in CHECKPOINT_ENTRIES.get(a.get("area", ""), [])
+	return ANCHORS.has(a.get("id", ""))
+
+
+# --- place checkpoints (the author's decision of 2026-11-11) --------------------
+# The contract's one earned anchor (NARRATIVE_CONTRACT §5) is now the first
+# of several: whenever Rue crosses into a place having got further in the
+# story than her last checkpoint, the save keeps her place at that door. A
+# death wakes her there, not in Arin's room. The purge still counts the
+# death; a quit still starts in the room.
+
+const CHECKPOINT := "cp"
+## Where a checkpoint may stand: place -> the arrivals that exist there.
+const CHECKPOINT_ENTRIES := {
+	"square": ["house", "east", "north", "well"],
+	"archive": ["west", "east", "workshop", "cutroom"],
+	"oob": ["well", "anchor", "workshop"],
+	"bin": ["west"],
+	"house": ["front"],
+	"workshop": ["stairs", "well"],
+	"cutroom": ["door"],
+	"edge": ["south", "slot"],
+}
+const CHECKPOINT_SAID := "CHECKPOINT  ·  %s"
+const CHECKPOINT_NOTE := "(the save kept my place here. the owner can't take that back.)"
+
+
+## How far along the story she is: only a rise in this moves the checkpoint,
+## so walking back and forth never does.
+static func story_progress() -> int:
+	return OwnerMemory.fragments.size() + int(OwnerMemory.met_archivist) + int(OwnerMemory.found_pip) \
+		+ int(OwnerMemory.knows_truth) + int(CutRoom.page_found()) + OwnerMemory.truth_pieces.size()
+
+
+## The awareness a checkpoint hands back: what it was, but never already
+## hunting (waking into the static is not a fair start).
+static func checkpoint_awareness(a: Dictionary) -> float:
+	return minf(float(a.get("aw", 0.0)), OwnerDirector.HUNT - 1.0)
+
+
+## Called on arriving somewhere on foot. Sets the checkpoint at this door
+## if she has got further than the last one; says so once. Never while
+## escorting, in a scene, or once the console route's own checkpoint is set.
+func checkpoint(area_id: String, arrival: String) -> bool:
+	if ending != "" or escort != null or not arrival in CHECKPOINT_ENTRIES.get(area_id, []):
+		return false
+	var cur := OwnerMemory.anchor
+	if cur.get("id", "") == "edge:slot":
+		return false
+	var p := story_progress()
+	# Nothing done yet earns no checkpoint; after that, only getting further does.
+	var had := int(cur.get("progress", p)) if not cur.is_empty() and anchor_valid() else 0
+	if p <= had:
+		return false
+	OwnerMemory.anchor = {"id": CHECKPOINT, "version": ANCHOR_VERSION, "session": OwnerMemory.sessions,
+		"area": area_id, "arrival": arrival, "progress": p, "aw": director.awareness}
+	OwnerMemory.save_memory()
+	hud.say(CHECKPOINT_SAID % str(ArchivePages.PLACE_NAMES.get(area_id, area_id)).to_upper(), "system")
+	return true
+
+
+## What the death card promises about where she will wake.
+static func anchor_wake_text() -> String:
+	var a := OwnerMemory.anchor
+	if a.get("id", "") == CHECKPOINT:
+		return "you'll wake at your checkpoint: %s" % str(ArchivePages.PLACE_NAMES.get(a.get("area", ""), "the save")).to_lower()
+	return str(ANCHOR_WAKES.get(a.get("id", ""), ""))
 
 
 ## Where a session starts: the anchor after a death (if one is set and
@@ -1919,6 +1993,8 @@ static func anchor_start(previous: String) -> Array:
 		return []
 	if previous != "death":
 		return []
+	if OwnerMemory.anchor.id == CHECKPOINT:
+		return [OwnerMemory.anchor.area, OwnerMemory.anchor.arrival]
 	return ANCHORS[OwnerMemory.anchor.id]
 
 
@@ -1927,7 +2003,7 @@ static func anchor_start(previous: String) -> Array:
 func set_anchor(id: String) -> bool:
 	if not ANCHORS.has(id) or escort != null or _transitioning or ending != "" or hud.is_dialogue_open() or hud.is_cinematic():
 		return false
-	OwnerMemory.anchor = {"id": id, "version": ANCHOR_VERSION, "session": OwnerMemory.sessions}
+	OwnerMemory.anchor = {"id": id, "version": ANCHOR_VERSION, "session": OwnerMemory.sessions, "progress": story_progress()}
 	OwnerMemory.save_memory()
 	return true
 

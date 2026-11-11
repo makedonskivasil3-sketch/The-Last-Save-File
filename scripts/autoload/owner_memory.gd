@@ -1345,6 +1345,15 @@ func load_memory() -> void:
 	var an: Variant = data.get("anchor", {})
 	if an is Dictionary and an.get("id") is String and _whole(an, "version"):
 		anchor = {"id": an.id, "version": int(an.version), "session": _int(an, "session", 0)}
+		# A place checkpoint (World.checkpoint) also says where, and how far
+		# along she was; anything malformed there is dropped by World.anchor_valid.
+		if an.get("area") is String and an.get("arrival") is String:
+			anchor["area"] = an.area
+			anchor["arrival"] = an.arrival
+		if _whole(an, "progress"):
+			anchor["progress"] = clampi(int(an.progress), 0, 99)
+		if an.get("aw") is float or an.get("aw") is int:
+			anchor["aw"] = clampf(float(an.aw), 0.0, 100.0)
 
 	# Closed (or crashed) at a calm moment: a free Save and exit.
 	if last_exit == "safe":
