@@ -117,6 +117,7 @@ jobs:
         with:
           name: web-check-evidence
           path: build/web_check/
+          retention-days: 7
           if-no-files-found: ignore
 
       - name: Smoke test exported Linux game
@@ -135,14 +136,17 @@ jobs:
         with:
           name: TheLastSaveFile-windows
           path: build/windows/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: TheLastSaveFile-linux
           path: build/linux/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: TheLastSaveFile-web
           path: build/web/
+          retention-days: 7
 
       - name: Upload web build for GitHub Pages
         if: github.ref == 'refs/heads/main'
