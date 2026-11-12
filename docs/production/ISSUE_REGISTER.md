@@ -1,5 +1,22 @@
 # Issue register
 
+## Expansion update — 2026-11-12, Step 1
+
+Scope: `claude/expansion-second-console`, baseline `d05fb0a`, main unchanged.
+[Report, causes, coverage and limitations](../review/stabilise_2026-11-12/STEP_1.md).
+
+| ID | Class | Sev | Issue | Status / evidence |
+|---|---|---|---|---|
+| NOV12-01 | D | S2 | Interrupted Archivist request left introduced false and could permanently block the page exchange | Fixed; regression fails on baseline archive.gd and passes after repair; death-return and old saves checked |
+| NOV12-02 | D (bot) | S2 | Accidental-exit guard rejected an intentional south return at the Edge | Fixed; actual movement regression; 3 consecutive RUE endings without Edge death |
+| NOV12-03 | D (bot) | S3 | Wall-only navigation rejected static routes rather than finding a safe detour; one fixed well approach and active-threat repulsion caused stalls | Fixed in bot; safe-side/arrival-tolerance and disabled-threat regressions. Human fairness remains unverified |
+| NOV12-04 | D | S3 | Goal could not be rebound and cached row could display an obsolete input glyph | Fixed; key/pad input, live row, conflicts, migration, save/load and reset checked |
+| NOV12-05 | D | S3 | 23 permitted tiny draw sites plus 2 scanner omissions | 25 sites raised; allowance removed; multiline positive control; capture pairs retained |
+| NOV12-06 | H / known test failure | S3 | Festival touch story Continue advances 0 pages in the known regression | **Open, explicitly owner-permitted exception.** Sole failure of 974; browser Skip checks do not prove Continue fixed |
+
+Older sections below describe their named baselines. This update does not replace
+main's history with expansion claims, nor certify a commercial release.
+
 ## Current update — 2026-11-06
 
 See [the implementation and evidence](../review/nov6-touch/IMPLEMENTATION.md) for

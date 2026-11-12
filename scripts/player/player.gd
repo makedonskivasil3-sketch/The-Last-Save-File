@@ -407,9 +407,9 @@ func _draw() -> void:
 		# The first run only: "you", in the opening's colour for the figure
 		# the player drove there, until the first step. No name.
 		var f := UiStyle.system_font()
-		var w := f.get_string_size("you", HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+		var w := f.get_string_size("you", HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 		var c := Color(Opening.P2_COLOR, 0.75 + 0.25 * sin(_t * 4.0))
-		draw_string(f, Vector2(-w * 0.5, top - 10), "you", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, c)
+		draw_string(f, Vector2(-w * 0.5, top - 10), "you", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c)
 		draw_colored_polygon(PackedVector2Array([Vector2(-2.5, top - 7), Vector2(2.5, top - 7), Vector2(0, top - 4)]), c)
 	if _startle_mark > 0.0:
 		# "!" over your head.

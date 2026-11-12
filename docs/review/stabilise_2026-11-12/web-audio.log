@@ -1,0 +1,8 @@
+AUDIO before_gesture: {"state":"running","contexts":1,"rms_dbfs":-31.7,"peak_dbfs":-25.5,"audible_share":100,"clipped_samples":0,"mid_to_low_db":-14.7,"top_pitches_hz":[388,538,560,614,947]}
+AUDIO title: {"state":"running","contexts":1,"rms_dbfs":-29.2,"peak_dbfs":-15.2,"audible_share":100,"clipped_samples":0,"mid_to_low_db":-5.8,"top_pitches_hz":[441,657,388,883,1314]}
+AUDIO sound_state: "running"
+AUDIO visible_badge: false
+AUDIO first_room_scene: "game"
+AUDIO first_room: {"state":"running","contexts":1,"rms_dbfs":-31.2,"peak_dbfs":-23.4,"audible_share":100,"clipped_samples":0,"mid_to_low_db":-13.5,"top_pitches_hz":[388,441,657,883,1314]}
+PAGE ERRORS: []
+PASS: the web build is audible after a gesture

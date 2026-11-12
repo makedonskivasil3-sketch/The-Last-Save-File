@@ -33,11 +33,11 @@ func _draw() -> void:
 	var open: bool = not is_open.is_valid() or is_open.call()
 	var c := COL if open else CLOSED
 	var font := ThemeDB.fallback_font
-	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 	# Label centred on the sign, arrow on the side it points to.
-	var box := Rect2(Vector2(-w * 0.5 - 3, -6), Vector2(w + 6, 9))
+	var box := Rect2(Vector2(-w * 0.5 - 3, -7), Vector2(w + 6, 11))
 	draw_rect(box, Color(0, 0, 0, 0.55))
-	draw_string(font, Vector2(-w * 0.5, 1), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(c, 0.9 if open else 0.6))
+	draw_string(font, Vector2(-w * 0.5, 1), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(c, 0.9 if open else 0.6))
 	var tip := direction * (w * 0.5 + 9.0) if direction.x != 0.0 else direction * 11.0
 	if direction.y != 0.0:
 		tip += Vector2(0, -1.5)

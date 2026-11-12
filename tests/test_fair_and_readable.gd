@@ -203,18 +203,14 @@ func test_help_arrives_with_time_and_stops_when_solved() -> void:
 # --- C3: the smallest text ---------------------------------------------------------
 
 const TEXT_FLOOR := 8
-## Files written for the expansion: nothing in them may draw under the floor.
-const STRICT := ["system_menu.gd", "cut_room.gd", "system_link.gd", "cut_door.gd", "keepsake.gd", "fireworks.gd"]
-## Older draw sites under the floor, counted on 2026-11-10. This may only go
-## down: enlarging one means lowering this number in the same commit.
-const OLDER_UNDER_FLOOR := 23
+const DRAW_TEXT_SIZE_RX := "draw_(?:multiline_)?string\\([^\\n]*?(?:\\n\\s*)?HORIZONTAL_ALIGNMENT_\\w+,\\s*(?:-1|[\\w.\\s*+\\-()]+),\\s*(\\d+)\\s*(?:,|\\))"
 
 
 func _sizes_under_floor() -> Array:
 	var found: Array = []
 	var stack := ["res://scripts"]
 	var rx := RegEx.new()
-	rx.compile("draw_(?:multiline_)?string\\(.*,\\s*(?:-1|[\\w.\\s*+\\-()]+),\\s*(\\d+)\\s*(?:,|\\))")
+	rx.compile(DRAW_TEXT_SIZE_RX)
 	while not stack.is_empty():
 		var dir: String = stack.pop_back()
 		for sub in DirAccess.get_directories_at(dir):
@@ -222,21 +218,22 @@ func _sizes_under_floor() -> Array:
 		for f in DirAccess.get_files_at(dir):
 			if not f.ends_with(".gd"):
 				continue
-			var n := 0
-			for line in FileAccess.get_file_as_string(dir.path_join(f)).split("\n"):
-				n += 1
-				var m := rx.search(line)
-				if m and int(m.get_string(1)) < TEXT_FLOOR and int(m.get_string(1)) > 1:
+			var source := FileAccess.get_file_as_string(dir.path_join(f))
+			for m in rx.search_all(source):
+				if int(m.get_string(1)) < TEXT_FLOOR and int(m.get_string(1)) > 1:
+					var n := source.substr(0, m.get_start()).count("\n") + 1
 					found.append([f, n, int(m.get_string(1))])
 	return found
 
 
-func test_no_text_under_the_floor_in_the_expansion_and_no_more_elsewhere() -> void:
+func test_no_drawn_text_under_the_floor() -> void:
+	var rx := RegEx.new()
+	rx.compile(DRAW_TEXT_SIZE_RX)
+	var sample := 'draw_string(font, Vector2.ZERO, "small",\n    HORIZONTAL_ALIGNMENT_CENTER, 80, 7, Color.WHITE)'
+	var hit := rx.search(sample)
+	check(hit != null and hit.get_string(1) == "7", "the floor scanner also sees multiline draw calls")
 	var under := _sizes_under_floor()
-	var strict := under.filter(func(e: Array) -> bool: return e[0] in STRICT)
-	check(strict.is_empty(), "the expansion's files draw nothing under %d px: %s" % [TEXT_FLOOR, strict])
-	var older := under.filter(func(e: Array) -> bool: return e[0] not in STRICT)
-	check(older.size() <= OLDER_UNDER_FLOOR, "older small text may only shrink in number (%d, was %d): %s" % [older.size(), OLDER_UNDER_FLOOR, older])
+	check(under.is_empty(), "all direct draw text is at least %d px: %s" % [TEXT_FLOOR, under])
 
 
 # --- A6: after a reload, and the static at a late purge ---------------------------

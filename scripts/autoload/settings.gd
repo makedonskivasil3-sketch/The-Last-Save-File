@@ -154,10 +154,10 @@ func text_scale() -> float:
 ## Actions the player can rebind, and their default keys (physical, so the
 ## defaults sit in the same place on any layout). The arrow keys (movement)
 ## and Esc (pause) stay as fixed fallbacks: nobody can lock themselves out.
-const REBINDABLE := ["move_up", "move_down", "move_left", "move_right", "interact", "pause"]
-const DEFAULT_KEYS := {"move_up": KEY_W, "move_down": KEY_S, "move_left": KEY_A, "move_right": KEY_D, "interact": KEY_E, "pause": KEY_ESCAPE}
-const FIXED_KEYS := {"move_up": KEY_UP, "move_down": KEY_DOWN, "move_left": KEY_LEFT, "move_right": KEY_RIGHT, "pause": KEY_ESCAPE}
-const ACTION_NAMES := {"move_up": "Move up", "move_down": "Move down", "move_left": "Move left", "move_right": "Move right", "interact": "Interact", "pause": "Pause"}
+const REBINDABLE := ["move_up", "move_down", "move_left", "move_right", "interact", "pause", "goal"]
+const DEFAULT_KEYS := {"move_up": KEY_W, "move_down": KEY_S, "move_left": KEY_A, "move_right": KEY_D, "interact": KEY_E, "pause": KEY_ESCAPE, "goal": KEY_Q}
+const FIXED_KEYS := {"move_up": KEY_UP, "move_down": KEY_DOWN, "move_left": KEY_LEFT, "move_right": KEY_RIGHT, "pause": KEY_ESCAPE, "goal": KEY_TAB}
+const ACTION_NAMES := {"move_up": "Move up", "move_down": "Move down", "move_left": "Move left", "move_right": "Move right", "interact": "Interact", "pause": "Pause", "goal": "Read goal"}
 ## action -> physical keycode, only where the player changed it.
 var key_binds: Dictionary = {}
 
@@ -241,8 +241,8 @@ func apply_binds() -> void:
 ## Pad buttons the player can rebind (movement stays on the stick and the
 ## d-pad). B is kept for backing out of menus and Start stays a pause
 ## fallback, so nobody can lock themselves out.
-const PAD_REBINDABLE := ["interact", "pause"]
-const DEFAULT_PADS := {"interact": JOY_BUTTON_A, "pause": JOY_BUTTON_START}
+const PAD_REBINDABLE := ["interact", "pause", "goal"]
+const DEFAULT_PADS := {"interact": JOY_BUTTON_A, "pause": JOY_BUTTON_START, "goal": JOY_BUTTON_Y}
 const FIXED_PADS := {"pause": JOY_BUTTON_START}
 const PAD_NAMES := {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
@@ -290,6 +290,8 @@ func glyph(action: String) -> String:
 	match action:
 		"interact":
 			return pad_label("interact") if using_gamepad else key_label("interact")
+		"goal":
+			return "?" if using_touch else (pad_label("goal") if using_gamepad else key_label("goal"))
 		"confirm":
 			return "A" if using_gamepad else "ENTER"
 		"pause":
@@ -461,3 +463,33 @@ func _load() -> void:
 		for a in binds:
 			if a in REBINDABLE and (binds[a] is int) and int(binds[a]) > 0:
 				key_binds[a] = int(binds[a])
+	_migrate_goal_binds()
+
+
+## Older profiles could assign Q/Tab/Y to another action while the goal
+## still used them. Keep Q/Y customisations by choosing a free goal control;
+## repair an old Tab collision to that action's existing safe fallback.
+func _migrate_goal_binds() -> void:
+	for action: String in REBINDABLE:
+		if action != "goal" and key_for(action) == KEY_TAB:
+			key_binds[action] = int(FIXED_KEYS.get(action, KEY_SPACE))
+	var used_keys: Array = []
+	var used_pads: Array = []
+	for action: String in REBINDABLE:
+		if action != "goal":
+			used_keys.append(key_for(action))
+			used_keys.append(int(FIXED_KEYS.get(action, KEY_NONE)))
+	for action: String in PAD_REBINDABLE:
+		if action != "goal":
+			used_pads.append(pad_for(action))
+			used_pads.append(int(FIXED_PADS.get(action, JOY_BUTTON_INVALID)))
+	if not key_binds.has("goal") and KEY_Q in used_keys:
+		for key: int in [KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_F1, KEY_F2, KEY_F3]:
+			if key not in used_keys:
+				key_binds["goal"] = key
+				break
+	if not pad_binds.has("goal") and JOY_BUTTON_Y in used_pads:
+		for button: int in [JOY_BUTTON_X, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+			if button not in used_pads:
+				pad_binds["goal"] = button
+				break

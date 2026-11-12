@@ -1592,8 +1592,8 @@ func _npcs_alpha() -> float:
 
 
 func _draw_board(k: float) -> void:
-	var at := Rect2(198, 84, 40, 22)
-	draw_rect(Rect2(at.position + Vector2(18, 20), Vector2(4, 14)), Color("5a4030"))
+	var at := Rect2(194, 84, 50, 24)
+	draw_rect(Rect2(at.position + Vector2(23, 22), Vector2(4, 14)), Color("5a4030"))
 	draw_rect(at, Color("7a5a40"))
 	draw_rect(at.grow(-2), Color("e8dcc4") if k < 3.0 else Color("8a8a96"))
 	var text := "FESTIVAL\nTODAY!"
@@ -1603,7 +1603,7 @@ func _draw_board(k: float) -> void:
 		text = ""
 	var y := at.position.y + 10.0
 	for line in text.split("\n"):
-		draw_string(UiStyle.system_font(), Vector2(at.position.x + 4, y), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("5a2a20"))
+		draw_string(UiStyle.system_font(), Vector2(at.position.x + 4, y), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("5a2a20"))
 		y += 8.0
 
 

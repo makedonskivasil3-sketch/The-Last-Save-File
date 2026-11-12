@@ -413,7 +413,7 @@ func _draw() -> void:
 	for pos: Vector2 in LABELS:
 		var a := 0.16 + 0.04 * sin(_t * 1.5 + pos.x)  # decoration: quieter than anything that matters
 		var c := Color(0.55, 0.95, 1.0, a)
-		var w := UiStyle.system_font().get_string_size(LABELS[pos], HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+		var w := UiStyle.system_font().get_string_size(LABELS[pos], HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 		# A manifest bracket: corners, not a box, so it reads as a label.
 		var box := Rect2(pos + Vector2(-3, -8), Vector2(w + 6, 11))
 		for corner in [box.position, Vector2(box.end.x, box.position.y), Vector2(box.position.x, box.end.y), box.end]:
@@ -421,7 +421,7 @@ func _draw() -> void:
 			var dy := 3.0 if corner.y == box.position.y else -3.0
 			draw_line(corner, corner + Vector2(dx, 0), c, 1.0)
 			draw_line(corner, corner + Vector2(0, dy), c, 1.0)
-		draw_string(UiStyle.system_font(), pos, LABELS[pos], HORIZONTAL_ALIGNMENT_LEFT, -1, 7, c)
+		draw_string(UiStyle.system_font(), pos, LABELS[pos], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c)
 	# Where the static will start: cracks that pulse harder as it nears.
 	if grace >= 0.0:
 		var k := 1.0 - clampf(grace / grace_time(), 0.0, 1.0)
@@ -454,4 +454,4 @@ func _draw_fifth_lantern(at: Vector2) -> void:
 	shape.append(shape[0])
 	draw_polyline(shape, wire, 0.8)
 	draw_circle(at, 2.2, Color("fff0c0"))
-	draw_string(UiStyle.system_font(), at + Vector2(-22, 30), "lantern_05 · lit", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(0.55, 0.95, 1.0, 0.35))
+	draw_string(UiStyle.system_font(), at + Vector2(-22, 30), "lantern_05 · lit", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.55, 0.95, 1.0, 0.35))

@@ -1,0 +1,68 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+  RUN   bot_playthrough.test_full_game_escape_purge_5
+BOT [s1    0.8s] session 1 starts (purge 5, memories 0)
+BOT [s1    4.9s] memory: the second controller aw  54
+BOT [s1    5.9s] ... room at (504, 102) -> (500, 140)  cutscene true  dialogue false  frozen true
+BOT [s1   12.2s] left room unplanned (heading for (74, 181), at (100, 181))
+BOT [s1   12.5s] out of the room              aw  62
+BOT [s1   15.9s] ... square at (79, 180) -> (150, 150)  cutscene false  dialogue false  frozen false
+BOT [s1   26.0s] ... oob at (277, 222) -> (414, 225)  cutscene false  dialogue false  frozen false
+BOT [s1   33.1s] memory: the well             aw  71
+BOT [s1   33.6s] pip found: false             aw  71
+BOT [s1   37.1s] ... oob at (496, 120) -> (433, 121)  cutscene false  dialogue false  frozen false
+BOT [s1   49.1s] ... oob at (242, 79) -> (134, 77)  cutscene false  dialogue false  frozen false
+BOT [s1   51.4s] out of bounds done           aw  65
+BOT [s1   59.1s] ... square at (878, 185) -> (940, 182)  cutscene false  dialogue false  frozen false
+BOT [s1   59.7s] left square unplanned (heading for (940, 182), at (923, 183))
+BOT [s1   63.8s] the Archivist asked for his page aw  70
+BOT [s1   75.2s] cut room: placeholder 1 on its plate aw  65
+BOT [s1   84.1s] cut room: placeholder 2 on its plate aw  65
+BOT [s1   84.1s] ... cutroom at (308, 270) -> (320, 188)  cutscene false  dialogue false  frozen false
+BOT [s1   86.2s] cut room: page found (22 s in all) aw  65
+BOT [s1   87.4s] left cutroom unplanned (heading for (320, 304), at (320, 293))
+BOT [s1   94.1s] ... archive at (187, 112) -> (200, 172)  cutscene false  dialogue false  frozen false
+BOT [s1   99.7s] stall in archive going to (200, 172), at (196, 112)
+BOT [s1   99.7s] replanned round visible hazards (23 steps)
+BOT [s1  105.6s] paid for the page: pointer true aw  65
+BOT [s1  105.6s] ... archive at (318, 172) -> (360, 170)  cutscene false  dialogue false  frozen false
+BOT [s1  109.6s] ladder rolled clear: true    aw  65
+BOT [s1  112.4s] memory: new_game             aw  71
+BOT [s1  115.6s] ... archive at (374, 112) -> (200, 172)  cutscene false  dialogue false  frozen false
+BOT [s1  125.6s] ... archive at (374, 112) -> (200, 172)  cutscene false  dialogue false  frozen false
+BOT [s1  135.5s] stall in archive going to (200, 172), at (374, 112)
+BOT [s1  135.5s] replanned round visible hazards (60 steps)
+BOT [s1  135.7s] ... archive at (388, 112) -> (396, 112)  cutscene false  dialogue false  frozen false
+BOT [s1  145.7s] ... saves at (224, 102) -> (310, 90)  cutscene false  dialogue false  frozen false
+BOT [s1  155.7s] ... saves at (224, 100) -> (310, 90)  cutscene false  dialogue false  frozen false
+BOT [s1  158.6s] stall in saves going to (310, 90), at (224, 100)
+BOT [s1  158.6s] replanned round visible hazards (37 steps)
+BOT [s1  163.0s] stall in saves going to (292, 152), at (292, 164)
+BOT [s1  165.7s] ... saves at (310, 185) -> (310, 90)  cutscene false  dialogue false  frozen false
+BOT [s1  172.1s] memory: argument (older saves, 60 s) aw  71
+BOT [s1  176.0s] ... saves at (310, 249) -> (124, 250)  cutscene false  dialogue false  frozen false
+BOT [s1  178.6s] left saves unplanned (heading for (124, 304), at (125, 294))
+BOT [s1  178.9s] back from the older saves: memory 4 true aw  70
+BOT [s1  189.2s] ... shots at (372, 203) -> (422, 204)  cutscene false  dialogue false  frozen false
+BOT [s1  197.3s] screenshots: the last picture read true (18 s) aw  65
+BOT [s1  211.1s] ... shots at (424, 201) -> (374, 204)  cutscene false  dialogue false  frozen false
+BOT [s1  225.0s] ... shots at (264, 127) -> (214, 126)  cutscene false  dialogue false  frozen false
+BOT [s1  227.8s] left shots unplanned (heading for (124, 304), at (125, 293))
+BOT [s1  228.1s] back from the screenshots (49 s) aw  65
+BOT [s1  234.2s] left archive unplanned (heading for (80, 180), at (94, 180))
+BOT [s1  234.5s] archive done                 aw  65
+BOT [s1  234.5s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed 6223715029796159915 state -7028238388199818847
+BOT [s1  235.0s] ... square at (844, 180) -> (560, 180)  cutscene false  dialogue false  frozen false
+BOT [s1  244.3s] left square unplanned (heading for (320, 20), at (321, 33))
+BOT [s1  244.6s] at the Edge                  aw  77
+BOT [s1  245.1s] ... edge at (351, 265) -> (470, 262)  cutscene false  dialogue false  frozen false
+BOT [s1  248.8s] memory: delete               aw  83
+BOT [s1  255.1s] ... edge at (140, 222) -> (140, 216)  cutscene false  dialogue false  frozen false
+BOT [s1  259.0s] cursor lured (20)            aw  98
+BOT [s1  265.1s] ... edge at (532, 85) -> (580, 64)  cutscene false  dialogue false  frozen false
+BOT [s1  270.0s] SLOT 2: choosing escape      aw 100
+BOT [s1  270.0s] SLOT 2 options ["Write yourself in", "Leave the slot to the owner, with a message"] · escort none · wren deleted false · memories 5 · truth false · seen by arin false · glitches this run 3
+BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 280 s of game time · memories 5/5 · pip true · deaths 0 [] · glitches 14 · reloads 0 · stalls 4
+  PASS  bot_playthrough.test_full_game_escape_purge_5
+
+==== 1 passed, 0 failed (93.6s) ====

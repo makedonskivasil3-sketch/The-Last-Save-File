@@ -306,7 +306,7 @@ class ClosetView:
 				var a := 0.8 * (1.0 - near / CLOSET_CUE) + 0.2
 				var font := ThemeDB.fallback_font
 				var text := "step in to hide"
-				var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+				var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 				var ly := ty + 3.0 if ty > c.get_center().y else ty - 13.0  # on the room side
 				draw_rect(Rect2(c.get_center().x - tw * 0.5 - 3, ly, tw + 6, 10), Color(0, 0, 0, 0.55 * a))
-				draw_string(font, Vector2(c.get_center().x - tw * 0.5, ly + 8), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(1.0, 0.92, 0.8, a))
+				draw_string(font, Vector2(c.get_center().x - tw * 0.5, ly + 8), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1.0, 0.92, 0.8, a))

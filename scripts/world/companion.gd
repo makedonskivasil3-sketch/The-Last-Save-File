@@ -198,7 +198,7 @@ func _draw_fox() -> void:
 		draw_line(Vector2(2.6 * f, -3.6), Vector2(4.0 * f, -3.4), DARK, 0.6)  # a closed eye
 		var z := fmod(_t, 2.0)
 		if z < 1.2:
-			draw_string(ThemeDB.fallback_font, Vector2(5, -8 - z * 4.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(1, 1, 1, 0.6))
+			draw_string(ThemeDB.fallback_font, Vector2(5, -8 - z * 4.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 1, 1, 0.6))
 		return
 	var y := -1.5 + bob + _afraid * 1.4  # crouched low when Arin is near
 	# Tail behind, then legs, body, chest, head, ears.

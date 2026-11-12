@@ -99,3 +99,62 @@ func test_the_settings_panel_rebinds() -> void:
 	check(panel._bind_note.text.contains("not changed"), "a conflict is explained (%s)" % panel._bind_note.text)
 	panel.queue_free()
 	await frames(1)
+
+
+func test_goal_rebinds_keeps_tab_and_updates_the_hud() -> void:
+	check_eq(settings().bind_key("goal", KEY_G), "", "goal -> G")
+	_press(KEY_G, true)
+	await frames(1)
+	check(Input.is_action_pressed("goal"), "G opens the goal")
+	_press(KEY_G, false)
+	_press(KEY_Q, true)
+	await frames(1)
+	check(not Input.is_action_pressed("goal"), "Q no longer opens the goal")
+	_press(KEY_Q, false)
+	_press(KEY_TAB, true)
+	await frames(1)
+	check(Input.is_action_pressed("goal"), "Tab remains the fixed fallback")
+	_press(KEY_TAB, false)
+	settings().using_touch = false
+	settings().using_gamepad = false
+	check_eq(Hud.goal_key_label(), "G", "the HUD shows the actual binding")
+	var hud := Hud.new()
+	tree.root.add_child(hud)
+	hud.show_objective("Read the rest", "There is a longer hint.")
+	check(hud._objective.text.contains("[G]"), "the visible row shows G")
+	settings().bind_key("goal", KEY_H)
+	await frames(2)
+	check(hud._objective.text.contains("[H]") and not hud._objective.text.contains("[G]"), "an existing row updates without a mission change")
+	settings().using_gamepad = true
+	await frames(2)
+	check(hud._objective.text.contains("[Y]"), "device switching updates the same visible row")
+	settings().using_gamepad = false
+	settings().bind_key("goal", KEY_G)
+	hud.queue_free()
+	await frames(2)
+	check(settings().bind_key("interact", KEY_G) != "", "goal's key cannot also interact")
+	check(settings().bind_key("interact", KEY_TAB) != "", "Tab is reserved for the goal")
+	settings().key_binds.clear()
+	settings()._load()
+	settings().apply_binds()
+	check_eq(settings().key_for("goal"), KEY_G, "the binding survives load")
+	settings().reset_binds()
+	check_eq(settings().key_for("goal"), KEY_Q, "reset restores Q")
+
+
+func test_old_q_and_tab_bindings_do_not_double_activate_the_goal() -> void:
+	settings().key_binds = {"interact": KEY_Q, "move_up": KEY_TAB}
+	settings().save()
+	settings()._load()
+	settings().apply_binds()
+	check_eq(settings().key_for("interact"), KEY_Q, "keep the old Q customisation")
+	check(settings().key_for("goal") != KEY_Q, "the new goal gets a free key")
+	check_eq(settings().key_for("move_up"), KEY_UP, "the old conflicting Tab uses its safe movement fallback")
+	_press(KEY_Q, true)
+	await frames(1)
+	check(Input.is_action_pressed("interact") and not Input.is_action_pressed("goal"), "Q only interacts")
+	_press(KEY_Q, false)
+	_press(KEY_TAB, true)
+	await frames(1)
+	check(Input.is_action_pressed("goal") and not Input.is_action_pressed("move_up"), "Tab only opens the goal")
+	_press(KEY_TAB, false)

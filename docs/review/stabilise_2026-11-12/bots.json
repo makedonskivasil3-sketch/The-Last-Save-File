@@ -1,0 +1,220 @@
+{
+  "release-nine": [
+    {
+      "attempt": 1,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 0: ending:escape after 1 session(s), 318 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 14 \u00b7 reloads 1 \u00b7 stalls 4",
+        "BOT SUMMARY message purge 0: ending:message after 1 session(s), 336 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 13 \u00b7 reloads 1 \u00b7 stalls 5",
+        "BOT SUMMARY escape purge 3: ending:escape after 1 session(s), 286 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 13 \u00b7 reloads 0 \u00b7 stalls 4",
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 283 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 12 \u00b7 reloads 0 \u00b7 stalls 4",
+        "BOT SUMMARY wren purge 0: ending:wren after 1 session(s), 331 s of game time \u00b7 memories 4/5 \u00b7 pip false \u00b7 deaths 0 [] \u00b7 glitches 15 \u00b7 reloads 1 \u00b7 stalls 4",
+        "BOT SUMMARY overwrite purge 0: ending:overwrite after 2 session(s), 435 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 1 [\"save in edge\"] \u00b7 glitches 64 \u00b7 reloads 1 \u00b7 stalls 5",
+        "BOT SUMMARY rue purge 0: ending:rue after 3 session(s), 522 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 1 [\"eraser in edge\"] \u00b7 glitches 18 \u00b7 reloads 3 \u00b7 stalls 6",
+        "BOT SUMMARY rue purge 0: ending:rue after 1 session(s), 410 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 17 \u00b7 reloads 1 \u00b7 stalls 6",
+        "BOT SUMMARY unseen purge 0: ending:unseen after 1 session(s), 328 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 11 \u00b7 reloads 1 \u00b7 stalls 9"
+      ],
+      "deaths": [
+        "save in edge",
+        "eraser in edge"
+      ],
+      "edge_return_trace": [
+        "BOT [s1  277.3s] EDGE RETURN turning for the road: rue (95, 262) cursor (525, 90) speed 40.0 blind 0.00 selecting false arin (inf, inf) awareness 53.8 purge 0",
+        "BOT [s1  277.3s] EDGE RETURN crossing for the road: rue (95, 262) cursor (525, 90) speed 40.0 blind 0.00 selecting false arin (inf, inf) awareness 53.8 purge 0"
+      ],
+      "north_trace": [
+        "BOT [s1  233.0s] NORTH purge 5: rue (898, 180) awareness 50.0 static cells 0 seed -3552811792178466979 state 5422326642576773099"
+      ],
+      "passed_methods": [
+        "bot_playthrough.test_full_game_escape",
+        "bot_playthrough.test_full_game_message",
+        "bot_playthrough.test_full_game_escape_purge_3",
+        "bot_playthrough.test_full_game_escape_purge_5",
+        "bot_playthrough.test_wren_ending",
+        "bot_playthrough.test_full_game_overwrite",
+        "bot_playthrough.test_full_game_rue",
+        "bot_playthrough.test_full_game_rue_one_playthrough",
+        "bot_playthrough.test_full_game_unseen"
+      ],
+      "evidence": "release-nine-01.log"
+    }
+  ],
+  "release-rue": [
+    {
+      "attempt": 1,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY rue purge 0: ending:rue after 1 session(s), 406 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 20 \u00b7 reloads 2 \u00b7 stalls 6"
+      ],
+      "deaths": [],
+      "edge_return_trace": [
+        "BOT [s1  280.0s] EDGE RETURN turning for the road: rue (95, 262) cursor (525, 90) speed 40.0 blind 0.00 selecting false arin (inf, inf) awareness 53.7 purge 0",
+        "BOT [s1  280.0s] EDGE RETURN crossing for the road: rue (95, 262) cursor (525, 90) speed 40.0 blind 0.00 selecting false arin (inf, inf) awareness 53.7 purge 0"
+      ],
+      "north_trace": [],
+      "evidence": "release-rue-01.log"
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY rue purge 0: ending:rue after 2 session(s), 414 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 1 [\"eraser in square\"] \u00b7 glitches 16 \u00b7 reloads 2 \u00b7 stalls 7"
+      ],
+      "deaths": [
+        "eraser in square"
+      ],
+      "edge_return_trace": [
+        "BOT [s1  275.7s] EDGE RETURN turning for the road: rue (95, 262) cursor (525, 90) speed 40.0 blind 0.00 selecting false arin (inf, inf) awareness 53.6 purge 0",
+        "BOT [s1  275.7s] EDGE RETURN crossing for the road: rue (95, 262) cursor (525, 90) speed 40.0 blind 0.00 selecting false arin (inf, inf) awareness 53.6 purge 0"
+      ],
+      "north_trace": [],
+      "evidence": "release-rue-02.log"
+    },
+    {
+      "attempt": 3,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY rue purge 0: ending:rue after 1 session(s), 394 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 16 \u00b7 reloads 1 \u00b7 stalls 6"
+      ],
+      "deaths": [],
+      "edge_return_trace": [
+        "BOT [s1  276.8s] EDGE RETURN turning for the road: rue (95, 262) cursor (525, 90) speed 40.0 blind 0.00 selecting false arin (inf, inf) awareness 54.2 purge 0",
+        "BOT [s1  276.8s] EDGE RETURN crossing for the road: rue (95, 262) cursor (525, 90) speed 40.0 blind 0.00 selecting false arin (inf, inf) awareness 54.2 purge 0"
+      ],
+      "north_trace": [],
+      "evidence": "release-rue-03.log"
+    }
+  ],
+  "acceptance-purge5": [
+    {
+      "attempt": 1,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 280 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 14 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  234.5s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed 6223715029796159915 state -7028238388199818847"
+      ],
+      "evidence": "acceptance-purge5-01.log"
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 295 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 13 \u00b7 reloads 0 \u00b7 stalls 5"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  249.0s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed -6693611715331661142 state 7578792695536486260"
+      ],
+      "evidence": "acceptance-purge5-02.log"
+    },
+    {
+      "attempt": 3,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 279 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 14 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  234.0s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed -4221938917553619737 state -2203428809446643923"
+      ],
+      "evidence": "acceptance-purge5-03.log"
+    },
+    {
+      "attempt": 4,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 284 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 14 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  233.9s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed 3282484811991626995 state 1074042983779087689"
+      ],
+      "evidence": "acceptance-purge5-04.log"
+    },
+    {
+      "attempt": 5,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 284 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 15 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  235.0s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed -6174966932628847583 state -8006897019176013217"
+      ],
+      "evidence": "acceptance-purge5-05.log"
+    },
+    {
+      "attempt": 6,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 281 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 13 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  232.9s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed -8095015219142666139 state -8584615080302641581"
+      ],
+      "evidence": "acceptance-purge5-06.log"
+    },
+    {
+      "attempt": 7,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 281 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 14 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  234.9s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed -2558293826854381814 state -970360274598011820"
+      ],
+      "evidence": "acceptance-purge5-07.log"
+    },
+    {
+      "attempt": 8,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 280 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 14 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  234.8s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed 2664970100844218089 state -6639879913453099129"
+      ],
+      "evidence": "acceptance-purge5-08.log"
+    },
+    {
+      "attempt": 9,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 283 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 14 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  234.2s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed -880222723366444416 state -5354911004299761134"
+      ],
+      "evidence": "acceptance-purge5-09.log"
+    },
+    {
+      "attempt": 10,
+      "exit": 0,
+      "summaries": [
+        "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 283 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 15 \u00b7 reloads 0 \u00b7 stalls 4"
+      ],
+      "deaths": [],
+      "edge_return_trace": [],
+      "north_trace": [
+        "BOT [s1  234.8s] NORTH purge 5: rue (898, 180) awareness 65.0 static cells 0 seed 8162613708926341458 state 4821184952891986684"
+      ],
+      "evidence": "acceptance-purge5-10.log"
+    }
+  ]
+}

@@ -448,8 +448,8 @@ var _greeted := false
 ## The cut room is on the main path (decided 2026-11-10, built 2026-11-11,
 ## improvement brief A1): on a first meeting he asks for his page, and the
 ## pointer to Slot 2 is given when she brings it. A save that already holds
-## the pointer (OwnerMemory.met_archivist) skips all of it. Tests written
-## for the older order turn this off (tests/test_case.gd).
+## the pointer (OwnerMemory.met_archivist) skips all of it. Tests use this
+## shipped order too; older saves are represented by their persisted facts.
 static var page_first := true
 
 const ARCHIVIST_ASKS := [
@@ -512,11 +512,14 @@ func _archivist_core(commit: Array) -> Array:
 		return back
 	if page_first:
 		# The first meeting: he asks for his page. The pointer comes for it.
-		if not Relationships.has("archivist.asked"):
-			_greeted = true
-			Relationships.add("archivist.asked")  # saves; the door behind him opens
-			cut_door.target_area = "cutroom"
-			add_light(CUT_DOOR_POS + Vector2(0, 6), Color(1.0, 0.3, 0.9), 0.35, 40.0)
+		if not Relationships.has("archivist.asked") or not Relationships.has("archivist.introduced"):
+			if not Relationships.has("archivist.asked"):
+				_greeted = true
+				Relationships.add("archivist.asked")  # saves; the door behind him opens
+				cut_door.target_area = "cutroom"
+				add_light(CUT_DOOR_POS + Vector2(0, 6), Color(1.0, 0.3, 0.9), 0.35, 40.0)
+			# Walking away keeps the request but not an unread introduction.
+			# Repeat it so returning with the page can still reach _arc_lines.
 			commit.append("archivist.introduced")
 			return ARCHIVIST_ASKS.duplicate()
 		return [ARCHIVIST_WAITING]
@@ -635,7 +638,7 @@ func _paint(ci: CanvasItem) -> void:
 	ci.draw_rect(cart, Decor.INK, false, 0.6)
 	for wx: float in [cart.position.x + 3, cart.end.x - 3]:
 		ci.draw_circle(Vector2(wx, cart.end.y + 1), 1.4, Decor.INK)
-	ci.draw_string(ThemeDB.fallback_font, cart.position + Vector2(0, -7), "RETURNS", HORIZONTAL_ALIGNMENT_LEFT, -1, 6, Color("c8b890"))
+	ci.draw_string(ThemeDB.fallback_font, cart.position + Vector2(0, -7), "RETURNS", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("c8b890"))
 	for sh in SHELVES:
 		# Tall cases behind the shelf (their height is drawn, their foot is
 		# the solid shelf), so the room has its silhouette from the door.

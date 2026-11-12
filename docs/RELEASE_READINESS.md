@@ -2,7 +2,20 @@
 
 **The top sections ("Current on the expansion branch" and "Main") are the single authoritative statement of the project's current status.** Other docs (audits, pass notes) are history; where they disagree, this wins.
 
-## Current on the expansion branch: a longer, deeper game (2026-11-09)
+## Current on the expansion branch: Step 1 stabilisation (2026-11-12)
+
+**Branch:** `claude/expansion-second-console`, baseline `d05fb0a`. **Main unchanged.**
+**Report:** [Step 1 results and evidence](review/stabilise_2026-11-12/STEP_1.md).
+
+- Game repair: an interrupted first Archivist conversation no longer locks out the page exchange.
+- Tooling: intentional Edge exits, safe static detours, disabled-threat handling and reachable well approaches repaired. Shipped-order fixtures replace the retired default.
+- Controls/text: remappable Read goal on keys/pad, truthful live labels, old binding migration; 25 literal draw sites raised to 8 px and the old allowance removed.
+- Final native suite, **two normal-speed shards: 973 passed, 1 owner-permitted festival touch failure**, 0 skips, every expected case once; no unexpected engine errors. Not an all-green suite.
+- Final nine routes **9/9**. Three consecutive RUE endings with **no Edge death**; one includes a Square death. Purge-5 escape **10/10** on identical gameplay scripts; exact tooling provenance and profile limits are in the report.
+- Local Web audio, lifecycle/save-resume and opening touch Skip checks passed. They do not certify festival touch Continue. Web/Windows exports built; no physical Windows/controller/phone certification.
+- **Publication (1.6) pending separate owner permission.** No playable link replacement, main merge, PR, spending or store publication.
+
+### Earlier expansion notes (history; current gate outcomes above supersede them)
 
 **Branch:** `claude/expansion-second-console`, from main `6c44535`. **Main is unchanged**; the section below is still main's status.
 **Design, scope and what is not built:** [`production/EXPANSION_2026-11-09.md`](production/EXPANSION_2026-11-09.md).

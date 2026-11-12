@@ -1,0 +1,17 @@
+PASS: the title screen loads
+PASS: a first launch opens on the memory card  {"fps":3,"frames":15,"paused":false,"playable":false,"scene":"cold_open"}
+PASS: a first launch plays the festival  {"fps":5,"frames":79,"paused":false,"playable":true,"scene":"prologue"}
+PASS: holding Esc skips into the run
+TIMING {"marks":{"title":10,"opening":26.1,"game_scene":41.9,"playable":51.9},"fps":{"title":1,"opening":5,"game_scene":4,"playable":1},"holds":{"cutscene":9},"slowest_ms":142,"presses":0,"game_ms":1737,"wall_ms":9947,"clock_ratio":5.7}
+PASS: the run becomes playable (Rue under the player's control)  {"area":"room","awake":true,"fps":1,"frames":167,"game_ms":1737,"hold":"","last_exit":"active","paused":false,"persistent":true,"playable":true,"reading":false,"safe_marks":0,"save_ok":true,"scene":"game","sfx_busy":false,"slowest_ms":142,"stop":"not in the middle of a conversation.","unsafe_marks":0,"wall_ms":9947,"x":320,"y":270}
+PASS: startup takes under 30 s of game time, whatever the runner's speed  {"game_ms":1737,"wall_ms":9947}
+PASS: Rue moves on real keyboard input  {"before":{"area":"room","awake":true,"fps":1,"frames":167,"game_ms":1737,"hold":"","last_exit":"active","paused":false,"persistent":true,"playable":true,"reading":false,"safe_marks":0,"save_ok":true,"scene":"game","sfx_busy":false,"slowest_ms":142,"stop":"not in the middle of a conversation.","unsafe_marks":0,"wall_ms":9947,"x":320,"y":270},"after":{"area":"room","awake":true,"fps":1,"frames":171,"game_ms":2271,"hold":"","last_exit":"active","paused":false,"persistent":true,"playable":true,"reading":false,"safe_marks":0,"save_ok":true,"scene":"game","sfx_busy":false,"slowest_ms":143,"stop":"not in the middle of a conversation.","unsafe_marks":0,"wall_ms":13682,"x":332,"y":270},"moved":12}
+PASS: the open run is saved (session 1, no quits)  {"sessions":1,"deaths":0,"quits":0,"purge":0,"last_exit":"active"}
+PASS: the game marks a calm moment (in memory, written to user://)  {"wall_ms":3405,"game_ms":537,"last_exit":"safe","stop":"","safe_marks":1,"unsafe_marks":0,"save_ok":true,"fps":1}
+CALM {"decided_wall_ms":3405,"decided_game_ms":537,"stored_wall_ms":16112,"safe_marks":1,"unsafe_marks":0,"fps":1}
+PASS: the browser stores the calm moment (IndexedDB last_exit safe)  {"save":{"sessions":1,"deaths":0,"quits":0,"purge":0,"last_exit":"safe"},"stop":"","in_memory":"safe","safe_marks":1,"unsafe_marks":0,"persistent":true,"area":"room","bound_ms":60000}
+PASS: no leave prompt at a calm moment (window.__tlsfRunning false)
+PASS: a tab closed at a calm moment resumes free (quits 0, purge 0, last_exit suspend)  {"sessions":1,"deaths":0,"quits":0,"purge":0,"last_exit":"suspend"}
+PASS: no page or runtime errors  []
+screenshots: /tmp/stabilise-web-lifecycle
+ALL WEB CHECKS PASSED

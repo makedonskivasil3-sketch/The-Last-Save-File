@@ -119,6 +119,8 @@ func test_full_game_rue() -> void:
 ## the Edge. Fails if any ending is taken first.
 func test_full_game_rue_one_playthrough() -> void:
 	await _playthrough("rue_one", 0)
+	check(not _deaths.any(func(cause: String) -> bool: return "in edge" in cause),
+		"the continuous RUE route must not rely on a forgiven Edge death: %s" % str(_deaths))
 
 
 ## UNSEEN: no glitches of its own (the room's crack is the one allowed),
@@ -148,6 +150,8 @@ var _ending := ""
 var _runs := 0
 ## RUE without an ending in between (test_full_game_rue_one_playthrough).
 var _one_playthrough := false
+## The guard against accidental south exits must not forbid an intended one.
+var _leaving_edge := false
 
 
 func _playthrough(ending: String, purge: int, square_deaths: Array = []) -> void:
@@ -160,6 +164,7 @@ func _playthrough(ending: String, purge: int, square_deaths: Array = []) -> void
 	_ending = ending
 	_runs = 0
 	_edge_returns = 0
+	_leaving_edge = false
 	_reckless = false  # the overwrite route turns reckless at the Edge (_be_reckless)
 	_careless_paid = false
 	_edge_aw = -1.0
@@ -343,9 +348,16 @@ func _take_wren(w: Node) -> bool:
 
 
 func _down_the_well(w: Node) -> bool:
-	if not await _go(w, [Vector2(150, 150), Vector2(260, 196), Vector2(320, 196)], 20.0):
+	var approach := Vector2.INF
+	if _one_playthrough and memory().fragments.size() >= Story.FRAGMENTS.size():
+		# On the return, that one southern pixel can already be erased.
+		# A person may interact from any clear side within the same range.
+		approach = await _approach_interactable(w, w.area.well)
+		if approach == Vector2.INF:
+			return false
+	elif not await _go(w, [Vector2(150, 150), Vector2(260, 196), Vector2(320, 196)], 20.0):
 		return false
-	await _interact_until_gone(w, "square")
+	await _interact_until_gone(w, "square", approach)
 	if not await _arrived(w, "oob"):
 		return false
 	# Over the streaming floor to Pip's ledge.
@@ -749,6 +761,7 @@ func _shelter_through_sweep(w: Node, bin: RecycleBin) -> void:
 ## it (he enters there and circles the slot).
 func _leave_edge_south(w: Node) -> bool:
 	var gap := Vector2(320, w.area.bounds.end.y - 8.0)
+	_edge_return_trace(w, "turning for the road")
 	var waited := 0
 	while w.ending == "" and w.area.area_id == "edge" and waited < 60:
 		var arin: Node2D = w.area.get("arin")
@@ -757,10 +770,22 @@ func _leave_edge_south(w: Node) -> bool:
 		await _go(w, [Vector2(140, 240 - (waited % 2) * 24)], 1.0)
 		waited += 1
 	_say("leaving the edge for the truth after %d waits" % waited)
+	_edge_return_trace(w, "crossing for the road")
+	_leaving_edge = true
 	await _go(w, [Vector2(320, 262), gap], 20.0)
 	if w.area.area_id == "edge" and w.ending == "":
 		await _nudge(w, Vector2.DOWN, 1.5)
+	_leaving_edge = false
 	return await _arrived(w, "square")
+
+
+func _edge_return_trace(w: Node, stage: String) -> void:
+	var cursor: OwnerCursor = w.area.cursor
+	var arin: Node2D = w.area.get("arin")
+	_say("EDGE RETURN %s: rue %s cursor %s speed %.1f blind %.2f selecting %s arin %s awareness %.1f purge %d" % [
+		stage, w.player.global_position.round(), cursor.global_position.round(), cursor.speed,
+		cursor.blinded, cursor.is_selecting(), arin.global_position.round() if arin else Vector2.INF,
+		w.director.awareness, memory().purge])
 
 
 ## RUE's pieces, in a run that starts with every memory: Wren in the
@@ -808,6 +833,10 @@ func _read_character_file(w: Node) -> void:
 
 
 func _north(w: Node) -> bool:
+	if memory().purge >= 5:
+		_say("NORTH purge %d: rue %s awareness %.1f static cells %d seed %d state %d" % [
+			memory().purge, w.player.global_position.round(), w.director.awareness,
+			w.area.erasure.cell_count(), w.area.erasure.rng.seed, w.area.erasure.rng.state])
 	if _careless and not _careless_paid:
 		# What a careless first run spends before the Edge that a careful one
 		# does not (docs/production/AWARENESS_BUDGET.md): paid through the
@@ -965,6 +994,7 @@ func _go(w: Node, points: Array, timeout := STEP_TIMEOUT) -> bool:
 		var last: Vector2 = w.player.global_position
 		var still := 0.0
 		var cutscene_for := 0.0
+		var tried_static_detour := false
 		while left > 0.0:
 			if w.ending != "" or w.area.area_id != area_id or w._transitioning:
 				if w.ending == "":
@@ -999,7 +1029,12 @@ func _go(w: Node, points: Array, timeout := STEP_TIMEOUT) -> bool:
 			var d: Vector2 = p - w.player.global_position
 			if d.length() < 5.0:
 				break
-			var n := _off_exits(w, _avoid(w, d.normalized()), p)
+			if not _replanning and not tried_static_detour and _through_static(w, PackedVector2Array([w.player.global_position + d.normalized() * minf(40.0, d.length())])):
+				tried_static_detour = true
+				_release_all()
+				if await _try_replan(w, p):
+					break
+			var n := _off_exits(w, _avoid(w, d.normalized(), p), p)
 			if still > 0.5:
 				# Stuck on something: phase through it if we can, else slide along.
 				if still > 0.8 and w.glitch.target.get("id", "") == "phase":
@@ -1024,32 +1059,8 @@ func _go(w: Node, points: Array, timeout := STEP_TIMEOUT) -> bool:
 			_stalls += 1
 			_say("stall in %s going to %s, at %s" % [area_id, p, w.player.global_position.round()])
 			_release_all()
-			# Before giving up: plan a way round with the area's own walking
-			# grid (the one Arin uses), as a player would look for one, once.
-			if not _replanning and w.ending == "":
-				var grid := _grid(w)
-				var route := grid.path(w.player.global_position, p)
-				# The grid knows walls, not the static: a way round through
-				# (or brushing) erased floor is no way round.
-				if route.size() >= 2 and _through_static(w, route):
-					_say("replan refused: the way round crosses the static")
-				elif route.size() >= 2:
-					_say("replanned round it (%d steps)" % route.size())
-					_replanning = true
-					# Walked a step at a time, looking again before each: the
-					# static can grow onto a route after it was planned.
-					var ok := true
-					for q in Array(route).slice(1):
-						if _through_static(w, PackedVector2Array([q])):
-							_say("replan abandoned: the static reached the way round")
-							ok = false
-							break
-						if not await _go(w, [q], 2.0):
-							ok = false
-							break
-					_replanning = false
-					if ok and w.player.global_position.distance_to(p) < 12.0:
-						continue
+			if not _replanning and w.ending == "" and await _try_replan(w, p):
+				continue
 			return false
 	_release_all()
 	return true
@@ -1068,16 +1079,76 @@ func _through_static(w: Node, route: PackedVector2Array) -> bool:
 	return false
 
 
-## The area's walking grid if a walker already built one (it stays fresh as
-## doors and crates move), else a fresh one for this replan only, built the
-## way Arin's is. Not stored on the area, so the game's own state is untouched.
+## A fresh bot-owned walking grid: do not mutate the area's shared grid.
+## Unlike a wall-only route rejected after planning, this can find the safe
+## side of visible static. The game and its threat geometry stay unchanged.
 func _grid(w: Node) -> NavGrid:
-	if w.area.has_meta("nav_grid"):
-		return w.area.get_meta("nav_grid")
 	var grid := NavGrid.new()
 	var skip: Array[RID] = [w.player.get_rid()]
 	grid.build(w.area.get_world_2d().direct_space_state, w.area.bounds, w.player.collision_mask, skip, OwnerAvatar.RADIUS)
+	var erasure: Variant = w.area.get("erasure")
+	if erasure is Erasure and erasure.active:
+		for cell: Vector2i in erasure._cells:
+			var at: Vector2 = erasure.bounds.position + Vector2(cell) * Erasure.CELL
+			var hazard := Rect2(at, Vector2.ONE * Erasure.CELL).grow(18.0)
+			var first := grid._cell(hazard.position)
+			var last := grid._cell(hazard.end)
+			for x in range(first.x, last.x + 1):
+				for y in range(first.y, last.y + 1):
+					var c := Vector2i(x, y)
+					if grid._astar.is_in_boundsv(c) and grid._astar.get_point_position(c).distance_to(at + Vector2.ONE * Erasure.CELL * 0.5) < 18.0:
+						grid._astar.set_point_solid(c, true)
 	return grid
+
+
+func _try_replan(w: Node, goal: Vector2) -> bool:
+	var route := _grid(w).path(w.player.global_position, goal, false)
+	if route.size() < 2 or _through_static(w, route):
+		_say("replan refused: no complete safe route to %s" % goal)
+		return false
+	_say("replanned round visible hazards (%d steps)" % route.size())
+	_replanning = true
+	var ok := true
+	for q in Array(route).slice(1):
+		if w.ending != "" or _through_static(w, PackedVector2Array([q])):
+			ok = false
+			break
+		if not await _go(w, [q], 2.0):
+			ok = false
+			break
+	_replanning = false
+	return ok and w.player.global_position.distance_to(goal) < 12.0
+
+
+## Use the real interaction radius, rather than insisting on one waypoint
+## that may be unavailable. Leave room for _go's five-pixel arrival tolerance.
+## Only the bot's route changes; no interaction range is granted.
+func _approach_interactable(w: Node, node: Node2D) -> Vector2:
+	for attempt in 3:
+		var grid := _grid(w)
+		var best := Vector2.INF
+		var cost := INF
+		for direction: Vector2 in [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2(-1, 1).normalized(), Vector2(1, 1).normalized()]:
+			for radius: float in [12.0, float(World.INTERACT_DISTANCE) - 6.0]:
+				var point := node.global_position + direction * radius
+				if not grid.clear(point) or _through_static(w, PackedVector2Array([point])):
+					continue
+				var route := grid.path(w.player.global_position, point, false)
+				if route.size() < 2 or route[-1].distance_to(node.global_position) >= World.INTERACT_DISTANCE or _through_static(w, route):
+					continue
+				var length := 0.0
+				for i in range(1, route.size()):
+					length += route[i - 1].distance_to(route[i])
+				if length < cost:
+					best = point
+					cost = length
+		if best == Vector2.INF:
+			_say("no safe interaction approach to %s" % node.global_position)
+			return Vector2.INF
+		_say("interaction approach %s (%.0f px route)" % [best.round(), cost])
+		if await _try_replan(w, best) and w.player.global_position.distance_to(node.global_position) < World.INTERACT_DISTANCE:
+			return w.player.global_position
+	return Vector2.INF
 
 
 ## Dodging the cursor or Arin must not carry the bot out through a doorway
@@ -1105,7 +1176,7 @@ func _near_exit(w: Node, p: Vector2) -> bool:
 	return false
 
 
-func _avoid(w: Node, n: Vector2) -> Vector2:
+func _avoid(w: Node, n: Vector2, goal := Vector2.INF) -> Vector2:
 	var p: Vector2 = w.player.global_position
 	# Arin walks a visible round: a player who sees him coming steps off
 	# his line instead of walking into him (PL-4: the bot used to react only
@@ -1121,6 +1192,10 @@ func _avoid(w: Node, n: Vector2) -> Vector2:
 			n = (side * 1.2 - to_arin.normalized() * 0.3).normalized()
 	for pair in [["arin", 44.0], ["cursor", 56.0]]:
 		var h: Variant = w.area.get(pair[0])
+		if h is OwnerAvatar and h.stunned > 0.0:
+			continue
+		if h is OwnerCursor and h.blinded > 0.0:
+			continue
 		if h is Node2D:
 			var away: Vector2 = p - h.global_position
 			if away.length() < pair[1]:
@@ -1133,12 +1208,15 @@ func _avoid(w: Node, n: Vector2) -> Vector2:
 		# --max-fps 15 here) the static grew onto the bot between two looks
 		# (purge 5: "eraser in square", 3 CI runs and 1 of 4 throttled runs).
 		var ahead := 10.0 + clampf(w.get_physics_process_delta_time() * 600.0, 0.0, 30.0)
-		var c: Vector2 = e.nearest_cell(p + n * ahead, 20.0 + ahead * 0.5)
+		if goal != Vector2.INF:
+			ahead = minf(ahead, p.distance_to(goal))
+		var clearance := 16.0 if _replanning else 20.0 + ahead * 0.5
+		var c: Vector2 = e.nearest_cell(p + n * ahead, clearance)
 		if c != Vector2.INF:
 			n = ((p - c).normalized() * 1.4 + n * 0.5).normalized()
 	# Dodging shouldn't carry us out of an exit we didn't mean to take
 	# (the Edge's road home is right under the arrival point).
-	if w.area.area_id == "edge" and p.y > 266.0 and n.y > 0.0:
+	if w.area.area_id == "edge" and not _leaving_edge and p.y > 266.0 and n.y > 0.0:
 		n = Vector2(n.x, -0.3).normalized()
 	return n
 

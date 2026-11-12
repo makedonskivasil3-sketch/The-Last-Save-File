@@ -158,9 +158,9 @@ func _television(light: float) -> void:
 	if OwnerMemory.purge > 0 and fmod(elapsed, 5.0) > 4.85:
 		shift = 3.0 * Settings.flash_scale()
 	var at := SCREEN.position + Vector2(7 + shift, 13)
-	draw_string(_font, at, "SLOT 1", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, ink)
+	draw_string(_font, at, "SLOT 1", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, ink)
 	draw_rect(Rect2(at + Vector2(0, 4), Vector2(SCREEN.size.x - 14, 3)), Color(ink, 0.5 * light))
-	draw_string(_font, at + Vector2(0, 22), "SLOT 2", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(ink, 0.6))
+	draw_string(_font, at + Vector2(0, 22), "SLOT 2", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(ink, 0.6))
 	# Slot 2: the save that started and never finished. Its bar writes a
 	# little, stops, and the cursor waits.
 	var bar := Rect2(at + Vector2(0, 26), Vector2(SCREEN.size.x - 14, 3))

@@ -698,7 +698,7 @@ func _draw() -> void:
 		draw_rect(bar, Color(1, 1, 1, 0.12 * sa))
 		var stuck_flicker := 1.0 if calm() or _t < 10.6 else (0.6 + 0.4 * sin(elapsed * 18.0))
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * fill, bar.size.y)), Color(0.55, 0.95, 1.0, 0.9 * sa * stuck_flicker))
-		draw_string(font, bar.position + Vector2(bar.size.x + 6, 4), "87%" if _t > 10.5 else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(0.7, 0.75, 0.8, 0.8 * sa))
+		draw_string(font, bar.position + Vector2(bar.size.x + 6, 4), "87%" if _t > 10.5 else "", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.7, 0.75, 0.8, 0.8 * sa))
 	if paused:
 		var pa := a * clampf((_t - 22.0) / 0.3, 0.0, 1.0) * (1.0 - clampf((_t - 32.0) / 1.0, 0.0, 1.0))
 		draw_string(font, Vector2(TV.get_center().x - 18, TV.position.y + 40), "PAUSE", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1, 1, 1, pa))
@@ -730,8 +730,8 @@ func _draw() -> void:
 func _tags(font: Font, y: float, a1: float, a2: float) -> void:
 	var t1 := "P1 · ARIN"
 	var t2 := "P2"
-	var w1 := font.get_string_size(t1, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
-	var w2 := font.get_string_size(t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
+	var w1 := font.get_string_size(t1, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	var w2 := font.get_string_size(t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 	var x1 := _arin_x - w1 * 0.5
 	var x2 := _rue_x - w2 * 0.5
 	var gap := 6.0
@@ -745,9 +745,9 @@ func _tags(font: Font, y: float, a1: float, a2: float) -> void:
 			x1 = minf(x1, mid - gap * 0.5 - w1)
 			x2 = maxf(x2, mid + gap * 0.5)
 	if a1 > 0.01:
-		draw_string(font, Vector2(x1, y), t1, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(P1_COLOR, a1))
+		draw_string(font, Vector2(x1, y), t1, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(P1_COLOR, a1))
 	if a2 > 0.01:
-		draw_string(font, Vector2(x2, y), t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color(P2_COLOR, a2))
+		draw_string(font, Vector2(x2, y), t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(P2_COLOR, a2))
 
 
 ## "you": on her controller while the player's input is hers (the ritual),

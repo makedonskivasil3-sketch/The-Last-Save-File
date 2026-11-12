@@ -124,7 +124,7 @@ func _ready() -> void:
 		Settings.reset_binds()
 		_bind_note.text = "controls back to their defaults."
 		_label_binds())
-	_bind_note = UiStyle.note(right, "arrow keys and Esc always work too; on a pad, Start and B.", UiStyle.MUTED)
+	_bind_note = UiStyle.note(right, "arrow keys, Esc and Tab always work too; on a pad, Start and B.", UiStyle.MUTED)
 	_label_binds()
 	if show_reset:
 		_reset_button = UiStyle.button(right, "Reset owner memory", _on_reset)

@@ -1,0 +1,37 @@
+{
+  "baseline": "d05fb0a",
+  "engine": "4.3.stable.official.77dcf97d8",
+  "expected": 974,
+  "passed": 973,
+  "failed": 1,
+  "skipped": 0,
+  "failed_ids": [
+    "test_touch_reliability.test_festival_story_touch_continue_and_final_skip_without_mouse"
+  ],
+  "accepted_exception": true,
+  "exception_authority": "owner ground rule 4",
+  "every_expected_case_once": true,
+  "normal_speed": true,
+  "independent_source_and_XDG_per_shard": true,
+  "unexpected_engine_errors": [],
+  "shards": [
+    {
+      "shard": 1,
+      "passed": 487,
+      "failed": 0,
+      "seconds": 946.8,
+      "runner_exit": 0
+    },
+    {
+      "shard": 2,
+      "passed": 486,
+      "failed": 1,
+      "seconds": 984.4,
+      "runner_exit": 1
+    }
+  ],
+  "source_manifest_sha256": "782de31e2da191f574d69d081aa9773e238dc33596fd0a29fadc61c4a35d4143",
+  "purge_cohort_runtime_identical": true,
+  "purge_cohort_tooling_delta": "Only the RUE-specific approach margin/comment differs. Purge-5 escape never enters that branch; the final nine-route run rechecks purge 5 on final tooling.",
+  "physical_device_certification": false
+}

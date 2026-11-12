@@ -1224,7 +1224,7 @@ func _draw() -> void:
 		draw_rect(Rect2(n.position + Vector2(1, 1), n.size), Color(0, 0, 0, 0.3))
 		draw_rect(n, Color("f4e6c8"))
 		draw_rect(n, Decor.INK, false, 0.6)
-		draw_string(ThemeDB.fallback_font, n.position + Vector2(2, 7.5), "M", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("c9733e"))
+		draw_string(ThemeDB.fallback_font, n.position + Vector2(2, 7.5), "M", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("c9733e"))
 		for px: float in [n.position.x + 1.5, n.end.x - 1.5]:
 			draw_circle(Vector2(px, n.position.y + 1.2), 0.9, Color("c84a3a"))
 	# Tobben's guest book, open on the counter once RUE is back in it.
@@ -1268,7 +1268,7 @@ func _draw() -> void:
 	if Relationships.has("wren.named"):
 		var c := Color(0.95, 0.95, 0.9, 0.85)
 		var font := ThemeDB.fallback_font
-		draw_string(font, Vector2(WELL.position.x + 3, WELL.position.y + 20), "WREN", HORIZONTAL_ALIGNMENT_LEFT, -1, 5, c)
+		draw_string(font, Vector2(WELL.position.x + 3, WELL.position.y + 20), "WREN", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c)
 	# Only what moves is drawn every frame: the unloaded road north, static
 	# where the path should continue. The rest is the backdrop (_paint).
 	if not world.flags.get("pointer", false):

@@ -6,6 +6,16 @@ This lists every player-facing line added since `main` (`6c44535`): 203 lines in
 
 **How it is marked:** a tick approves a line; a struck line shows what it was changed to.
 
+## Stabilisation review, 2026-11-12 (Step 1.5)
+
+Reviewed under the author's delegated text-review decision; the author may overrule.
+No new story facts. Checked against TRUTH_TABLE.md: these are controls labels only.
+
+- [x] Settings, keyboard and pad action: "Read goal".
+- [x] Settings fallback note: "arrow keys, Esc and Tab always work too; on a pad, Start and B."
+- [x] All 25 enlarged draw sites retain their existing wording; typography only. The 23 known sites plus two calls missed by the old scanner (one multiline call and one whose RGBA arguments confused its greedy match).
+
+
 ## Review, 2026-11-11
 
 The author asked for the marks to be made for him. Every line was read against `TRUTH_TABLE.md`. Result: 199 lines kept as written, 4 changed, 0 cut; 8 of the 10 new facts accepted, 2 refused.

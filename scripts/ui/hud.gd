@@ -480,7 +480,7 @@ func _ready() -> void:
 ## Subtitle size and backing from Settings (subtitle_size, subtitle_bg,
 ## large_text, speaker_labels). Called again whenever a setting changes.
 func apply_subtitle_style() -> void:
-	_fit_objective.call_deferred()  # large text: the goal's backing follows its words
+	_refresh_goal_layout.call_deferred()  # text size and rebound glyphs both affect its width
 	var k := Settings.text_scale() * Settings.subtitle_scale()
 	for pair in [[_dialogue_text, 11], [_dialogue_speaker, 10], [_cine_text, 12], [_cine_title, 9]]:
 		(pair[0] as Label).add_theme_font_size_override("font_size", roundi(pair[1] * k))
@@ -1515,7 +1515,13 @@ func _one_row(goal: String, with_key: bool) -> String:
 static func goal_key_label() -> String:
 	if Settings.using_touch:
 		return "?"
-	return "Y" if Settings.using_gamepad else "Q"
+	return Settings.glyph("goal")
+
+
+func _refresh_goal_layout() -> void:
+	if _goal_full != "":
+		_objective.text = ("· " + _goal_full) if _goal_open else _one_row(_goal_full, true)
+	_fit_objective()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1544,6 +1550,7 @@ func _fit_objective() -> void:
 var _goal_full := ""
 var _goal_hint := ""
 var _goal_open := false
+var _last_goal_key := ""
 
 
 func objective_text() -> String:
@@ -1676,6 +1683,10 @@ func hide_overlay() -> void:
 
 func _process(delta: float) -> void:
 	_playtime += delta
+	var goal_key := goal_key_label()
+	if goal_key != _last_goal_key:
+		_last_goal_key = goal_key
+		_refresh_goal_layout()
 	_place_prompt()
 	_update_objective_priority()
 	_glitch_prompt.position.x = _prompt_corner().x + 176 - 220

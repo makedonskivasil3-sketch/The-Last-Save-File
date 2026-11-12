@@ -103,3 +103,22 @@ func test_the_ladder_stays_open_for_someone_who_has_the_memory() -> void:
 	var w := await start_session()
 	await go_to(w, "archive", "west")
 	check(w.area.ladder.is_clear(), "already rolled clear")
+
+
+func test_interrupted_introduction_cannot_lock_out_a_found_page() -> void:
+	var w := await start_session()
+	await go_to(w, "archive", "west")
+	await interact_with(w, w.area.archivist)
+	w.hud.close_dialogue()
+	await frames(3)
+	check(ArchiveArea.asked_for_page(), "the door request is already kept")
+	check(not Relationships.has("archivist.introduced"), "the unread introduction is not invented")
+	Relationships.add("archivist.page_found")
+	await interact_with(w, w.area.archivist)
+	await finish_dialogue(w)
+	check(Relationships.has("archivist.introduced"), "returning with the page can finish the introduction")
+	await interact_with(w, w.area.archivist)
+	await finish_dialogue(w)
+	check(w.flags.get("pointer", false), "the page exchange still opens the road")
+	w.hud.cancel_choice()
+	await frames(3)

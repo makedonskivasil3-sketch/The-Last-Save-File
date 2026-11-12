@@ -82,23 +82,37 @@ func test_a_kept_promise_makes_her_shelter_wider() -> void:
 
 # --- the Archivist ----------------------------------------------------------------
 
-func test_the_archivist_s_first_exchange_is_short_and_keeps_the_pointer() -> void:
+func test_the_archivist_requests_his_page_before_the_pointer() -> void:
 	var w := await start_session()
 	await go_to(w, "square", "house")
 	await go_to(w, "archive", "west")
-	check(ArchiveArea.ARCHIVIST_FIRST.size() <= 4, "four lines, not seven (%d)" % ArchiveArea.ARCHIVIST_FIRST.size())
+	check(ArchiveArea.ARCHIVIST_ASKS.size() <= 5, "the shipped request is at most five lines")
 	await interact_with(w, w.area.archivist)
-	check(w.flags.get("pointer", false), "the pointer at once")
+	check(not w.flags.get("pointer", false), "the page must be brought first")
 	await finish_dialogue(w)
 	check(Relationships.has("archivist.introduced"), "heard whole: introduced")
+	check(ArchiveArea.asked_for_page(), "the request is remembered")
+
+
+## Topic tests begin after the shipped page exchange, not the retired order.
+## The cut-room solution is covered by test_cut_room and the playthrough bot.
+func _earn_pointer_for_topics(w: World) -> void:
+	await interact_with(w, w.area.archivist)
+	await finish_dialogue(w)
+	Relationships.add("archivist.page_found")
+	await interact_with(w, w.area.archivist)
+	await finish_dialogue(w)
+	check(w.flags.get("pointer", false), "the read page earns the pointer")
+	await press("ui_down")
+	await press("confirm")
+	await frames(3)
 
 
 func test_the_rest_is_there_if_she_asks_again() -> void:
 	var w := await start_session()
 	await go_to(w, "square", "house")
 	await go_to(w, "archive", "west")
-	await interact_with(w, w.area.archivist)
-	await finish_dialogue(w)
+	await _earn_pointer_for_topics(w)
 	var seen := []
 	for i in ArchiveArea.ARCHIVIST_TOPICS.size():
 		await interact_with(w, w.area.archivist)
@@ -115,8 +129,7 @@ func test_walking_off_a_topic_keeps_it() -> void:
 	var w := await start_session()
 	await go_to(w, "square", "house")
 	await go_to(w, "archive", "west")
-	await interact_with(w, w.area.archivist)
-	await finish_dialogue(w)
+	await _earn_pointer_for_topics(w)
 	await interact_with(w, w.area.archivist)
 	var first: String = w.hud._dialogue_source_lines[0]
 	w.hud.close_dialogue()
