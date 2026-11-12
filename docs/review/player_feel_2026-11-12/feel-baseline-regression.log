@@ -1,0 +1,18 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+  RUN   test_touch_reliability.test_dragging_off_e_cancels_without_reactivating_on_return
+WARNING: An input event object is being parsed more than once in the same frame, which is unsafe.
+If you are generating events in a script, you have to instantiate a new event instead of sending the same one more than once, unless the original one was sent on an earlier frame.
+You can call duplicate() on the event to get a new instance with identical values.
+     at: parse_input_event (core/input/input.cpp:1015)
+  FAIL  test_touch_reliability.test_dragging_off_e_cancels_without_reactivating_on_return
+        - leaving E cancels the hold immediately
+        - world can reject this canceled press (expected 1, got -1)
+        - returning and lifting does not become a new E tap
+  RUN   test_touch_reliability.test_small_touch_targets_are_large_and_separate_on_landscape_phone
+  FAIL  test_touch_reliability.test_small_touch_targets_are_large_and_separate_on_landscape_phone
+        - goal target >=44 CSS px (41.17)
+        - pause and goal hit circles do not overlap
+
+==== 0 passed, 2 failed (8.8s) ====
+FAILED: no completed, non-empty successful test summary.

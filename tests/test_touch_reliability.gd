@@ -235,3 +235,33 @@ func test_old_controls_cannot_cancel_a_new_scenes_gesture() -> void:
 	check(not TouchControls.interact_held, "actual owner can cancel")
 	next.queue_free()
 	await frames(2)
+
+func test_dragging_off_e_cancels_without_reactivating_on_return() -> void:
+	var w := await _beside_mira()
+	var at: Vector2 = TouchControls.BUTTONS.interact.center
+	_event(12, at, true)
+	var drag := InputEventScreenDrag.new()
+	drag.index = 12
+	drag.position = tree.root.get_final_transform() * Vector2(480, 220)
+	Input.parse_input_event(drag)
+	Input.flush_buffered_events()
+	check(not TouchControls.interact_held, "leaving E cancels the hold immediately")
+	check_eq(TouchControls.canceled_interact_serial, TouchControls.interact_serial, "world can reject this canceled press")
+	drag.position = tree.root.get_final_transform() * at
+	Input.parse_input_event(drag)
+	Input.flush_buffered_events()
+	_event(12, at, false)
+	await frames(5)
+	check(not w.hud.is_dialogue_open(), "returning and lifting does not become a new E tap")
+	_event(12, at, true)
+	_event(12, at, false)
+	await frames(5)
+	check(w.hud.is_dialogue_open(), "a fresh E tap still works after cancellation")
+
+func test_small_touch_targets_are_large_and_separate_on_landscape_phone() -> void:
+	# A 390x844 phone is rotated for play: 844x390, game aspect 640x360.
+	var scale := minf(844.0 / 640.0, 390.0 / 360.0)
+	for id in ["pause", "goal"]:
+		var diameter: float = 2.0 * (TouchControls.BUTTONS[id].radius + 6.0)
+		check(diameter * scale >= 44.0, "%s target >=44 CSS px (%.2f)" % [id, diameter * scale])
+	check(TouchControls.BUTTONS.pause.center.distance_to(TouchControls.BUTTONS.goal.center) > 44.0, "pause and goal hit circles do not overlap")

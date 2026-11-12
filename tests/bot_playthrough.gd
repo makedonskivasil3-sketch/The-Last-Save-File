@@ -200,6 +200,9 @@ func _playthrough(ending: String, purge: int, square_deaths: Array = []) -> void
 		_reckless = false
 		_deaths.append(_death_note(w))
 		_say("DIED: %s" % _deaths[-1])
+		# A checkpoint caps awareness after death. A new careless session
+		# must pay its own mistakes, rather than inherit a spent-run flag.
+		_careless_paid = false
 		w = await wait_for_new_session(w)
 	var summary := "BOT SUMMARY %s purge %d: %s after %d session(s), %.0f s of game time · memories %d/5 · pip %s · deaths %d %s · glitches %d · reloads %d · stalls %d" % [
 		ending, purge, result, _session, _now() - _t0, memory().fragments.size(), memory().found_pip,

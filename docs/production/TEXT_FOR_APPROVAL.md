@@ -388,3 +388,22 @@ These are claims about the world that were not in `TRUTH_TABLE.md` before. Each 
 - [x] KEPT STILL  ·  they'll stay where they are, and he can't take them, until you come.
 
 `%s` and `%d` stand for a name or number filled in during play. ` / ` marks a line break.
+
+## 2026-11-12 — next iteration: touch control and objective clarity
+
+Authorised by the owner's instruction to continue the proposed sequence. These are interface instructions; no new story facts, identities or relationship events are introduced. Checked against `TRUTH_TABLE.md`: deaths retain journal and relationship history; a valid place checkpoint supplies the arrival place; the five memory fragments remain collected. This does not promise immunity from purge or browser-storage failure.
+
+Short HUD actions (full existing instructions remain under the goal key):
+
+- `Bring the page to the Archivist.`
+- `Read the page in the open locker.`
+- `Guide the remaining placeholder onto its plate.`
+- `Guide both placeholders onto their plates.`
+- `Reach SYSTEM LINK.`
+- `Collect SAVE DATA, SETTINGS and USERS.`
+
+Checkpoint return, system voice, with actual place and collected count:
+
+- `%s · kept: %d/%d memories, journal, relationships.`
+
+No actor voice, TTS recording, new lore or character dialogue is claimed.

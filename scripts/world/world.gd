@@ -200,7 +200,7 @@ func _begin_session(previous: String) -> void:
 	elif woke_at_anchor:
 		if OwnerMemory.anchor.get("id", "") == CHECKPOINT:
 			director.awareness = maxf(director.awareness, checkpoint_awareness(OwnerMemory.anchor))
-			hud.say(CHECKPOINT_NOTE, "self")
+			hud.say(checkpoint_return_line(area.display_name), "system")
 		else:
 			hud.say(str(ANCHOR_NOTES.get(OwnerMemory.anchor.get("id", ""), WellSequence.ANCHOR_NOTE)), "self")
 	else:
@@ -1209,9 +1209,10 @@ func _update_objective() -> void:
 		return
 	_goal_check = 0.5  # goals change on events, not every frame
 	# The goal, and under it the quiet truth-route hint (Progression), if any.
-	var goal := current_goal().get_slice("\n", 0)
+	var full_goal := current_goal().get_slice("\n", 0)
+	var goal := Quests.compact_goal(area.area_id, full_goal)
 	# (The truth-route hint points back into the save: not out here.)
-	var hint := Progression.goal_hint() if area.area_id != "sysmenu" else ""
+	var hint := full_goal if goal != full_goal else (Progression.goal_hint() if area.area_id != "sysmenu" else "")
 	if goal + hint != _shown_goal and not hud.is_dialogue_open() and not hud.is_cinematic() and not hud.is_choosing():
 		_shown_goal = goal + hint
 		hud.show_objective(goal, hint)
@@ -1949,6 +1950,10 @@ const CHECKPOINT_ENTRIES := {
 }
 const CHECKPOINT_SAID := "CHECKPOINT  ·  %s"
 const CHECKPOINT_NOTE := "(the save kept my place here. the owner can't take that back.)"
+
+
+static func checkpoint_return_line(place: String) -> String:
+	return "%s · kept: %d/%d memories, journal, relationships." % [place, OwnerMemory.fragments.size(), Story.FRAGMENTS.size()]
 
 
 ## How far along the story she is: only a rise in this moves the checkpoint,

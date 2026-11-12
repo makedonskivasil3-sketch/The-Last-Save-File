@@ -1,0 +1,48 @@
+extends "res://tests/test_case.gd"
+
+func test_phone_targets_and_goals() -> void:
+	settings().pause_on_focus_loss = false
+	var w := await start_session()
+	tree.root.size = Vector2i(844,390)
+	w.touch.active = true
+	settings().using_touch = true
+	await frames(12)
+	await shot("landscape_phone_controls")
+	var marks := Node2D.new()
+	var overlay := CanvasLayer.new()
+	overlay.layer = 99
+	w.add_child(overlay)
+	overlay.add_child(marks)
+	marks.draw.connect(func() -> void:
+		for id in TouchControls.BUTTONS:
+			var b: Dictionary = TouchControls.BUTTONS[id]
+			marks.draw_arc(b.center, b.radius + 6.0, 0, TAU, 64, Color(1,0.3,0.7), 1.0)
+	)
+	await shot("landscape_phone_hit_targets")
+	overlay.queue_free()
+	tree.root.size = Vector2i(390,844)
+	await frames(12)
+	await shot("portrait_rotation_notice")
+	tree.root.size = Vector2i(1280,720)
+	await frames(12)
+	w._pause_menu.close()
+	await go_to(w,"cutroom","door")
+	w.player.reading = true
+	w.director.truce = true
+	await wait(0.7)
+	await shot("cutroom_short_action")
+	settings().large_text = true
+	UiStyle.rescale_text(tree)
+	await wait(0.7)
+	check(not w.hud._objective.text.contains("…"), "large-text action is complete")
+	await shot("cutroom_large_text_action")
+	w.hud.expand_objective()
+	await frames(5)
+	await shot("cutroom_full_hint")
+	await go_to(w,"sysmenu","slot")
+	w.player.reading = true
+	await wait(0.7)
+	await shot("sysmenu_short_action")
+	w.hud.expand_objective()
+	await frames(5)
+	await shot("sysmenu_full_hint")

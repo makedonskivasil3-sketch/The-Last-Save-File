@@ -1,5 +1,18 @@
 # Issue register
 
+## Next iteration — 2026-11-12: touch and objective clarity
+
+Baseline `a4c6430`; [implementation and limitations](../review/player_feel_2026-11-12/IMPLEMENTATION.md).
+
+| ID | Class | Sev | Issue | Status / evidence |
+|---|---|---|---|---|
+| NOV12-07 | D | S3 | Dragging off virtual E retains its hold; small goal target is 41.17 CSS pixels on an 844×390 phone and overlaps Pause | Corrected; two functional regressions fail on old touch code. Targets now 47.67 px, separated by 50 game pixels; physical thumb reach unverified |
+| NOV12-08 | D | S3 | Cut-room/system-menu instructional goals are truncated in the single HUD row | Short actions with complete original instructions under the goal key; large-text check and rendered captures |
+| NOV12-09 | D | S3 | Place-checkpoint wake does not name the place and retained progress | Actual place and memory count, journal and relationships shown; persistence semantics unchanged |
+| NOV12-10 | D (bot) | S3 | Careless-spending flag persists after a death despite checkpoint awareness reset | Flag resets for the next attempt. Original budget failure preserved; final targeted probe passes at 48/100 with the original 48/90 targets and 15% tolerance. This is not a first-session/deathless measurement |
+
+NOV12-06 remains open: focused baseline and exported-Web Continue pass, but the earlier cross-test failure has not been causally explained. No narration fix is claimed from a passing rerun.
+
 ## Expansion update — 2026-11-12, Step 1
 
 Scope: `claude/expansion-second-console`, baseline `d05fb0a`, main unchanged.

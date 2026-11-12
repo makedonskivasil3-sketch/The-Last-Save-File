@@ -2,6 +2,20 @@
 
 **The top sections ("Current on the expansion branch" and "Main") are the single authoritative statement of the project's current status.** Other docs (audits, pass notes) are history; where they disagree, this wins.
 
+## Current iteration: touch control and objective clarity (2026-11-12)
+
+Branch `claude/expansion-second-console`, baseline `a4c6430`; main unchanged. [Implementation, evidence and remaining work](review/player_feel_2026-11-12/IMPLEMENTATION.md).
+
+- Touch E cancels when a finger leaves it; Pause and goal targets are enlarged and separated (47.67 CSS pixels on an 844×390 landscape phone).
+- Cut-room/system-menu actions fit eight words; complete instructions remain under the goal key. Place-checkpoint returns name the actual place and retained progress.
+- Native gate: **979 executed once, 978 passed, 1 owner-permitted known festival Continue failure**, two complete isolated source/XDG shards at normal speed. No unexpected engine errors, script errors or skipped native cases. This is not an all-green run.
+- Exported-Web checks pass: both opening touch routes and Skip; two individual first-light Continue touches each acknowledge exactly one page and store it in IndexedDB; portrait hold, preserved pause and explicit Resume. Chromium emulation, not physical-phone certification. The earlier cross-test Continue cause remains open.
+- Nine ordinary route cases reach their expected endings (six distinct endings; OUT has no complete bot route). The broader batch also exposed the separate budget failure below. Its later bot-only reset is a no-op for those ordinary cases; see the report for source equivalence and the preserved initial exit 1.
+- The bot's careless-spending flag now resets after death. The original extra budget failure (48/74) is retained; targeted final-tooling probe passes at 48/100 under unchanged 48/90 targets and 15% tolerance, after two Square deaths. That is not a deathless first-session measurement.
+- Web and Windows exports succeed locally. Windows is not physically executed; no public deployment or artifact replacement is claimed. No new character dialogue, voice acting or full art pass is claimed.
+
+The previous Step 1 results below describe their own baseline and cohorts.
+
 ## Current on the expansion branch: Step 1 stabilisation (2026-11-12)
 
 **Branch:** `claude/expansion-second-console`, baseline `d05fb0a`. **Main unchanged.**

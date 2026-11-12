@@ -138,6 +138,23 @@ static func goal(area_id: String, edge_goal := "", pointer := false) -> String:
 	return TITLES[active(area_id, pointer)] + SEP + line(area_id, edge_goal, pointer)
 
 
+## A short action on screen; instructions remain available with the goal key.
+## Keep source goals intact for the journal, old saves and pause menu.
+static func compact_goal(area_id: String, full: String) -> String:
+	match area_id:
+		"cutroom":
+			if CutRoom.page_found() or full.contains(CutRoom.GOAL_DONE):
+				return "Bring the page to the Archivist."
+			if full.contains(CutRoom.GOAL_OPEN):
+				return "Read the page in the open locker."
+			if full.contains(CutRoom.GOAL_ONE):
+				return "Guide the remaining placeholder onto its plate."
+			return "Guide both placeholders onto their plates."
+		"sysmenu":
+			return "Reach SYSTEM LINK." if full.contains(Story.GOAL_SYSMENU_LINK) else "Collect SAVE DATA, SETTINGS and USERS."
+	return full
+
+
 ## Missions finished, from what the save says happened.
 static func done(id: String) -> bool:
 	match id:

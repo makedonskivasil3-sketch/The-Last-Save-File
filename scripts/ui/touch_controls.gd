@@ -18,8 +18,8 @@ const DEAD_ZONE := 0.18
 const STICK_ZONE := Rect2(0, 60, 300, 300)
 const BUTTONS := {
 	"interact": {"center": Vector2(588, 292), "radius": 30.0, "label": "E", "actions": ["interact", "confirm"]},
-	"pause": {"center": Vector2(612, 90), "radius": 15.0, "label": "II", "actions": ["pause"]},
-	"goal": {"center": Vector2(612, 126), "radius": 13.0, "label": "?", "actions": ["goal"]},
+	"pause": {"center": Vector2(612, 90), "radius": 16.0, "label": "II", "actions": ["pause"]},
+	"goal": {"center": Vector2(612, 140), "radius": 16.0, "label": "?", "actions": ["goal"]},
 }
 const CYAN := Color("8cf2ff")
 ## Identity of a virtual gesture, independent of render-frame timing.
@@ -87,8 +87,15 @@ func _input(event: InputEvent) -> void:
 			_touch_down(event.index, event.position)
 		else:
 			_touch_up(event.index)
-	elif event is InputEventScreenDrag and event.index == _stick_finger:
-		_move_stick(event.position)
+	elif event is InputEventScreenDrag:
+		if event.index == _stick_finger:
+			_move_stick(event.position)
+		elif _held.has(event.index):
+			var button: Dictionary = BUTTONS[_held[event.index]]
+			# A thumb leaving a button cancels its gesture. In particular,
+			# drifting off E must not silently finish a glitch hold.
+			if event.position.distance_to(button.center) > button.radius + 12.0:
+				_touch_up(event.index, true)
 
 
 func _touch_down(finger: int, pos: Vector2) -> void:

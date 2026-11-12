@@ -1,0 +1,4 @@
+PASS: touch acknowledges exactly one story page (reader 96 ms, stored 1648 ms)
+PASS: second Continue touch acknowledges the second page (reader 123 ms, stored 1315 ms)
+PASS: reading and journal writes cost no session or purge
+PASS: no browser page errors

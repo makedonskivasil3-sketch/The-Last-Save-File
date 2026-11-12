@@ -1,0 +1,1101 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+SHARD 1/2; isolate XDG directories for each process.
+  RUN   test_act_order.test_archive_before_the_well
+  PASS  test_act_order.test_archive_before_the_well
+  RUN   test_act_order.test_workshop_before_pip_is_a_place
+  PASS  test_act_order.test_workshop_before_pip_is_a_place
+  RUN   test_act_order.test_the_pointer_turns_the_chapter_without_leaving
+  PASS  test_act_order.test_the_pointer_turns_the_chapter_without_leaving
+  RUN   test_ambient_pacing.test_the_owner_waits_for_a_thought_but_not_for_a_counter
+  PASS  test_ambient_pacing.test_the_owner_waits_for_a_thought_but_not_for_a_counter
+  RUN   test_ambient_pacing.test_a_short_goal_doesnt_cover_the_wall_notes
+  PASS  test_ambient_pacing.test_a_short_goal_doesnt_cover_the_wall_notes
+  RUN   test_archive.test_facts_wait_for_the_line_that_tells_them
+  PASS  test_archive.test_facts_wait_for_the_line_that_tells_them
+  RUN   test_archive.test_objects_say_where_they_are_now
+  PASS  test_archive.test_objects_say_where_they_are_now
+  RUN   test_archive.test_nothing_important_is_dropped_silently
+  PASS  test_archive.test_nothing_important_is_dropped_silently
+  RUN   test_archive.test_a_mouse_pass_doesnt_mark_things_read
+  PASS  test_archive.test_a_mouse_pass_doesnt_mark_things_read
+  RUN   test_archivist_file.test_no_colour_remark_before_any_memory
+  PASS  test_archivist_file.test_no_colour_remark_before_any_memory
+  RUN   test_art.test_the_afternoon_drains_when_the_owner_watches
+  PASS  test_art.test_the_afternoon_drains_when_the_owner_watches
+  RUN   test_art.test_the_light_stutters_on_a_reload
+  PASS  test_art.test_the_light_stutters_on_a_reload
+  RUN   test_audio.test_loops_are_loops
+  PASS  test_audio.test_loops_are_loops
+  RUN   test_audio.test_accessibility_softens_harsh_sounds
+  PASS  test_audio.test_accessibility_softens_harsh_sounds
+  RUN   test_audio.test_drone_layers_build_and_follow_tension
+  PASS  test_audio.test_drone_layers_build_and_follow_tension
+  RUN   test_audio.test_the_theme_grows_with_memories
+  PASS  test_audio.test_the_theme_grows_with_memories
+  RUN   test_audio.test_positional_sound_and_the_owner_voice
+  PASS  test_audio.test_positional_sound_and_the_owner_voice
+  RUN   test_audio_routing.test_no_bus_is_added_one_at_a_time
+  PASS  test_audio_routing.test_no_bus_is_added_one_at_a_time
+  RUN   test_audio_routing.test_the_hum_reaches_small_speakers
+  PASS  test_audio_routing.test_the_hum_reaches_small_speakers
+  RUN   test_audio_routing.test_the_web_page_turns_sound_on_at_the_first_gesture
+  PASS  test_audio_routing.test_the_web_page_turns_sound_on_at_the_first_gesture
+  RUN   test_baked_audio.test_baked_themes_match_the_code
+  PASS  test_baked_audio.test_baked_themes_match_the_code
+  RUN   test_baked_audio.test_loading_is_far_cheaper_than_building
+BAKED hum: load 0.2 ms vs build 100.4 ms
+  PASS  test_baked_audio.test_loading_is_far_cheaper_than_building
+  RUN   test_bin.test_restore_wren_from_the_bin
+  PASS  test_bin.test_restore_wren_from_the_bin
+  RUN   test_bin.test_the_sweep_deletes_you_in_the_open
+  PASS  test_bin.test_the_sweep_deletes_you_in_the_open
+  RUN   test_bin.test_pause_stops_the_bin
+  PASS  test_bin.test_pause_stops_the_bin
+  RUN   test_bin.test_a_sweep_resets_an_unfinished_restore
+  PASS  test_bin.test_a_sweep_resets_an_unfinished_restore
+  RUN   test_bot_navigation.test_bot_grid_finds_a_static_detour_without_editing_the_game_grid
+  PASS  test_bot_navigation.test_bot_grid_finds_a_static_detour_without_editing_the_game_grid
+  RUN   test_canon.test_fragment_one_rue_makes_her_own
+  PASS  test_canon.test_fragment_one_rue_makes_her_own
+  RUN   test_canon.test_slot_two_is_the_deleted_slots_ghost
+  PASS  test_canon.test_slot_two_is_the_deleted_slots_ghost
+  RUN   test_captions.test_a_long_recorded_line_plays_once_across_its_caption_pages
+  PASS  test_captions.test_a_long_recorded_line_plays_once_across_its_caption_pages
+  RUN   test_captions.test_the_box_fits_the_screen_at_every_text_size
+  PASS  test_captions.test_the_box_fits_the_screen_at_every_text_size
+  RUN   test_cast_arcs.test_tobben_offers_the_fireworks_only_with_both_names_in_the_book
+  PASS  test_cast_arcs.test_tobben_offers_the_fireworks_only_with_both_names_in_the_book
+  RUN   test_cast_arcs.test_the_show_starts_at_the_well_holds_arin_and_costs_what_it_said
+  PASS  test_cast_arcs.test_the_show_starts_at_the_well_holds_arin_and_costs_what_it_said
+  RUN   test_cast_arcs.test_mira_asks_for_the_rest_of_the_world_once_her_note_is_up
+  PASS  test_cast_arcs.test_mira_asks_for_the_rest_of_the_world_once_her_note_is_up
+  RUN   test_cast_arcs.test_keepsakes_lie_in_their_places_only_after_she_asks
+  PASS  test_cast_arcs.test_keepsakes_lie_in_their_places_only_after_she_asks
+  RUN   test_cast_arcs.test_each_one_given_goes_on_the_sill_and_three_fill_it
+  PASS  test_cast_arcs.test_each_one_given_goes_on_the_sill_and_three_fill_it
+  RUN   test_cast_arcs.test_the_trail_streams_on_the_same_clock_and_connects_ledge_to_den
+  PASS  test_cast_arcs.test_the_trail_streams_on_the_same_clock_and_connects_ledge_to_den
+  RUN   test_cast_arcs.test_leaving_the_record_alone_is_also_an_answer
+  PASS  test_cast_arcs.test_leaving_the_record_alone_is_also_an_answer
+  RUN   test_character.test_fragments_restore_rue_in_order
+  PASS  test_character.test_fragments_restore_rue_in_order
+  RUN   test_character_pipeline.test_without_a_sheet_the_cast_is_the_procedural_figure
+  PASS  test_character_pipeline.test_without_a_sheet_the_cast_is_the_procedural_figure
+  RUN   test_character_pipeline.test_a_broken_sheet_falls_back_without_breaking_anything
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:576)
+WARNING: CharacterSheet: user://test_sheets/broken/sheet.json is not a JSON object; using the procedural figure
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+WARNING: CharacterSheet: user://test_sheets/short/sheet.json doesn't describe its frames (frame, feet, rows, clips); using the procedural figure
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+WARNING: CharacterSheet: user://test_sheets/rue/sheet.json doesn't describe its frames (frame, feet, rows, clips); using the procedural figure
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+  PASS  test_character_pipeline.test_a_broken_sheet_falls_back_without_breaking_anything
+  RUN   test_character_pipeline.test_solid_is_a_silhouette
+  PASS  test_character_pipeline.test_solid_is_a_silhouette
+  RUN   test_character_presentation.test_mira_s_portrait_is_her_sprite
+  PASS  test_character_presentation.test_mira_s_portrait_is_her_sprite
+  RUN   test_character_presentation.test_talking_to_mira_shows_her_face_and_mood
+  PASS  test_character_presentation.test_talking_to_mira_shows_her_face_and_mood
+  RUN   test_character_presentation.test_wren_s_portrait_is_her_sprite_and_her_own
+  PASS  test_character_presentation.test_wren_s_portrait_is_her_sprite_and_her_own
+  RUN   test_character_states.test_mira_s_mouth_moves_only_while_her_line_is_spoken
+  PASS  test_character_states.test_mira_s_mouth_moves_only_while_her_line_is_spoken
+  RUN   test_character_states.test_a_mute_character_never_mouths
+  PASS  test_character_states.test_a_mute_character_never_mouths
+  RUN   test_character_states.test_the_book_is_never_drawn_on_a_back
+  PASS  test_character_states.test_the_book_is_never_drawn_on_a_back
+  RUN   test_character_tells.test_arin_points_instead_of_waving
+  PASS  test_character_tells.test_arin_points_instead_of_waving
+  RUN   test_character_tells.test_rue_reacts_while_targeted
+  PASS  test_character_tells.test_rue_reacts_while_targeted
+  RUN   test_characters.test_pip_knows_her_before_it_guides_her
+  PASS  test_characters.test_pip_knows_her_before_it_guides_her
+  RUN   test_characters_oct24.test_the_habit_is_two_taps_and_a_press
+  PASS  test_characters_oct24.test_the_habit_is_two_taps_and_a_press
+  RUN   test_characters_oct24.test_mira_does_not_thank_rue_for_looking_before_she_asked
+  PASS  test_characters_oct24.test_mira_does_not_thank_rue_for_looking_before_she_asked
+  RUN   test_characters_oct24.test_a_kept_promise_makes_her_shelter_wider
+  PASS  test_characters_oct24.test_a_kept_promise_makes_her_shelter_wider
+  RUN   test_characters_oct24.test_the_rest_is_there_if_she_asks_again
+  PASS  test_characters_oct24.test_the_rest_is_there_if_she_asks_again
+  RUN   test_characters_oct24.test_pip_greets_her_when_she_comes_back
+  PASS  test_characters_oct24.test_pip_greets_her_when_she_comes_back
+  RUN   test_cohesion_fairness.test_a_reload_is_never_unannounced
+  PASS  test_cohesion_fairness.test_a_reload_is_never_unannounced
+  RUN   test_cohesion_fairness.test_holds_pause_the_edge_countdown
+  PASS  test_cohesion_fairness.test_holds_pause_the_edge_countdown
+  RUN   test_cohesion_fairness.test_reading_the_start_of_a_run_is_not_standing_still
+  PASS  test_cohesion_fairness.test_reading_the_start_of_a_run_is_not_standing_still
+  RUN   test_cohesion_story.test_restricted_mira_still_remembers
+  PASS  test_cohesion_story.test_restricted_mira_still_remembers
+  RUN   test_cohesion_story.test_later_runs_show_the_way_out
+  PASS  test_cohesion_story.test_later_runs_show_the_way_out
+  RUN   test_cohesion_story.test_a_run_after_another_ending_has_no_truce
+  PASS  test_cohesion_story.test_a_run_after_another_ending_has_no_truce
+  RUN   test_cold_open.test_a_first_run_opens_on_the_memory_card
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+  PASS  test_cold_open.test_a_first_run_opens_on_the_memory_card
+  RUN   test_cold_open.test_a_replay_from_the_menu_skips_it
+  PASS  test_cold_open.test_a_replay_from_the_menu_skips_it
+  RUN   test_cold_open.test_instant_text_and_reveal_require_a_separate_advance
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+  PASS  test_cold_open.test_instant_text_and_reveal_require_a_separate_advance
+  RUN   test_combos.test_names
+  PASS  test_combos.test_names
+  RUN   test_combos.test_ghost_step_needs_him_frozen_and_close
+  PASS  test_combos.test_ghost_step_needs_him_frozen_and_close
+  RUN   test_combos.test_kept_still_holds_a_restored_person_and_nothing_deletes_them
+  PASS  test_combos.test_kept_still_holds_a_restored_person_and_nothing_deletes_them
+  RUN   test_confrontation.test_blind_makes_it_let_go
+  PASS  test_confrontation.test_blind_makes_it_let_go
+  RUN   test_consistency_oct24.test_a_fact_is_not_learned_when_its_page_opens
+  PASS  test_consistency_oct24.test_a_fact_is_not_learned_when_its_page_opens
+  RUN   test_consistency_oct24.test_instant_text_reveals_on_the_first_frame
+  PASS  test_consistency_oct24.test_instant_text_reveals_on_the_first_frame
+  RUN   test_consistency_oct24.test_milestones_come_in_order_and_once
+  PASS  test_consistency_oct24.test_milestones_come_in_order_and_once
+  RUN   test_consistency_oct24.test_someone_in_view_on_arrival_is_seen_at_once
+  PASS  test_consistency_oct24.test_someone_in_view_on_arrival_is_seen_at_once
+  RUN   test_consistency_oct24.test_rapid_conversations_make_one_report
+  PASS  test_consistency_oct24.test_rapid_conversations_make_one_report
+  RUN   test_consistency_oct24.test_leaving_the_square_does_not_stack_or_lose_it_twice
+  PASS  test_consistency_oct24.test_leaving_the_square_does_not_stack_or_lose_it_twice
+  RUN   test_consistency_oct24.test_after_the_guest_book_he_tells_less
+  PASS  test_consistency_oct24.test_after_the_guest_book_he_tells_less
+  RUN   test_consistency_oct24.test_a_long_identifier_keeps_its_history_whole
+  PASS  test_consistency_oct24.test_a_long_identifier_keeps_its_history_whole
+  RUN   test_consistency_oct24.test_the_present_is_dated
+  PASS  test_consistency_oct24.test_the_present_is_dated
+  RUN   test_continuity.test_an_interrupted_reunion_is_not_committed
+  PASS  test_continuity.test_an_interrupted_reunion_is_not_committed
+  RUN   test_continuity.test_characters_acknowledge_only_what_they_saw
+  PASS  test_continuity.test_characters_acknowledge_only_what_they_saw
+  RUN   test_continuity.test_a_version_1_save_migrates_without_losing_anyone
+  PASS  test_continuity.test_a_version_1_save_migrates_without_losing_anyone
+  RUN   test_controls_feel.test_a_corner_she_walks_squarely_into_stays_solid
+  PASS  test_controls_feel.test_a_corner_she_walks_squarely_into_stays_solid
+  RUN   test_controls_feel.test_diagonals_are_left_alone
+  PASS  test_controls_feel.test_diagonals_are_left_alone
+  RUN   test_controls_feel.test_a_press_with_nothing_near_expires
+  PASS  test_controls_feel.test_a_press_with_nothing_near_expires
+  RUN   test_cut_room.test_the_room_can_be_solved_and_not_by_walking_straight
+  PASS  test_cut_room.test_the_room_can_be_solved_and_not_by_walking_straight
+  RUN   test_cut_room.test_a_guard_stays_on_its_track_and_slides_along_it
+  PASS  test_cut_room.test_a_guard_stays_on_its_track_and_slides_along_it
+  RUN   test_cut_room.test_the_door_appears_once_she_has_met_him
+  PASS  test_cut_room.test_the_door_appears_once_she_has_met_him
+  RUN   test_cut_room.test_reading_the_page_to_the_end_is_what_finds_it
+  PASS  test_cut_room.test_reading_the_page_to_the_end_is_what_finds_it
+  RUN   test_cut_room.test_she_can_leave_it_for_him_and_he_walks_next_session
+  PASS  test_cut_room.test_she_can_leave_it_for_him_and_he_walks_next_session
+  RUN   test_dark_truth.test_tobben_notices_the_handwriting
+  PASS  test_dark_truth.test_tobben_notices_the_handwriting
+  RUN   test_dark_truth.test_pip_shows_the_first_shape
+  PASS  test_dark_truth.test_pip_shows_the_first_shape
+  RUN   test_dark_truth.test_rue_with_the_truth
+  PASS  test_dark_truth.test_rue_with_the_truth
+  RUN   test_death_seeds.test_a_death_spot_glows_before_its_static_starts
+  PASS  test_death_seeds.test_a_death_spot_glows_before_its_static_starts
+  RUN   test_demo.test_the_demo_ends_under_the_arch_and_costs_nothing
+  PASS  test_demo.test_the_demo_ends_under_the_arch_and_costs_nothing
+  RUN   test_demo.test_the_workshop_candidate_ends_after_wren_sees_the_light
+  PASS  test_demo.test_the_workshop_candidate_ends_after_wren_sees_the_light
+  RUN   test_demo.test_the_arch_demo_still_ends_at_the_arch
+  PASS  test_demo.test_the_arch_demo_still_ends_at_the_arch
+  RUN   test_demo.test_a_demo_keeps_its_own_save
+  PASS  test_demo.test_a_demo_keeps_its_own_save
+  RUN   test_edge.test_the_static_waits_and_counts_down
+  PASS  test_edge.test_the_static_waits_and_counts_down
+  RUN   test_edge.test_no_traps_where_you_died
+  PASS  test_edge.test_no_traps_where_you_died
+  RUN   test_edge.test_one_edge_death_does_not_count
+  PASS  test_edge.test_one_edge_death_does_not_count
+  RUN   test_edge_confrontation.test_the_countdown_waits_for_the_act_card
+  PASS  test_edge_confrontation.test_the_countdown_waits_for_the_act_card
+  RUN   test_edge_confrontation.test_the_goal_follows_the_confrontation
+  PASS  test_edge_confrontation.test_the_goal_follows_the_confrontation
+  RUN   test_edge_confrontation.test_menu_pause_freezes_the_whole_confrontation
+  PASS  test_edge_confrontation.test_menu_pause_freezes_the_whole_confrontation
+  RUN   test_effects.test_owner_events_run_cleanly
+  PASS  test_effects.test_owner_events_run_cleanly
+  RUN   test_effects.test_reduce_flashing_scales_flashes_down
+  PASS  test_effects.test_reduce_flashing_scales_flashes_down
+  RUN   test_endings.test_escape_ending
+  PASS  test_endings.test_escape_ending
+  RUN   test_endings.test_message_ending_reconciles
+  PASS  test_endings.test_message_ending_reconciles
+  RUN   test_endings.test_the_reckless_take_everything
+  PASS  test_endings.test_the_reckless_take_everything
+  RUN   test_endings.test_every_ending_has_its_own_exchange_and_aftermath
+  PASS  test_endings.test_every_ending_has_its_own_exchange_and_aftermath
+  RUN   test_endings.test_after_the_unseen_ending_the_note_knows_nothing
+  PASS  test_endings.test_after_the_unseen_ending_the_note_knows_nothing
+  RUN   test_endings.test_an_escape_points_at_the_next_run_without_the_truth
+  PASS  test_endings.test_an_escape_points_at_the_next_run_without_the_truth
+  RUN   test_expansion.test_the_well_leads_out_of_bounds
+  PASS  test_expansion.test_the_well_leads_out_of_bounds
+  RUN   test_expansion.test_stepping_into_the_void_drops_you_back
+  PASS  test_expansion.test_stepping_into_the_void_drops_you_back
+  RUN   test_expansion.test_finding_pip
+  PASS  test_expansion.test_finding_pip
+  RUN   test_expansion.test_act_cards_show_once
+  PASS  test_expansion.test_act_cards_show_once
+  RUN   test_expansion.test_pause_map_knows_where_you_are
+  PASS  test_expansion.test_pause_map_knows_where_you_are
+  RUN   test_experience_fixes.test_first_visits_are_noticed
+  PASS  test_experience_fixes.test_first_visits_are_noticed
+  RUN   test_experience_fixes.test_reading_is_not_standing_still
+  PASS  test_experience_fixes.test_reading_is_not_standing_still
+  RUN   test_experience_fixes.test_mashing_cannot_pick_an_answer
+  PASS  test_experience_fixes.test_mashing_cannot_pick_an_answer
+  RUN   test_experience_fixes.test_pip_does_not_lead_to_the_planted_memory
+  PASS  test_experience_fixes.test_pip_does_not_lead_to_the_planted_memory
+  RUN   test_experience_fixes.test_phase_gets_through_the_dragged_crates
+  PASS  test_experience_fixes.test_phase_gets_through_the_dragged_crates
+  RUN   test_experience_fixes.test_the_owner_warns_before_a_reload
+  PASS  test_experience_fixes.test_the_owner_warns_before_a_reload
+  RUN   test_experience_fixes.test_screen_shake_can_be_turned_off
+  PASS  test_experience_fixes.test_screen_shake_can_be_turned_off
+  RUN   test_experience_fixes.test_a_medium_press_still_talks
+  PASS  test_experience_fixes.test_a_medium_press_still_talks
+  RUN   test_fair_and_readable.test_a_full_purge_forgets_the_records_too
+  PASS  test_fair_and_readable.test_a_full_purge_forgets_the_records_too
+  RUN   test_fair_and_readable.test_a_death_in_the_menu_wakes_her_at_slot_two_not_in_the_room
+  PASS  test_fair_and_readable.test_a_death_in_the_menu_wakes_her_at_slot_two_not_in_the_room
+  RUN   test_fair_and_readable.test_the_first_press_lands_where_she_was
+  PASS  test_fair_and_readable.test_the_first_press_lands_where_she_was
+  RUN   test_fair_and_readable.test_the_whole_cycle_leaves_time_to_take_a_file_even_at_its_quickest
+  PASS  test_fair_and_readable.test_the_whole_cycle_leaves_time_to_take_a_file_even_at_its_quickest
+  RUN   test_fair_and_readable.test_help_arrives_with_time_and_stops_when_solved
+  PASS  test_fair_and_readable.test_help_arrives_with_time_and_stops_when_solved
+  RUN   test_fair_and_readable.test_the_static_stops_getting_quicker_at_the_cap
+  PASS  test_fair_and_readable.test_the_static_stops_getting_quicker_at_the_cap
+  RUN   test_fair_and_readable.test_a_reload_gives_two_seconds_and_shows_them
+  PASS  test_fair_and_readable.test_a_reload_gives_two_seconds_and_shows_them
+  RUN   test_fair_and_readable.test_the_static_never_starts_beside_her
+  PASS  test_fair_and_readable.test_the_static_never_starts_beside_her
+  RUN   test_fair_and_readable.test_getting_further_sets_a_checkpoint_at_the_next_door
+  PASS  test_fair_and_readable.test_getting_further_sets_a_checkpoint_at_the_next_door
+  RUN   test_fair_and_readable.test_a_checkpoint_survives_the_save_and_a_bad_one_is_dropped
+  PASS  test_fair_and_readable.test_a_checkpoint_survives_the_save_and_a_bad_one_is_dropped
+  RUN   test_fair_and_readable.test_an_ending_clears_the_checkpoint
+  PASS  test_fair_and_readable.test_an_ending_clears_the_checkpoint
+  RUN   test_fair_and_readable.test_the_goal_key_has_a_touch_button_and_a_how_to_play_row
+  PASS  test_fair_and_readable.test_the_goal_key_has_a_touch_button_and_a_how_to_play_row
+  RUN   test_fair_and_readable.test_ordinary_play_leaves_four_fifths_of_the_screen_to_the_world
+HUD SHARE  busiest 17.5%
+HUD SHARE  goal open 20.6%
+  PASS  test_fair_and_readable.test_ordinary_play_leaves_four_fifths_of_the_screen_to_the_world
+  RUN   test_fair_and_readable.test_a_failed_write_never_starts_a_saved_mark
+WARNING: 2026-11-12T14:00:52  SafeFile: couldn't create the save file (open user://test_owner_memory.json.tmp: OK)
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+  PASS  test_fair_and_readable.test_a_failed_write_never_starts_a_saved_mark
+  RUN   test_fair_and_readable.test_the_first_touch_sweep_and_click_do_not_kill
+  PASS  test_fair_and_readable.test_the_first_touch_sweep_and_click_do_not_kill
+  RUN   test_fair_and_readable.test_the_first_chime_gives_twice_the_time
+  PASS  test_fair_and_readable.test_the_first_chime_gives_twice_the_time
+  RUN   test_fairness.test_reload_gives_you_a_beat
+  PASS  test_fairness.test_reload_gives_you_a_beat
+  RUN   test_fairness.test_deaths_explain_themselves
+  PASS  test_fairness.test_deaths_explain_themselves
+  RUN   test_fairness.test_first_room_teaches_phase
+  PASS  test_fairness.test_first_room_teaches_phase
+  RUN   test_fairness.test_arin_cannot_overwrite_her_while_she_is_dragged_back
+  PASS  test_fairness.test_arin_cannot_overwrite_her_while_she_is_dragged_back
+  RUN   test_fairness.test_dying_elsewhere_keeps_the_edges_extra_patience
+  PASS  test_fairness.test_dying_elsewhere_keeps_the_edges_extra_patience
+  RUN   test_final_pass.test_putting_things_right_warms_the_village
+  PASS  test_final_pass.test_putting_things_right_warms_the_village
+  RUN   test_final_pass.test_phones_feel_it
+  PASS  test_final_pass.test_phones_feel_it
+  RUN   test_first_minutes.test_owner_banner_has_priority_over_tips
+  PASS  test_first_minutes.test_owner_banner_has_priority_over_tips
+  RUN   test_first_minutes.test_modal_choices_suspend_the_lesson
+  PASS  test_first_minutes.test_modal_choices_suspend_the_lesson
+  RUN   test_first_minutes.test_first_owner_line_is_distinct_in_colour_and_narration
+  PASS  test_first_minutes.test_first_owner_line_is_distinct_in_colour_and_narration
+  RUN   test_first_session.test_skipped
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+  PASS  test_first_session.test_skipped
+  RUN   test_first_session.test_interrupted_first_meeting_is_not_a_reunion
+  PASS  test_first_session.test_interrupted_first_meeting_is_not_a_reunion
+  RUN   test_fonts.test_the_bundled_fonts_are_in_use
+  PASS  test_fonts.test_the_bundled_fonts_are_in_use
+  RUN   test_gameplay_consistency.test_goal_keeps_the_way_out_and_adds_the_hint
+  PASS  test_gameplay_consistency.test_goal_keeps_the_way_out_and_adds_the_hint
+  RUN   test_gameplay_consistency.test_pip_leads_to_the_file_when_it_reads_whole
+  PASS  test_gameplay_consistency.test_pip_leads_to_the_file_when_it_reads_whole
+  RUN   test_gameplay_consistency.test_shedding_rebuilds_the_live_patrol
+  PASS  test_gameplay_consistency.test_shedding_rebuilds_the_live_patrol
+  RUN   test_gameplay_consistency.test_an_old_escape_stays_an_escape
+  PASS  test_gameplay_consistency.test_an_old_escape_stays_an_escape
+  RUN   test_gameplay_consistency.test_a_truth_piece_counts_when_its_line_is_shown
+  PASS  test_gameplay_consistency.test_a_truth_piece_counts_when_its_line_is_shown
+  RUN   test_gameplay_consistency.test_dialogue_fits_with_largest_text_and_a_portrait
+  PASS  test_gameplay_consistency.test_dialogue_fits_with_largest_text_and_a_portrait
+  RUN   test_gameplay_consistency.test_the_slot_says_a_lead_is_open_before_she_commits
+  PASS  test_gameplay_consistency.test_the_slot_says_a_lead_is_open_before_she_commits
+  RUN   test_glitch.test_tap_still_interacts
+  PASS  test_glitch.test_tap_still_interacts
+  RUN   test_glitch.test_falsify_note_makes_the_owner_relax
+  PASS  test_glitch.test_falsify_note_makes_the_owner_relax
+  RUN   test_glitch.test_phase_through_a_thin_wall
+  PASS  test_glitch.test_phase_through_a_thin_wall
+  RUN   test_glitch.test_decoy_draws_the_cursor
+  PASS  test_glitch.test_decoy_draws_the_cursor
+  RUN   test_glitch.test_restore_brings_wren_back
+  PASS  test_glitch.test_restore_brings_wren_back
+  RUN   test_house.test_unlock_opens_arins_front_door
+  PASS  test_house.test_unlock_opens_arins_front_door
+  RUN   test_house.test_the_second_controller
+  PASS  test_house.test_the_second_controller
+  RUN   test_house.test_arin_catches_you_in_the_open
+  PASS  test_house.test_arin_catches_you_in_the_open
+  RUN   test_house.test_the_chime_leaves_time_to_reach_a_closet
+  PASS  test_house.test_the_chime_leaves_time_to_reach_a_closet
+  RUN   test_hud_layout.test_the_goal_sits_under_the_map_and_above_the_console
+  PASS  test_hud_layout.test_the_goal_sits_under_the_map_and_above_the_console
+  RUN   test_input_ownership.test_the_window_coming_back_does_not_bring_back_the_controller
+  PASS  test_input_ownership.test_the_window_coming_back_does_not_bring_back_the_controller
+  RUN   test_input_ownership.test_another_controller_arriving_does_not_stand_in_for_the_lost_one
+  PASS  test_input_ownership.test_another_controller_arriving_does_not_stand_in_for_the_lost_one
+  RUN   test_input_ownership.test_a_slow_press_still_presses
+  PASS  test_input_ownership.test_a_slow_press_still_presses
+  RUN   test_input_ownership.test_in_the_game_only_the_players_controller_pauses_it
+  PASS  test_input_ownership.test_in_the_game_only_the_players_controller_pauses_it
+  RUN   test_input_ownership.test_rumble_goes_to_the_players_controller_only
+  PASS  test_input_ownership.test_rumble_goes_to_the_players_controller_only
+  RUN   test_input_ownership.test_a_slow_click_on_the_save_point_still_presses
+  PASS  test_input_ownership.test_a_slow_click_on_the_save_point_still_presses
+  RUN   test_integration_followup.test_unchanged_occupancy_does_not_invalidate_paths
+  PASS  test_integration_followup.test_unchanged_occupancy_does_not_invalidate_paths
+  RUN   test_integration_followup.test_pending_refresh_can_release_its_area
+  PASS  test_integration_followup.test_pending_refresh_can_release_its_area
+  RUN   test_integration_followup.test_map_bin_is_east_and_labels_fit_large_text
+  PASS  test_integration_followup.test_map_bin_is_east_and_labels_fit_large_text
+  RUN   test_journal.test_signs_are_not_artefacts
+  PASS  test_journal.test_signs_are_not_artefacts
+  RUN   test_journal.test_the_journal_survives_a_reload_and_rejects_junk
+  PASS  test_journal.test_the_journal_survives_a_reload_and_rejects_junk
+  RUN   test_journal.test_a_long_entry_scrolls_with_keys_and_gamepad
+  PASS  test_journal.test_a_long_entry_scrolls_with_keys_and_gamepad
+  RUN   test_lighting.test_arins_cone_reads_the_same_in_lit_areas
+  PASS  test_lighting.test_arins_cone_reads_the_same_in_lit_areas
+  RUN   test_main_path.test_the_page_buys_the_pointer_even_if_she_walks_from_the_question
+  PASS  test_main_path.test_the_page_buys_the_pointer_even_if_she_walks_from_the_question
+  RUN   test_main_path.test_the_ladder_closes_the_alcove_until_she_leans_on_it
+  PASS  test_main_path.test_the_ladder_closes_the_alcove_until_she_leans_on_it
+  RUN   test_main_path.test_interrupted_introduction_cannot_lock_out_a_found_page
+  PASS  test_main_path.test_interrupted_introduction_cannot_lock_out_a_found_page
+  RUN   test_map_memory.test_closed_ways_say_why
+  PASS  test_map_memory.test_closed_ways_say_why
+  RUN   test_memory.test_uses_test_save_file
+  PASS  test_memory.test_uses_test_save_file
+  RUN   test_memory.test_death_records_area_position_and_purge
+  PASS  test_memory.test_death_records_area_position_and_purge
+  RUN   test_memory.test_bad_ending_teaches_owner_helpers_and_seam
+  PASS  test_memory.test_bad_ending_teaches_owner_helpers_and_seam
+  RUN   test_memory.test_win_does_not_purge
+  PASS  test_memory.test_win_does_not_purge
+  RUN   test_memory.test_fragments_survive_death_and_purge
+  PASS  test_memory.test_fragments_survive_death_and_purge
+  RUN   test_memory.test_purge_reaches_max
+  PASS  test_memory.test_purge_reaches_max
+  RUN   test_menus.test_quit_to_title_counts_against_you
+  PASS  test_menus.test_quit_to_title_counts_against_you
+  RUN   test_menus.test_title_shows_slot_two_after_a_win
+  PASS  test_menus.test_title_shows_slot_two_after_a_win
+  RUN   test_menus.test_back_from_a_page_returns_to_its_button
+  PASS  test_menus.test_back_from_a_page_returns_to_its_button
+  RUN   test_mira_corner.test_pinned_she_watches_from_the_window
+  PASS  test_mira_corner.test_pinned_she_watches_from_the_window
+  RUN   test_mira_corner.test_kept_by_the_owner_is_drawn
+  PASS  test_mira_corner.test_kept_by_the_owner_is_drawn
+  RUN   test_moment_safety.test_mira_s_scene_holds_the_owner
+  PASS  test_moment_safety.test_mira_s_scene_holds_the_owner
+  RUN   test_moment_safety.test_a_new_run_starts_with_clean_sound
+  PASS  test_moment_safety.test_a_new_run_starts_with_clean_sound
+  RUN   test_moment_safety.test_she_hurries_when_far_behind
+  PASS  test_moment_safety.test_she_hurries_when_far_behind
+  RUN   test_movement.test_a_pointer_target_is_reached_and_held
+  PASS  test_movement.test_a_pointer_target_is_reached_and_held
+  RUN   test_movement.test_a_lantern_tap_lights_once_on_arrival
+  PASS  test_movement.test_a_lantern_tap_lights_once_on_arrival
+  RUN   test_movement.test_keys_take_over_from_a_pointer_target
+  PASS  test_movement.test_keys_take_over_from_a_pointer_target
+  RUN   test_movement.test_corners_slide_the_same_whichever_way
+  PASS  test_movement.test_corners_slide_the_same_whichever_way
+  RUN   test_movement.test_the_game_too_animates_actual_motion
+  PASS  test_movement.test_the_game_too_animates_actual_motion
+  RUN   test_movement.test_the_stride_follows_distance
+  PASS  test_movement.test_the_stride_follows_distance
+  RUN   test_movement.test_a_light_stick_walks_slowly_in_the_festival_too
+  PASS  test_movement.test_a_light_stick_walks_slowly_in_the_festival_too
+  RUN   test_movement.test_a_sign_fades_when_the_prompt_takes_over
+  PASS  test_movement.test_a_sign_fades_when_the_prompt_takes_over
+  RUN   test_movement.test_a_planted_foot_stays_on_the_floor
+  PASS  test_movement.test_a_planted_foot_stays_on_the_floor
+  RUN   test_narration_probe.test_with_narration_off_nothing_asks_the_device
+  PASS  test_narration_probe.test_with_narration_off_nothing_asks_the_device
+  RUN   test_narration_probe.test_an_empty_answer_is_asked_again_but_not_every_frame
+  PASS  test_narration_probe.test_an_empty_answer_is_asked_again_but_not_every_frame
+  RUN   test_narrative_reliability.test_a_warning_is_readable_at_once_behind_slow_typing
+  PASS  test_narrative_reliability.test_a_warning_is_readable_at_once_behind_slow_typing
+  RUN   test_narrative_reliability.test_long_lines_get_the_time_they_need_on_slow
+  PASS  test_narrative_reliability.test_long_lines_get_the_time_they_need_on_slow
+  RUN   test_narrative_reliability.test_death_advice_waits_for_the_player
+  PASS  test_narrative_reliability.test_death_advice_waits_for_the_player
+  RUN   test_narrative_reliability.test_reading_a_conversation_holds_the_owner
+  PASS  test_narrative_reliability.test_reading_a_conversation_holds_the_owner
+  RUN   test_narrative_reliability.test_ordinary_dialogue_asks_for_a_voice_line
+  PASS  test_narrative_reliability.test_ordinary_dialogue_asks_for_a_voice_line
+  RUN   test_narrative_reliability.test_a_memory_is_kept_in_one_write
+  PASS  test_narrative_reliability.test_a_memory_is_kept_in_one_write
+  RUN   test_narrative_semantics.test_asking_what_he_would_say_twice_loses_nothing
+  PASS  test_narrative_semantics.test_asking_what_he_would_say_twice_loses_nothing
+  RUN   test_narrative_semantics.test_walking_away_keeps_the_request_and_repeats_the_unread_introduction
+  PASS  test_narrative_semantics.test_walking_away_keeps_the_request_and_repeats_the_unread_introduction
+  RUN   test_narrative_semantics.test_a_save_from_before_this_change_is_greeted_as_returning
+  PASS  test_narrative_semantics.test_a_save_from_before_this_change_is_greeted_as_returning
+  RUN   test_next_pass.test_the_title_and_pause_menu_show_it
+  PASS  test_next_pass.test_the_title_and_pause_menu_show_it
+  RUN   test_next_pass.test_no_previously_on_a_quick_return_or_a_first_run
+  PASS  test_next_pass.test_no_previously_on_a_quick_return_or_a_first_run
+  RUN   test_next_pass.test_the_save_keeps_when_it_was_written
+  PASS  test_next_pass.test_the_save_keeps_when_it_was_written
+  RUN   test_next_pass.test_gentle_pace_slows_the_threats
+  PASS  test_next_pass.test_gentle_pace_slows_the_threats
+  RUN   test_next_pass.test_the_report_has_what_the_author_needs
+  PASS  test_next_pass.test_the_report_has_what_the_author_needs
+  RUN   test_onboarding.test_tips_off_means_no_tips
+  PASS  test_onboarding.test_tips_off_means_no_tips
+  RUN   test_onboarding.test_hiding_shows_a_status_line
+  PASS  test_onboarding.test_hiding_shows_a_status_line
+  RUN   test_onboarding.test_pause_menu_shows_the_goal
+  PASS  test_onboarding.test_pause_menu_shows_the_goal
+  RUN   test_onboarding.test_glitch_is_taught_after_awareness
+  PASS  test_onboarding.test_glitch_is_taught_after_awareness
+  RUN   test_onboarding.test_death_card_says_what_carries_over
+  PASS  test_onboarding.test_death_card_says_what_carries_over
+  RUN   test_opening.test_holding_skip_skips_into_the_run
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+  PASS  test_opening.test_holding_skip_skips_into_the_run
+  RUN   test_opening.test_it_can_be_replayed_from_the_title_and_comes_back
+  PASS  test_opening.test_it_can_be_replayed_from_the_title_and_comes_back
+  RUN   test_opening.test_a_press_held_over_from_the_title_does_not_skip
+  PASS  test_opening.test_a_press_held_over_from_the_title_does_not_skip
+  RUN   test_opening.test_the_skip_key_is_let_go_before_the_room_takes_input
+  PASS  test_opening.test_the_skip_key_is_let_go_before_the_room_takes_input
+  RUN   test_opening.test_the_impossible_event_happens_on_screen
+  PASS  test_opening.test_the_impossible_event_happens_on_screen
+  RUN   test_opening.test_the_well_clicks_with_her_gesture
+  PASS  test_opening.test_the_well_clicks_with_her_gesture
+  RUN   test_opening.test_taps_on_the_picture_play_it_too
+  PASS  test_opening.test_taps_on_the_picture_play_it_too
+  RUN   test_opening.test_waiting_shows_what_to_do_then_the_hands_do_it
+  PASS  test_opening.test_waiting_shows_what_to_do_then_the_hands_do_it
+  RUN   test_opening.test_who_holds_what_reads_before_any_hint
+  PASS  test_opening.test_who_holds_what_reads_before_any_hint
+  RUN   test_opening.test_the_save_point_catches_her_on_the_way_past
+  PASS  test_opening.test_the_save_point_catches_her_on_the_way_past
+  RUN   test_opening_slice.test_companion_faces_travel_then_the_speaker
+  PASS  test_opening_slice.test_companion_faces_travel_then_the_speaker
+  RUN   test_opening_slice.test_a_genuinely_fresh_title_reaches_a_clean_room
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+  PASS  test_opening_slice.test_a_genuinely_fresh_title_reaches_a_clean_room
+  RUN   test_opening_slice.test_charge_feedback_fits_large_text_at_the_screen_edge
+  PASS  test_opening_slice.test_charge_feedback_fits_large_text_at_the_screen_edge
+  RUN   test_out_ending.test_a_message_clears_it_and_an_overwrite_adds_to_it
+  PASS  test_out_ending.test_a_message_clears_it_and_an_overwrite_adds_to_it
+  RUN   test_out_ending.test_slot_two_does_not_offer_the_console_to_an_ordinary_rue
+  PASS  test_out_ending.test_slot_two_does_not_offer_the_console_to_an_ordinary_rue
+  RUN   test_out_ending.test_slot_two_offers_the_console_to_a_rue_made_of_others
+  PASS  test_out_ending.test_slot_two_offers_the_console_to_a_rue_made_of_others
+  RUN   test_out_ending.test_delete_on_her_tile_kills_a_rue_wearing_nothing
+  PASS  test_out_ending.test_delete_on_her_tile_kills_a_rue_wearing_nothing
+  RUN   test_out_ending.test_a_pause_holds_the_frame
+  PASS  test_out_ending.test_a_pause_holds_the_frame
+  RUN   test_out_ending.test_the_link_lets_her_turn_back
+  PASS  test_out_ending.test_the_link_lets_her_turn_back
+  RUN   test_out_ending.test_every_ending_is_complete_including_the_seventh
+  PASS  test_out_ending.test_every_ending_is_complete_including_the_seventh
+  RUN   test_own_colour.test_nobody_else_has_her_colour
+  PASS  test_own_colour.test_nobody_else_has_her_colour
+  RUN   test_own_colour.test_before_it_she_does_not
+  PASS  test_own_colour.test_before_it_she_does_not
+  RUN   test_owner_adapts.test_the_glitch_she_leaned_on_is_patched_next_session
+  PASS  test_owner_adapts.test_the_glitch_she_leaned_on_is_patched_next_session
+  RUN   test_owner_adapts.test_the_patch_survives_a_save_and_load
+  PASS  test_owner_adapts.test_the_patch_survives_a_save_and_load
+  RUN   test_owner_adapts.test_a_different_glitch_straight_after_chains_at_half_price
+  PASS  test_owner_adapts.test_a_different_glitch_straight_after_chains_at_half_price
+  RUN   test_owner_fixes.test_but_not_while_you_hide
+  PASS  test_owner_fixes.test_but_not_while_you_hide
+  RUN   test_owner_fixes.test_closets_count_as_hiding
+  PASS  test_owner_fixes.test_closets_count_as_hiding
+  RUN   test_owner_fixes.test_pause_carries_through_a_doorway
+  PASS  test_owner_fixes.test_pause_carries_through_a_doorway
+  RUN   test_owner_moves.test_three_glitches_make_the_owner_reload
+  PASS  test_owner_moves.test_three_glitches_make_the_owner_reload
+  RUN   test_owner_moves.test_a_glitch_interrupts_the_save
+  PASS  test_owner_moves.test_a_glitch_interrupts_the_save
+  RUN   test_owner_moves.test_cursor_drags_the_crates_across_the_road
+  PASS  test_owner_moves.test_cursor_drags_the_crates_across_the_road
+  RUN   test_owner_moves.test_debug_tools
+  PASS  test_owner_moves.test_debug_tools
+  RUN   test_pad_remapping.test_interact_moves_to_x
+  PASS  test_pad_remapping.test_interact_moves_to_x
+  RUN   test_pad_remapping.test_start_always_pauses
+  PASS  test_pad_remapping.test_start_always_pauses
+  RUN   test_pad_remapping.test_goal_rebinds_and_the_prompt_follows
+  PASS  test_pad_remapping.test_goal_rebinds_and_the_prompt_follows
+  RUN   test_pass7.test_a_save_over_waits_while_you_are_hidden
+  PASS  test_pass7.test_a_save_over_waits_while_you_are_hidden
+  RUN   test_pass7.test_the_static_does_not_start_under_your_feet
+  PASS  test_pass7.test_the_static_does_not_start_under_your_feet
+  RUN   test_pass7.test_the_apology_changes_once_rue_knows_she_is_not_the_girl
+  PASS  test_pass7.test_the_apology_changes_once_rue_knows_she_is_not_the_girl
+  RUN   test_pass8.test_a_new_glitch_card_holds_the_owner_in_the_square
+  PASS  test_pass8.test_a_new_glitch_card_holds_the_owner_in_the_square
+  RUN   test_pass8.test_closing_a_card_never_lands_a_banked_click
+  PASS  test_pass8.test_closing_a_card_never_lands_a_banked_click
+  RUN   test_pass8.test_dragged_crates_move_the_blocked_cells_with_them
+  PASS  test_pass8.test_dragged_crates_move_the_blocked_cells_with_them
+  RUN   test_pass8.test_a_watch_over_an_unreachable_point_ends_when_a_way_opens
+  PASS  test_pass8.test_a_watch_over_an_unreachable_point_ends_when_a_way_opens
+  RUN   test_pass8.test_recovery_in_an_inside_corner_never_deepens
+  PASS  test_pass8.test_recovery_in_an_inside_corner_never_deepens
+  RUN   test_pass8.test_slot_two_written_before_the_hand_arrives_is_a_clean_win
+  PASS  test_pass8.test_slot_two_written_before_the_hand_arrives_is_a_clean_win
+  RUN   test_pass8.test_back_from_an_edge_death_the_way_out_is_already_open
+  PASS  test_pass8.test_back_from_an_edge_death_the_way_out_is_already_open
+  RUN   test_pass8.test_the_title_menu_fits_with_large_text_and_every_button
+  PASS  test_pass8.test_the_title_menu_fits_with_large_text_and_every_button
+  RUN   test_performance.test_worst_case_frame_stays_in_budget
+  PASS  test_performance.test_worst_case_frame_stays_in_budget
+  RUN   test_performance.test_theme_builds_in_slices_identically
+  PASS  test_performance.test_theme_builds_in_slices_identically
+  RUN   test_performance.test_building_waits_while_you_are_chased
+  PASS  test_performance.test_building_waits_while_you_are_chased
+  RUN   test_phase2.test_death_cards_are_specific
+  PASS  test_phase2.test_death_cards_are_specific
+  RUN   test_phase2.test_a_glitch_leaves_a_scar_and_shakes_the_world
+  PASS  test_phase2.test_a_glitch_leaves_a_scar_and_shakes_the_world
+  RUN   test_phase2.test_the_first_glitch_teaches_its_price
+  PASS  test_phase2.test_the_first_glitch_teaches_its_price
+  RUN   test_phase2.test_the_records_are_read_by_the_owner
+  PASS  test_phase2.test_the_records_are_read_by_the_owner
+  RUN   test_pip.test_he_hides_behind_her_when_arin_is_close
+  PASS  test_pip.test_he_hides_behind_her_when_arin_is_close
+  RUN   test_player_feel.test_checkpoint_return_names_the_place_and_retained_progress
+  PASS  test_player_feel.test_checkpoint_return_names_the_place_and_retained_progress
+  RUN   test_playtest_log.test_off_unless_asked_for
+  PASS  test_playtest_log.test_off_unless_asked_for
+  RUN   test_playtest_log.test_records_the_watch_list
+PLAYTEST 00:00  session 2 started  ·  purge 0/6, last exit: none, owner pace: normal, build dev
+PLAYTEST 00:00  entered square  ·  first time
+PLAYTEST 00:00  FIRST TIME OUT OF ARIN'S ROOM  ·  into square
+PLAYTEST 00:00  lifted the lane gate
+PLAYTEST 00:00  hidden from arin behind wren
+PLAYTEST 00:00  journal opened
+PLAYTEST 00:00  DIED  ·  cursor (selected) in square at (134, 246), awareness 0, warning on screen: "it's coming"
+  PASS  test_playtest_log.test_records_the_watch_list
+  RUN   test_polish.test_how_to_play_from_the_title
+  PASS  test_polish.test_how_to_play_from_the_title
+  RUN   test_polish.test_rumble_on_a_gamepad
+  PASS  test_polish.test_rumble_on_a_gamepad
+  RUN   test_presentation.test_nearby_targets_remain_stable_and_release_out_of_range
+  PASS  test_presentation.test_nearby_targets_remain_stable_and_release_out_of_range
+  RUN   test_presentation.test_narration_is_optional_and_persists
+  PASS  test_presentation.test_narration_is_optional_and_persists
+  RUN   test_presentation.test_dialogue_sends_the_correct_speaker_and_cancels_on_close
+  PASS  test_presentation.test_dialogue_sends_the_correct_speaker_and_cancels_on_close
+  RUN   test_presentation_revision.test_visible_portrait_advances_its_animation_clock
+  PASS  test_presentation_revision.test_visible_portrait_advances_its_animation_clock
+  RUN   test_prologue.test_the_whole_festival_plays_in_order
+  PASS  test_prologue.test_the_whole_festival_plays_in_order
+  RUN   test_prologue.test_the_gate_opens_only_while_arin_holds_the_plate
+  PASS  test_prologue.test_the_gate_opens_only_while_arin_holds_the_plate
+  RUN   test_prologue.test_the_maypole_needs_both_of_them
+  PASS  test_prologue.test_the_maypole_needs_both_of_them
+  RUN   test_prologue.test_the_fifth_needs_both_and_his_half_stops
+  PASS  test_prologue.test_the_fifth_needs_both_and_his_half_stops
+  RUN   test_prologue.test_alone_it_needs_two_then_with_nobody_holding_her_she_lights_it
+  PASS  test_prologue.test_alone_it_needs_two_then_with_nobody_holding_her_she_lights_it
+  RUN   test_prologue.test_doing_nothing_still_moves_on
+  PASS  test_prologue.test_doing_nothing_still_moves_on
+  RUN   test_prologue.test_a_first_run_records_the_festival_and_the_room_skips_the_boot
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+  PASS  test_prologue.test_a_first_run_records_the_festival_and_the_room_skips_the_boot
+  RUN   test_prologue.test_profiles_that_already_started_dont_get_it
+  PASS  test_prologue.test_profiles_that_already_started_dont_get_it
+  RUN   test_prologue.test_looking_away_holds_it
+  PASS  test_prologue.test_looking_away_holds_it
+  RUN   test_prologue.test_every_step_says_what_to_do_without_sound
+  PASS  test_prologue.test_every_step_says_what_to_do_without_sound
+  RUN   test_prologue_story.test_reading_holds_the_scene_and_never_arms_a_session
+  PASS  test_prologue_story.test_reading_holds_the_scene_and_never_arms_a_session
+  RUN   test_prologue_story.test_skipping_a_story_cancels_it_without_claiming_it_read
+  PASS  test_prologue_story.test_skipping_a_story_cancels_it_without_claiming_it_read
+  RUN   test_prologue_story.test_completed_speech_is_available_in_the_archive_and_save
+  PASS  test_prologue_story.test_completed_speech_is_available_in_the_archive_and_save
+  RUN   test_prologue_story.test_focus_loss_stops_automatic_reading_allowance
+  PASS  test_prologue_story.test_focus_loss_stops_automatic_reading_allowance
+  RUN   test_prologue_story.test_reduce_flashing_is_independent_of_reduce_motion
+  PASS  test_prologue_story.test_reduce_flashing_is_independent_of_reduce_motion
+  RUN   test_prompt_assets.test_actual_hud_uses_registered_approved_art_and_preserves_palette_fallback
+  PASS  test_prompt_assets.test_actual_hud_uses_registered_approved_art_and_preserves_palette_fallback
+  RUN   test_prompt_assets.test_invalid_art_never_replaces_a_valid_procedural_character
+  PASS  test_prompt_assets.test_invalid_art_never_replaces_a_valid_procedural_character
+  RUN   test_prompt_captions.test_large_voiced_caption_pages_stay_inside_the_safe_canvas
+  PASS  test_prompt_captions.test_large_voiced_caption_pages_stay_inside_the_safe_canvas
+  RUN   test_prompt_captions.test_system_speech_rate_is_bounded_persisted_and_separate_from_captions
+  PASS  test_prompt_captions.test_system_speech_rate_is_bounded_persisted_and_separate_from_captions
+  RUN   test_prompt_speaking.test_written_tobben_and_silent_arin_do_not_mouth_typing
+  PASS  test_prompt_speaking.test_written_tobben_and_silent_arin_do_not_mouth_typing
+  RUN   test_prompt_speaking.test_speaking_escort_does_not_restart_turn_squash_every_frame
+  PASS  test_prompt_speaking.test_speaking_escort_does_not_restart_turn_squash_every_frame
+  RUN   test_purge.test_purged_by_quitting_alone_mentions_no_marks
+  PASS  test_purge.test_purged_by_quitting_alone_mentions_no_marks
+  RUN   test_purge.test_restoring_needs_a_second_yes
+  PASS  test_purge.test_restoring_needs_a_second_yes
+  RUN   test_quests.test_every_first_hour_map_has_a_mission_with_a_reason
+  PASS  test_quests.test_every_first_hour_map_has_a_mission_with_a_reason
+  RUN   test_quests.test_missions_follow_the_story
+  PASS  test_quests.test_missions_follow_the_story
+  RUN   test_quests.test_an_old_save_opens_on_the_mission_it_has_reached
+  PASS  test_quests.test_an_old_save_opens_on_the_mission_it_has_reached
+  RUN   test_quests.test_mira_remembers_the_festival_once
+  PASS  test_quests.test_mira_remembers_the_festival_once
+  RUN   test_quests.test_wren_and_tobben_remember_it_too
+  PASS  test_quests.test_wren_and_tobben_remember_it_too
+  RUN   test_quests.test_the_message_ending_remembers_the_festival
+  PASS  test_quests.test_the_message_ending_remembers_the_festival
+  RUN   test_quests.test_no_mission_asks_who_lit_the_lantern_she_lit
+  PASS  test_quests.test_no_mission_asks_who_lit_the_lantern_she_lit
+  RUN   test_readability.test_the_square_names_the_well_and_wren
+  PASS  test_readability.test_the_square_names_the_well_and_wren
+  RUN   test_readability.test_nothing_named_shows_no_name_line
+  PASS  test_readability.test_nothing_named_shows_no_name_line
+  RUN   test_records.test_deaths_remember_why
+  PASS  test_records.test_deaths_remember_why
+  RUN   test_records.test_mira_remembers_the_message
+  PASS  test_records.test_mira_remembers_the_message
+  RUN   test_records.test_nothing_to_remember_on_a_first_run
+  PASS  test_records.test_nothing_to_remember_on_a_first_run
+  RUN   test_regressions.test_closing_a_dialogue_with_e_does_not_reopen_it
+  PASS  test_regressions.test_closing_a_dialogue_with_e_does_not_reopen_it
+  RUN   test_regressions.test_a_lie_wears_off
+  PASS  test_regressions.test_a_lie_wears_off
+  RUN   test_regressions.test_one_reload_at_a_time
+  PASS  test_regressions.test_one_reload_at_a_time
+  RUN   test_regressions.test_a_frozen_arin_sees_nothing
+  PASS  test_regressions.test_a_frozen_arin_sees_nothing
+  RUN   test_regressions.test_restored_mira_brings_the_village_sound_back
+  PASS  test_regressions.test_restored_mira_brings_the_village_sound_back
+  RUN   test_regressions.test_closing_a_dialogue_with_the_phone_e_button_does_not_reopen_it
+  PASS  test_regressions.test_closing_a_dialogue_with_the_phone_e_button_does_not_reopen_it
+  RUN   test_regressions.test_pip_does_not_steal_the_focus
+  PASS  test_regressions.test_pip_does_not_steal_the_focus
+  RUN   test_relationships.test_an_interrupted_mira_conversation_is_said_again
+  PASS  test_relationships.test_an_interrupted_mira_conversation_is_said_again
+  RUN   test_relationships.test_a_consequence_waits_for_the_next_meeting
+  PASS  test_relationships.test_a_consequence_waits_for_the_next_meeting
+  RUN   test_relationships.test_reset_mira_knows_nothing_of_you
+  PASS  test_relationships.test_reset_mira_knows_nothing_of_you
+  RUN   test_relationships.test_every_written_event_has_a_journal_label
+  PASS  test_relationships.test_every_written_event_has_a_journal_label
+  RUN   test_relationships.test_mira_on_the_walk_and_after_it
+  PASS  test_relationships.test_mira_on_the_walk_and_after_it
+  RUN   test_relationships.test_version_2_events_migrate_in_order
+  PASS  test_relationships.test_version_2_events_migrate_in_order
+  RUN   test_remapping.test_rebinding_interact_moves_the_key_and_the_prompt
+  PASS  test_remapping.test_rebinding_interact_moves_the_key_and_the_prompt
+  RUN   test_remapping.test_movement_keys_and_arrows
+  PASS  test_remapping.test_movement_keys_and_arrows
+  RUN   test_remapping.test_kept_across_launches_and_reset
+  PASS  test_remapping.test_kept_across_launches_and_reset
+  RUN   test_remapping.test_goal_rebinds_keeps_tab_and_updates_the_hud
+  PASS  test_remapping.test_goal_rebinds_keeps_tab_and_updates_the_hud
+  RUN   test_review_fixes.test_a_question_holds_the_owner_past_the_end_of_pause
+  PASS  test_review_fixes.test_a_question_holds_the_owner_past_the_end_of_pause
+  RUN   test_review_fixes.test_the_refusal_is_selected_first
+  PASS  test_review_fixes.test_the_refusal_is_selected_first
+  RUN   test_review_fixes.test_the_archivist_says_it_once
+  PASS  test_review_fixes.test_the_archivist_says_it_once
+  RUN   test_review_fixes.test_the_body_stays_where_she_left_it
+  PASS  test_review_fixes.test_the_body_stays_where_she_left_it
+  RUN   test_review_fixes.test_frayed_tobben_is_not_voiced
+  PASS  test_review_fixes.test_frayed_tobben_is_not_voiced
+  RUN   test_review_fixes.test_no_body_reads_back_as_session_zero
+  PASS  test_review_fixes.test_no_body_reads_back_as_session_zero
+  RUN   test_review_oct22.test_a_look_turned_aside_by_wren_is_remembered
+  PASS  test_review_oct22.test_a_look_turned_aside_by_wren_is_remembered
+  RUN   test_review_oct22.test_the_lamp_turns_to_the_gate_when_it_opens_not_later
+  PASS  test_review_oct22.test_the_lamp_turns_to_the_gate_when_it_opens_not_later
+  RUN   test_review_oct22.test_the_bins_glow_is_exactly_its_shelter
+  PASS  test_review_oct22.test_the_bins_glow_is_exactly_its_shelter
+  RUN   test_review_oct22.test_the_chime_shows_at_once_even_behind_a_busy_console
+  PASS  test_review_oct22.test_the_chime_shows_at_once_even_behind_a_busy_console
+  RUN   test_review_oct22.test_a_scene_over_a_later_page_comes_back_to_that_page_once
+  PASS  test_review_oct22.test_a_scene_over_a_later_page_comes_back_to_that_page_once
+  RUN   test_review_oct22.test_the_goal_on_screen_is_one_actionable_thought
+  PASS  test_review_oct22.test_the_goal_on_screen_is_one_actionable_thought
+  RUN   test_review_oct22.test_leaving_the_house_takes_its_chime_alert_with_it
+  PASS  test_review_oct22.test_leaving_the_house_takes_its_chime_alert_with_it
+  RUN   test_review_oct22.test_the_cursor_wanders_from_its_own_generator
+  PASS  test_review_oct22.test_the_cursor_wanders_from_its_own_generator
+  RUN   test_revision_oct21.test_reading_holds_the_pending_arin_spawn_and_grace
+  PASS  test_revision_oct21.test_reading_holds_the_pending_arin_spawn_and_grace
+  RUN   test_revision_oct21.test_completed_slot_clears_the_previous_objective
+  PASS  test_revision_oct21.test_completed_slot_clears_the_previous_objective
+  RUN   test_save_contract.test_danger_right_after_calm_is_never_resumed_as_calm
+  PASS  test_save_contract.test_danger_right_after_calm_is_never_resumed_as_calm
+  RUN   test_save_failure.test_unwritable_destination_is_a_failure
+WARNING: 2026-11-12T14:06:30  SafeFile: couldn't create the save file (open user://no_such_dir/deeper/save.json.tmp: File not found)
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+  PASS  test_save_failure.test_unwritable_destination_is_a_failure
+  RUN   test_save_failure.test_the_pause_menu_stays_and_offers_retry
+WARNING: 2026-11-12T14:06:31  SafeFile: couldn't put the new save in place (rename user://test_owner_memory.json.tmp)
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+  PASS  test_save_failure.test_the_pause_menu_stays_and_offers_retry
+  RUN   test_save_failure.test_a_crash_between_steps_never_loses_the_save
+ERROR: Parse JSON failed. Error at line 0: Unterminated String
+   at: parse_string (core/io/json.cpp:576)
+  PASS  test_save_failure.test_a_crash_between_steps_never_loses_the_save
+  RUN   test_save_safety.test_a_half_written_save_recovers_from_the_backup
+ERROR: Parse JSON failed. Error at line 2: Unterminated String
+   at: parse_string (core/io/json.cpp:576)
+WARNING: SafeFile: user://test_owner_memory.json was unreadable, recovered from user://test_owner_memory.json.bak
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+  PASS  test_save_safety.test_a_half_written_save_recovers_from_the_backup
+  RUN   test_save_safety.test_wrong_types_fall_back_instead_of_stopping_the_load
+  PASS  test_save_safety.test_wrong_types_fall_back_instead_of_stopping_the_load
+  RUN   test_save_safety.test_reset_removes_the_backup
+ERROR: Parse JSON failed. Error at line 0: Expected 'true','false' or 'null', got 'garbage'.
+   at: parse_string (core/io/json.cpp:576)
+WARNING: SafeFile: user://test_owner_memory.json and its backups are unreadable, starting fresh (kept as user://test_owner_memory.json.corrupt)
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+  PASS  test_save_safety.test_reset_removes_the_backup
+  RUN   test_save_states.test_each_year_blocks_something_different
+  PASS  test_save_states.test_each_year_blocks_something_different
+  RUN   test_save_states.test_the_route_is_two_loads_and_cannot_be_walked_straight
+  PASS  test_save_states.test_the_route_is_two_loads_and_cannot_be_walked_straight
+  RUN   test_save_states.test_the_newest_save_reloads_itself_with_a_warning
+  PASS  test_save_states.test_the_newest_save_reloads_itself_with_a_warning
+  RUN   test_save_states.test_the_clock_waits_while_she_reads
+  PASS  test_save_states.test_the_clock_waits_while_she_reads
+  RUN   test_screenshots.test_the_hatch_opens_with_the_pointer
+  PASS  test_screenshots.test_the_hatch_opens_with_the_pointer
+  RUN   test_screenshots.test_the_viewer_warns_and_only_the_wall_s_place_kills
+  PASS  test_screenshots.test_the_viewer_warns_and_only_the_wall_s_place_kills
+  RUN   test_screenshots.test_phase_goes_through_a_standing_wall
+  PASS  test_screenshots.test_phase_goes_through_a_standing_wall
+  RUN   test_session_readability.test_history_is_bounded_and_resets_with_session
+  PASS  test_session_readability.test_history_is_bounded_and_resets_with_session
+  RUN   test_session_readability.test_repeat_materialization_finishes_before_control_returns
+  PASS  test_session_readability.test_repeat_materialization_finishes_before_control_returns
+  RUN   test_shedding.test_not_offered_without_the_truth
+  PASS  test_shedding.test_not_offered_without_the_truth
+  RUN   test_shedding.test_the_cost_is_shown_and_can_be_refused
+  PASS  test_shedding.test_the_cost_is_shown_and_can_be_refused
+  RUN   test_shedding.test_twice_a_run_at_most
+  PASS  test_shedding.test_twice_a_run_at_most
+  RUN   test_shedding.test_the_bin_gives_it_back
+  PASS  test_shedding.test_the_bin_gives_it_back
+  RUN   test_shedding.test_tobben_writes_instead
+  PASS  test_shedding.test_tobben_writes_instead
+  RUN   test_shedding.test_the_message_ending_gives_the_pieces_back
+  PASS  test_shedding.test_the_message_ending_gives_the_pieces_back
+  RUN   test_shedding.test_no_guard_two_runs_later
+  PASS  test_shedding.test_no_guard_two_runs_later
+  RUN   test_side_stories.test_mira_asks_to_see_the_square
+  PASS  test_side_stories.test_mira_asks_to_see_the_square
+  RUN   test_side_stories.test_the_owner_resets_mira_if_you_let_it
+  PASS  test_side_stories.test_the_owner_resets_mira_if_you_let_it
+  RUN   test_side_stories.test_dying_with_mira_out_loses_her_note
+  PASS  test_side_stories.test_dying_with_mira_out_loses_her_note
+  RUN   test_side_stories.test_pip_knows_you_as_well_as_you_do
+  PASS  test_side_stories.test_pip_knows_you_as_well_as_you_do
+  RUN   test_sound_check.test_it_plays_each_kind_of_sound
+  PASS  test_sound_check.test_it_plays_each_kind_of_sound
+  RUN   test_sound_check.test_restoring_defaults_touches_only_sound
+  PASS  test_sound_check.test_restoring_defaults_touches_only_sound
+  RUN   test_sound_check.test_narration_looks_for_voices_again
+  PASS  test_sound_check.test_narration_looks_for_voices_again
+  RUN   test_sound_check.test_narration_falls_back_and_ducks
+  PASS  test_sound_check.test_narration_falls_back_and_ducks
+  RUN   test_story.test_fragment_plays_flashback_and_is_kept
+  PASS  test_story.test_fragment_plays_flashback_and_is_kept
+  RUN   test_story.test_full_memory_changes_the_ending
+  PASS  test_story.test_full_memory_changes_the_ending
+  RUN   test_story_deep.test_the_owner_leaves_a_note_each_run
+  PASS  test_story_deep.test_the_owner_leaves_a_note_each_run
+  RUN   test_story_deep.test_the_archive_keeps_the_notes
+  PASS  test_story_deep.test_the_archive_keeps_the_notes
+  RUN   test_story_deep.test_the_false_memory
+  PASS  test_story_deep.test_the_false_memory
+  RUN   test_story_leaks.test_rue_never_speaks_as_the_girl_before_the_file
+  PASS  test_story_leaks.test_rue_never_speaks_as_the_girl_before_the_file
+  RUN   test_story_leaks.test_the_frame_shows_with_speaker_labels_off
+  PASS  test_story_leaks.test_the_frame_shows_with_speaker_labels_off
+  RUN   test_story_pacing.test_reading_allowance_follows_length_and_punctuation
+  PASS  test_story_pacing.test_reading_allowance_follows_length_and_punctuation
+  RUN   test_story_pacing.test_manual_first_press_reveals_second_advances
+  PASS  test_story_pacing.test_manual_first_press_reveals_second_advances
+  RUN   test_story_pacing.test_auto_waits_for_the_voice_then_the_delay
+  PASS  test_story_pacing.test_auto_waits_for_the_voice_then_the_delay
+  RUN   test_story_pacing.test_pausing_freezes_reading_time_and_voice
+  PASS  test_story_pacing.test_pausing_freezes_reading_time_and_voice
+  RUN   test_story_pacing.test_leaving_the_scene_stops_its_voice
+  PASS  test_story_pacing.test_leaving_the_scene_stops_its_voice
+  RUN   test_story_pacing.test_history_keeps_every_route_with_speakers
+  PASS  test_story_pacing.test_history_keeps_every_route_with_speakers
+  RUN   test_story_pacing.test_quitting_mid_memory_keeps_the_story_coherent
+  PASS  test_story_pacing.test_quitting_mid_memory_keeps_the_story_coherent
+  RUN   test_story_pacing.test_a_tap_never_skips
+  PASS  test_story_pacing.test_a_tap_never_skips
+  RUN   test_story_pacing.test_subtitle_settings_apply_and_persist
+  PASS  test_story_pacing.test_subtitle_settings_apply_and_persist
+  RUN   test_story_pacing.test_the_goal_shows_when_it_changes
+  PASS  test_story_pacing.test_the_goal_shows_when_it_changes
+  RUN   test_story_pacing.test_a_big_jump_still_says_a_warning
+  PASS  test_story_pacing.test_a_big_jump_still_says_a_warning
+  RUN   test_suspend.test_save_and_exit_resumes_once_and_counts_nothing
+  PASS  test_suspend.test_save_and_exit_resumes_once_and_counts_nothing
+  RUN   test_suspend.test_never_at_the_edge
+  PASS  test_suspend.test_never_at_the_edge
+  RUN   test_suspend.test_an_outdated_or_stale_record_starts_in_the_room
+  PASS  test_suspend.test_an_outdated_or_stale_record_starts_in_the_room
+  RUN   test_suspend.test_never_resumes_inside_something
+  PASS  test_suspend.test_never_resumes_inside_something
+  RUN   test_suspend.test_a_crash_at_a_calm_moment_resumes_for_free
+  PASS  test_suspend.test_a_crash_at_a_calm_moment_resumes_for_free
+  RUN   test_suspend.test_closing_the_window_is_free_only_when_calm
+  PASS  test_suspend.test_closing_the_window_is_free_only_when_calm
+  RUN   test_threat_fairness.test_the_cone_stops_where_the_look_stops
+  PASS  test_threat_fairness.test_the_cone_stops_where_the_look_stops
+  RUN   test_threat_navigation.test_an_unreachable_decoy_is_given_up_and_the_round_resumes
+  PASS  test_threat_navigation.test_an_unreachable_decoy_is_given_up_and_the_round_resumes
+  RUN   test_threat_navigation.test_a_route_with_nowhere_valid_is_dropped_and_arin_still_watches
+  PASS  test_threat_navigation.test_a_route_with_nowhere_valid_is_dropped_and_arin_still_watches
+  RUN   test_threat_navigation.test_stuck_fast_it_holds_still_rather_than_walk_through
+  PASS  test_threat_navigation.test_stuck_fast_it_holds_still_rather_than_walk_through
+  RUN   test_threat_navigation.test_every_edge_guard_route_is_walkable_and_walked
+  PASS  test_threat_navigation.test_every_edge_guard_route_is_walkable_and_walked
+  RUN   test_timed_glitch.test_reduced_flashing_and_zero_intensity_still_hold
+  PASS  test_timed_glitch.test_reduced_flashing_and_zero_intensity_still_hold
+  RUN   test_tobben.test_rue_can_catch_him_on_the_way
+  PASS  test_tobben.test_rue_can_catch_him_on_the_way
+  RUN   test_touch.test_dragging_moves_rue
+  PASS  test_touch.test_dragging_moves_rue
+  RUN   test_touch.test_e_button_talks
+  PASS  test_touch.test_e_button_talks
+  RUN   test_touch.test_focus_loss_releases_virtual_stick_and_buttons
+  PASS  test_touch.test_focus_loss_releases_virtual_stick_and_buttons
+  RUN   test_touch.test_rotating_to_portrait_cancels_and_blocks_virtual_movement
+  PASS  test_touch.test_rotating_to_portrait_cancels_and_blocks_virtual_movement
+  RUN   test_touch_fixes.test_a_key_hides_the_touch_controls
+  PASS  test_touch_fixes.test_a_key_hides_the_touch_controls
+  RUN   test_touch_reliability.test_standard_e_tap_baseline
+  PASS  test_touch_reliability.test_standard_e_tap_baseline
+  RUN   test_touch_reliability.test_two_fingers_on_e_releasing_one_keeps_other_hold
+  PASS  test_touch_reliability.test_two_fingers_on_e_releasing_one_keeps_other_hold
+  RUN   test_touch_reliability.test_cold_open_has_touch_skip_control
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+  PASS  test_touch_reliability.test_cold_open_has_touch_skip_control
+  RUN   test_touch_reliability.test_card_touch_reveals_then_separately_advances_without_mouse
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+  PASS  test_touch_reliability.test_card_touch_reveals_then_separately_advances_without_mouse
+  RUN   test_touch_reliability.test_festival_story_touch_continue_and_final_skip_without_mouse
+  FAIL  test_touch_reliability.test_festival_story_touch_continue_and_final_skip_without_mouse
+        - touch advances one story page (expected 1, got 0)
+  RUN   test_touch_reliability.test_held_dialogue_close_never_reopens_the_world
+  PASS  test_touch_reliability.test_held_dialogue_close_never_reopens_the_world
+  RUN   test_touch_reliability.test_virtual_cinematic_tap_advances_one_page_without_auto_repetition
+  PASS  test_touch_reliability.test_virtual_cinematic_tap_advances_one_page_without_auto_repetition
+  RUN   test_touch_reliability.test_dragging_off_e_cancels_without_reactivating_on_return
+WARNING: An input event object is being parsed more than once in the same frame, which is unsafe.
+If you are generating events in a script, you have to instantiate a new event instead of sending the same one more than once, unless the original one was sent on an earlier frame.
+You can call duplicate() on the event to get a new instance with identical values.
+     at: parse_input_event (core/input/input.cpp:1015)
+  PASS  test_touch_reliability.test_dragging_off_e_cancels_without_reactivating_on_return
+  RUN   test_travel.test_people_notice_her_arrive
+  PASS  test_travel.test_people_notice_her_arrive
+  RUN   test_ui_oct24.test_a_tip_never_covers_the_glitch_prompt
+  PASS  test_ui_oct24.test_a_tip_never_covers_the_glitch_prompt
+  RUN   test_verification_probes.test_the_death_card_ignores_presses_while_paused
+  PASS  test_verification_probes.test_the_death_card_ignores_presses_while_paused
+  RUN   test_verification_probes.test_a_scene_holds_the_owner_like_a_conversation
+  PASS  test_verification_probes.test_a_scene_holds_the_owner_like_a_conversation
+  RUN   test_vertical_slice.test_a_crash_during_the_boot_text_costs_nothing
+  PASS  test_vertical_slice.test_a_crash_during_the_boot_text_costs_nothing
+  RUN   test_vertical_slice.test_a_controller_dropping_out_holds_the_game
+  PASS  test_vertical_slice.test_a_controller_dropping_out_holds_the_game
+  RUN   test_vertical_slice.test_the_square_camera_follows_within_its_limits
+  PASS  test_vertical_slice.test_the_square_camera_follows_within_its_limits
+  RUN   test_vertical_slice.test_a_prompt_follows_the_camera
+  PASS  test_vertical_slice.test_a_prompt_follows_the_camera
+  RUN   test_vertical_slice.test_the_lamp_turns_on_a_steady_beat_and_says_so
+  PASS  test_vertical_slice.test_the_lamp_turns_on_a_steady_beat_and_says_so
+  RUN   test_vertical_slice.test_arin_and_the_cursor_can_cross_the_whole_square
+  PASS  test_vertical_slice.test_arin_and_the_cursor_can_cross_the_whole_square
+  RUN   test_vertical_slice.test_cut_short_it_plays_again_and_never_twice_once_read
+  PASS  test_vertical_slice.test_cut_short_it_plays_again_and_never_twice_once_read
+  RUN   test_vertical_slice.test_the_title_glitch_never_moves_the_menu
+  PASS  test_vertical_slice.test_the_title_glitch_never_moves_the_menu
+  RUN   test_voice_manifest.test_the_game_asks_for_manifest_ids
+  PASS  test_voice_manifest.test_the_game_asks_for_manifest_ids
+  RUN   test_voice_over.test_an_unrecorded_line_is_silent_and_harmless
+  PASS  test_voice_over.test_an_unrecorded_line_is_silent_and_harmless
+  RUN   test_voices.test_every_speaker_has_a_distinct_voice
+  PASS  test_voices.test_every_speaker_has_a_distinct_voice
+  RUN   test_voices.test_rue_gains_notes_with_memories
+  PASS  test_voices.test_rue_gains_notes_with_memories
+  RUN   test_voices.test_text_speed_setting
+  PASS  test_voices.test_text_speed_setting
+  RUN   test_voices.test_muting_music_keeps_the_heartbeat
+  PASS  test_voices.test_muting_music_keeps_the_heartbeat
+  RUN   test_well_anchor.test_the_place_under_the_well_is_earned_and_chosen
+  PASS  test_well_anchor.test_the_place_under_the_well_is_earned_and_chosen
+  RUN   test_well_anchor.test_after_a_death_you_wake_under_the_well
+  PASS  test_well_anchor.test_after_a_death_you_wake_under_the_well
+  RUN   test_well_anchor.test_an_invalid_anchor_falls_back_to_the_room
+  PASS  test_well_anchor.test_an_invalid_anchor_falls_back_to_the_room
+  RUN   test_well_anchor.test_an_ending_clears_the_anchor
+  PASS  test_well_anchor.test_an_ending_clears_the_anchor
+  RUN   test_well_anchor.test_a_place_from_an_earlier_run_isnt_new_again
+  PASS  test_well_anchor.test_a_place_from_an_earlier_run_isnt_new_again
+  RUN   test_well_anchor.test_waking_at_the_anchor_keeps_what_the_owner_learned
+  PASS  test_well_anchor.test_waking_at_the_anchor_keeps_what_the_owner_learned
+  RUN   test_workshop_mission.test_the_problem_reads_before_anything_is_fixed
+  PASS  test_workshop_mission.test_the_problem_reads_before_anything_is_fixed
+  RUN   test_workshop_mission.test_wren_without_the_name_keeps_her_first_line
+  PASS  test_workshop_mission.test_wren_without_the_name_keeps_her_first_line
+  RUN   test_workshop_persistence.test_a_step_is_one_write_event_and_note_together
+  PASS  test_workshop_persistence.test_a_step_is_one_write_event_and_note_together
+  RUN   test_workshop_persistence.test_a_relaunch_after_a_failed_write_starts_the_step_again_cleanly
+WARNING: 2026-11-12T14:10:25  SafeFile: couldn't put the new save in place (rename user://test_owner_memory.json.tmp)
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+  PASS  test_workshop_persistence.test_a_relaunch_after_a_failed_write_starts_the_step_again_cleanly
+  RUN   test_world.test_session_starts_in_arins_room
+  PASS  test_world.test_session_starts_in_arins_room
+  RUN   test_world.test_door_locks_when_approached
+  PASS  test_world.test_door_locks_when_approached
+  RUN   test_world.test_wren_hides_you_and_pays_for_it
+  PASS  test_world.test_wren_hides_you_and_pays_for_it
+  RUN   test_world.test_north_road_needs_the_archivists_pointer
+  PASS  test_world.test_north_road_needs_the_archivists_pointer
+  RUN   test_world.test_cursor_guards_slot_two
+  PASS  test_world.test_cursor_guards_slot_two
+  RUN   test_world.test_hiding_cools_awareness_down_to_the_last_threshold
+  PASS  test_world.test_hiding_cools_awareness_down_to_the_last_threshold
+  RUN   test_world.test_glance_from_arin_is_forgiven
+  PASS  test_world.test_glance_from_arin_is_forgiven
+  RUN   test_world_cohesion.test_ordinary_doors_do_not_signal_corruption
+  PASS  test_world_cohesion.test_ordinary_doors_do_not_signal_corruption
+  RUN   test_world_cohesion.test_planted_feet_follow_ground_in_all_eight_directions
+  PASS  test_world_cohesion.test_planted_feet_follow_ground_in_all_eight_directions
+  RUN   test_world_cohesion.test_workshop_loop_opens_a_persistent_bidirectional_shortcut
+  PASS  test_world_cohesion.test_workshop_loop_opens_a_persistent_bidirectional_shortcut
+  RUN   test_world_cohesion.test_optional_room_does_not_replace_the_main_mission
+  PASS  test_world_cohesion.test_optional_room_does_not_replace_the_main_mission
+  RUN   test_world_cohesion.test_transition_holds_threats_and_arrives_clear_of_the_exit
+  PASS  test_world_cohesion.test_transition_holds_threats_and_arrives_clear_of_the_exit
+  RUN   test_wren.test_declining_leaves_her_there
+  PASS  test_wren.test_declining_leaves_her_there
+  RUN   test_wren.test_wren_sees_the_edge_and_is_saved
+  PASS  test_wren.test_wren_sees_the_edge_and_is_saved
+  RUN   test_wren.test_a_glitch_saves_her
+  PASS  test_wren.test_a_glitch_saves_her
+  RUN   test_wren_arc.test_her_story_comes_in_order_and_once
+  PASS  test_wren_arc.test_her_story_comes_in_order_and_once
+  RUN   test_wren_arc.test_what_she_saw_follows_the_festival
+  PASS  test_wren_arc.test_what_she_saw_follows_the_festival
+  RUN   test_wren_arc.test_not_now_is_a_real_answer
+  PASS  test_wren_arc.test_not_now_is_a_real_answer
+  RUN   test_wren_arc.test_name_first_then_her_drawing
+  PASS  test_wren_arc.test_name_first_then_her_drawing
+  RUN   test_wren_arc.test_her_fear_is_hers_not_the_wells_rule
+  PASS  test_wren_arc.test_her_fear_is_hers_not_the_wells_rule
+  RUN   test_wren_game.test_her_game_her_rules
+  PASS  test_wren_game.test_her_game_her_rules
+  RUN   test_wren_game.test_she_answers_rue_hiding_at_her_x
+  PASS  test_wren_game.test_she_answers_rue_hiding_at_her_x
+  RUN   test_wren_game.test_the_gift_is_warmer_after_the_game
+  PASS  test_wren_game.test_the_gift_is_warmer_after_the_game
+  RUN   test_wren_game.test_she_keeps_drawing_between_sessions
+  PASS  test_wren_game.test_she_keeps_drawing_between_sessions
+  RUN   test_wren_route.test_her_invitation_shows_before_its_explained
+  PASS  test_wren_route.test_her_invitation_shows_before_its_explained
+
+==== 489 passed, 1 failed (951.6s) ====
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
+FAILED: no completed, non-empty successful test summary.

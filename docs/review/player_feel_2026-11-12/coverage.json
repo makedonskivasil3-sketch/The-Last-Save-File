@@ -1,0 +1,53 @@
+{
+  "baseline": "a4c6430",
+  "native_expected": 979,
+  "native_executed_once": 979,
+  "native_passed": 978,
+  "native_failed": [
+    "test_touch_reliability.test_festival_story_touch_continue_and_final_skip_without_mouse"
+  ],
+  "shards": [
+    {
+      "label": "verified-native-1",
+      "exit": 1,
+      "seconds": 958.5,
+      "log": "/tmp/feel-verified-native-1.log",
+      "passed": 489,
+      "failed": [
+        "test_touch_reliability.test_festival_story_touch_continue_and_final_skip_without_mouse"
+      ]
+    },
+    {
+      "label": "verified-native-2",
+      "exit": 0,
+      "seconds": 996.3,
+      "log": "/tmp/feel-verified-native-2.log",
+      "passed": 489,
+      "failed": []
+    }
+  ],
+  "normal_speed": true,
+  "independent_complete_sources_and_XDG": true,
+  "routes_passed": 9,
+  "route_ids": [
+    "test_full_game_escape",
+    "test_full_game_message",
+    "test_full_game_escape_purge_3",
+    "test_full_game_escape_purge_5",
+    "test_wren_ending",
+    "test_full_game_overwrite",
+    "test_full_game_rue",
+    "test_full_game_rue_one_playthrough",
+    "test_full_game_unseen"
+  ],
+  "initial_additional_budget_failure": true,
+  "budget_targeted_pass": true,
+  "bot_delta": "Only reset _careless_paid after death. This is a no-op for all nine route tests (_careless=false); the separate budget probe runs final bot code.",
+  "budget_summary": [
+    "BUDGET  careful 48 (table 48) \u00b7 careless 100 (table 90) \u00b7 hunt at 75"
+  ],
+  "physical_phones_tested": false,
+  "windows_executed": false,
+  "published": false,
+  "main_merged": false
+}
