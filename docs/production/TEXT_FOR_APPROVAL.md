@@ -407,3 +407,39 @@ Checkpoint return, system voice, with actual place and collected count:
 - `%s · kept: %d/%d memories, journal, relationships.`
 
 No actor voice, TTS recording, new lore or character dialogue is claimed.
+
+## 2026-11-12 — route continuity and the Archivist's response
+
+Owner authorised continuing the route/emotional-encounter pass. Canon check: the existing `archivist.asked`, `archivist.page_found`, `archivist.page_read`, `archivist.line_written` / `archivist.line_left` events already establish every action below. No new identity, outside-world event, well behaviour or ending requirement is added. The new emotional responses are the Archivist's reaction to the recorded choice, not a new narrator assertion about the world.
+
+New objective lines:
+
+- `Find his design page through the untextured door in the Archive.`
+- `Bring the design page back to the Archivist.`
+
+People journal, only while the known request is unresolved:
+
+- `He asked for his design page, through the untextured door behind his desk.`
+- `You found his design page. Bring it back to him in the Archive.`
+- `His last line is blank. You can write one, or leave it for him.`
+
+Archivist, after Rue wrote his line, in the same session, only on a subsequent conversation:
+
+- `You could have taken the pointer and gone.`
+- `You stayed to write that. I'm keeping the page open.`
+
+Archivist, after Rue left his line blank, under the same conditions:
+
+- `You left it blank.`
+- `For once, that doesn't look like something missing.`
+
+Each response is remembered only after it is read whole. The existing later-session window scene takes precedence. No mandatory extra return trip is added. The four voiced-text lines are registered in the production manifest; this adds no recorded actor performance or generated voice asset.
+
+Named additions for the canon review:
+
+| Addition | Gate / evidence | Consistency check |
+|---|---|---|
+| Archivist acknowledges the written last line and intends to keep the page open | `archivist.line_written`, same session, subsequent conversation | Extends his existing `ARCHIVIST_KEPT_LINE` (“I keep it on top of the pile”); does not change Rue's identity or give the Owner new knowledge |
+| Archivist treats the deliberately blank line as possibility | `archivist.line_left`, same-session conversation | Consistent with `ARCHIVIST_OWN_LINE` in the existing later window scene; no new outcome is promised |
+
+The request itself still uses the existing early gameplay event `archivist.asked`; this patch does not change the original request/introduction acknowledgement contract or claim that every sentence in that first conversation has already been read.

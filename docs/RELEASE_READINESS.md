@@ -2,6 +2,20 @@
 
 **The top sections ("Current on the expansion branch" and "Main") are the single authoritative statement of the project's current status.** Other docs (audits, pass notes) are history; where they disagree, this wins.
 
+## Current iteration: route continuity and the Archivist (2026-11-12)
+
+Branch `claude/expansion-second-console`, baseline `2ede40e`; main unchanged. [Report, staged captures and exact coverage](review/route_story_2026-11-12/IMPLEMENTATION.md).
+
+- Page request and return now have state-specific objectives across the square/Archive and in the journal. The Archivist's People entry tracks find/return/blank-line stages using existing events. Existing pointer saves still lead north; no new gate or forced return trip.
+- Two brief, choice-specific same-session responses, remembered only after reading whole. Existing later window scene and older optional topics remain. Four manifest rows are text only, not new recorded voices.
+- Reset clears the previous save's absence duration, preventing a false long-break recap. Old-code controlled regression fails; corrected case passes.
+- Full native gate: **986 cases in two isolated normal-speed shards; original result 984 pass / 2 fail**. One obsolete literal objective expectation is updated and the entire six-case main-path file passes on rerun. The sole unresolved failure is the owner-permitted festival Continue case. No unexpected engine errors, script errors or skipped native cases. Original totals/exits are preserved in the report.
+- **Nine bot routes pass**, six endings covered (not OUT); one save-related death on the Wren route. Exact production scripts/bot; an inactive native fixture differs between snapshots, disclosed in the report.
+- Exported-Web lifecycle passes in Chromium emulation; Windows/Web exports succeed. Physical devices, human comprehension/emotion, performance, full art and commercial readiness are not certified.
+- Staged journal capture shows an open request below history and a Back button below the captured viewport. Panel height/visible touch exit are the next UI task; this layout is not changed here.
+
+Previous iterations below retain their own baselines and results.
+
 ## Current iteration: touch control and objective clarity (2026-11-12)
 
 Branch `claude/expansion-second-console`, baseline `a4c6430`; main unchanged. [Implementation, evidence and remaining work](review/player_feel_2026-11-12/IMPLEMENTATION.md).

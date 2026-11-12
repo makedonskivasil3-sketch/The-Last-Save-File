@@ -1,0 +1,70 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+  RUN   test_characters_oct24.test_the_archivist_requests_his_page_before_the_pointer
+  PASS  test_characters_oct24.test_the_archivist_requests_his_page_before_the_pointer
+  RUN   test_cut_room.test_the_room_can_be_solved_and_not_by_walking_straight
+  PASS  test_cut_room.test_the_room_can_be_solved_and_not_by_walking_straight
+  RUN   test_cut_room.test_each_guard_gets_one_axis_wrong
+  PASS  test_cut_room.test_each_guard_gets_one_axis_wrong
+  RUN   test_cut_room.test_a_guard_stays_on_its_track_and_slides_along_it
+  PASS  test_cut_room.test_a_guard_stays_on_its_track_and_slides_along_it
+  RUN   test_cut_room.test_a_notch_holds_a_guard_while_she_steps_back
+  PASS  test_cut_room.test_a_notch_holds_a_guard_while_she_steps_back
+  RUN   test_cut_room.test_the_door_appears_once_she_has_met_him
+  PASS  test_cut_room.test_the_door_appears_once_she_has_met_him
+  RUN   test_cut_room.test_walking_moves_the_guards_and_plates_open_the_locker
+  PASS  test_cut_room.test_walking_moves_the_guards_and_plates_open_the_locker
+  RUN   test_cut_room.test_reading_the_page_to_the_end_is_what_finds_it
+  PASS  test_cut_room.test_reading_the_page_to_the_end_is_what_finds_it
+  RUN   test_cut_room.test_he_reads_his_page_and_she_can_write_his_last_line
+  PASS  test_cut_room.test_he_reads_his_page_and_she_can_write_his_last_line
+  RUN   test_cut_room.test_she_can_leave_it_for_him_and_he_walks_next_session
+  FAIL  test_cut_room.test_she_can_leave_it_for_him_and_he_walks_next_session
+        - timed out waiting for session start
+  RUN   test_quests.test_every_first_hour_map_has_a_mission_with_a_reason
+  PASS  test_quests.test_every_first_hour_map_has_a_mission_with_a_reason
+  RUN   test_quests.test_the_first_mission_is_the_fifth_lantern
+  PASS  test_quests.test_the_first_mission_is_the_fifth_lantern
+  RUN   test_quests.test_missions_follow_the_story
+  PASS  test_quests.test_missions_follow_the_story
+  RUN   test_quests.test_dangerous_places_say_how_to_survive_first
+  PASS  test_quests.test_dangerous_places_say_how_to_survive_first
+  RUN   test_quests.test_an_old_save_opens_on_the_mission_it_has_reached
+  PASS  test_quests.test_an_old_save_opens_on_the_mission_it_has_reached
+  RUN   test_quests.test_the_journal_has_the_mission_lead
+  PASS  test_quests.test_the_journal_has_the_mission_lead
+  RUN   test_quests.test_mira_remembers_the_festival_once
+  PASS  test_quests.test_mira_remembers_the_festival_once
+  RUN   test_quests.test_how_the_festival_ended_changes_what_mira_saw
+  PASS  test_quests.test_how_the_festival_ended_changes_what_mira_saw
+  RUN   test_quests.test_wren_and_tobben_remember_it_too
+  PASS  test_quests.test_wren_and_tobben_remember_it_too
+  RUN   test_quests.test_the_archive_records_who_lit_the_fifth_lantern
+  PASS  test_quests.test_the_archive_records_who_lit_the_fifth_lantern
+  RUN   test_quests.test_the_message_ending_remembers_the_festival
+  PASS  test_quests.test_the_message_ending_remembers_the_festival
+  RUN   test_quests.test_the_title_says_where_she_was_going
+  PASS  test_quests.test_the_title_says_where_she_was_going
+  RUN   test_quests.test_no_mission_asks_who_lit_the_lantern_she_lit
+  PASS  test_quests.test_no_mission_asks_who_lit_the_lantern_she_lit
+  RUN   test_route_continuity.test_the_page_request_keeps_a_specific_destination_outside_the_archive
+  PASS  test_route_continuity.test_the_page_request_keeps_a_specific_destination_outside_the_archive
+  RUN   test_route_continuity.test_a_legacy_pointer_still_opens_the_north_mission
+  PASS  test_route_continuity.test_a_legacy_pointer_still_opens_the_north_mission
+  RUN   test_route_continuity.test_new_rooms_have_actionable_journal_instructions
+  PASS  test_route_continuity.test_new_rooms_have_actionable_journal_instructions
+  RUN   test_route_continuity.test_archivist_people_entry_tracks_only_the_known_unfinished_request
+  PASS  test_route_continuity.test_archivist_people_entry_tracks_only_the_known_unfinished_request
+  RUN   test_route_continuity.test_written_line_has_a_personal_reply_only_after_reading_it_whole
+  PASS  test_route_continuity.test_written_line_has_a_personal_reply_only_after_reading_it_whole
+  RUN   test_route_continuity.test_leaving_the_line_blank_has_a_different_reply
+  PASS  test_route_continuity.test_leaving_the_line_blank_has_a_different_reply
+  RUN   test_voice_manifest.test_the_manifest_matches_the_story_text
+  PASS  test_voice_manifest.test_the_manifest_matches_the_story_text
+  RUN   test_voice_manifest.test_the_game_asks_for_manifest_ids
+  PASS  test_voice_manifest.test_the_game_asks_for_manifest_ids
+  RUN   test_voice_manifest.test_no_line_needs_audio_to_be_understood
+  PASS  test_voice_manifest.test_no_line_needs_audio_to_be_understood
+
+==== 31 passed, 1 failed (39.3s) ====
+FAILED: no completed, non-empty successful test summary.

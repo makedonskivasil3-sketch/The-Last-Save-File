@@ -255,7 +255,7 @@ static func _archivist_remembers() -> String:
 ## Every line the Archivist can say that is the same in every run, by voice
 ## id stem (VoiceManifest). Lines with run counts in them stay text only.
 static func voice_lines() -> Dictionary:
-	return {"npc.archivist": ARCHIVIST_POINTER + ARCHIVIST_FIRST + ARCHIVIST_TOPICS + ARCHIVIST_CUT_ROOM + ARCHIVIST_PAGE + ARCHIVIST_PAGE_AGAIN + ARCHIVIST_WALKED + [ARCHIVIST_OWN_LINE, ARCHIVIST_KEPT_LINE, LINE_WRITTEN_HIM, LINE_LEFT_HIM] + [ARCHIVIST_RESUMED_OPEN, ARCHIVIST_RESUMED_POINTER, ARCHIVIST_BACK, ARCHIVIST_AGAIN, ARCHIVIST_NO_PIECES, ARCHIVIST_COLOURS, _archivist_remembers(),
+	return {"npc.archivist": ARCHIVIST_POINTER + ARCHIVIST_FIRST + ARCHIVIST_TOPICS + ARCHIVIST_CUT_ROOM + ARCHIVIST_PAGE + ARCHIVIST_PAGE_AGAIN + ARCHIVIST_WALKED + ARCHIVIST_AFTER_WRITTEN + ARCHIVIST_AFTER_LEFT + [ARCHIVIST_OWN_LINE, ARCHIVIST_KEPT_LINE, LINE_WRITTEN_HIM, LINE_LEFT_HIM] + [ARCHIVIST_RESUMED_OPEN, ARCHIVIST_RESUMED_POINTER, ARCHIVIST_BACK, ARCHIVIST_AGAIN, ARCHIVIST_NO_PIECES, ARCHIVIST_COLOURS, _archivist_remembers(),
 		Story.ARCHIVIST_FILE_HINT, Story.ARCHIVIST_KNOWS, Story.ARCHIVIST_PIECE_BACK, Story.ARCHIVIST_NOTHING_TO_TAKE] + Story.ARCHIVIST_SHED_FIRST}
 
 
@@ -324,6 +324,14 @@ const ARCHIVIST_WALKED := [
 ]
 const ARCHIVIST_OWN_LINE := "I wrote it, by the way. My last line. 'Come back and tell me how it ended.' It only works if somebody comes back. I thought that was clever."
 const ARCHIVIST_KEPT_LINE := "'Someone read it.' I keep it on top of the pile."
+const ARCHIVIST_AFTER_WRITTEN := [
+	"You could have taken the pointer and gone.",
+	"You stayed to write that. I'm keeping the page open.",
+]
+const ARCHIVIST_AFTER_LEFT := [
+	"You left it blank.",
+	"For once, that doesn't look like something missing.",
+]
 
 
 ## Whether Rue has settled his last line (either way).
@@ -353,6 +361,11 @@ func _arc_lines() -> Dictionary:
 		var lines: Array = ARCHIVIST_WALKED.duplicate()
 		lines.append(ARCHIVIST_OWN_LINE if OwnerMemory.has_event("archivist.line_left") else ARCHIVIST_KEPT_LINE)
 		return {"lines": lines, "id": "", "commit": ["archivist.walked"], "after": []}
+	if line_decided() and not archivist_at_window():
+		var written := OwnerMemory.has_event("archivist.line_written")
+		var id := "archivist.after_written" if written else "archivist.after_left"
+		if not OwnerMemory.has_conversation(id):
+			return {"lines": ARCHIVIST_AFTER_WRITTEN.duplicate() if written else ARCHIVIST_AFTER_LEFT.duplicate(), "id": id, "commit": [], "after": []}
 	return {}
 
 

@@ -1,0 +1,16 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+  RUN   test_main_path.test_first_meeting_asks_for_the_page_and_gives_no_pointer
+  PASS  test_main_path.test_first_meeting_asks_for_the_page_and_gives_no_pointer
+  RUN   test_main_path.test_the_page_buys_the_pointer_even_if_she_walks_from_the_question
+  PASS  test_main_path.test_the_page_buys_the_pointer_even_if_she_walks_from_the_question
+  RUN   test_main_path.test_a_save_that_holds_the_pointer_skips_it
+  PASS  test_main_path.test_a_save_that_holds_the_pointer_skips_it
+  RUN   test_main_path.test_the_ladder_closes_the_alcove_until_she_leans_on_it
+  PASS  test_main_path.test_the_ladder_closes_the_alcove_until_she_leans_on_it
+  RUN   test_main_path.test_the_ladder_stays_open_for_someone_who_has_the_memory
+  PASS  test_main_path.test_the_ladder_stays_open_for_someone_who_has_the_memory
+  RUN   test_main_path.test_interrupted_introduction_cannot_lock_out_a_found_page
+  PASS  test_main_path.test_interrupted_introduction_cannot_lock_out_a_found_page
+
+==== 6 passed, 0 failed (15.4s) ====

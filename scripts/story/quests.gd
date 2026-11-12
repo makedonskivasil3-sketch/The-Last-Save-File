@@ -59,6 +59,8 @@ const BIN := "When the bin empties, stand in a system file's shadow; between swe
 const HOUSE := "When the door chimes, step into a closet; until then, look around Arin's house."
 const HOUSE_DONE := "Get back to the square: you found what was under the couch."
 const EDGE := "Lead the cursor away, then stand in Slot 2 to write yourself in."
+const FIND_PAGE := "Find his design page through the untextured door in the Archive."
+const RETURN_PAGE := "Bring the design page back to the Archivist."
 
 
 ## Where the story has got to, wherever she stands. `pointer`: this run
@@ -67,6 +69,8 @@ const EDGE := "Lead the cursor away, then stand in Slot 2 to write yourself in."
 static func story_mission(pointer := false) -> String:
 	if pointer or OwnerMemory.met_archivist:
 		return "slot2"
+	if OwnerMemory.has_event("archivist.asked"):
+		return "last_line"
 	if OwnerMemory.found_pip or "archive" in OwnerMemory.places:
 		return "who_kept"
 	if "square" in OwnerMemory.places:
@@ -96,7 +100,7 @@ static func active(area_id: String, pointer := false) -> String:
 		"oob":
 			return "under_well"
 		"archive":
-			return "slot2" if pointer or OwnerMemory.met_archivist else "who_kept"
+			return "slot2" if pointer or OwnerMemory.met_archivist else ("last_line" if OwnerMemory.has_event("archivist.asked") else "who_kept")
 	return story_mission(pointer)
 
 
@@ -107,7 +111,15 @@ static func line(area_id: String, edge_goal := "", pointer := false) -> String:
 		"workshop":
 			return LanternRoute.goal()
 		"cutroom", "sysmenu", "saves", "shots":
-			return edge_goal  # the place says what is happening in it
+			if edge_goal != "":
+				return edge_goal
+			# The journal has no live area object. Give it an actionable
+			# fallback rather than an empty line; never claim local timers.
+			match area_id:
+				"cutroom": return RETURN_PAGE if CutRoom.page_found() else CutRoom.GOAL
+				"sysmenu": return Story.GOAL_SYSMENU
+				"saves": return SaveStates.GOAL_DONE if OwnerMemory.has_fragment("argument") else SaveStates.GOAL
+				"shots": return Screenshots.GOAL_DONE if OwnerMemory.has_event("owner.screenshot") else Screenshots.GOAL
 		"edge":
 			return edge_goal if edge_goal != "" else EDGE
 		"bin":
@@ -117,6 +129,8 @@ static func line(area_id: String, edge_goal := "", pointer := false) -> String:
 		"oob":
 			return OOB_DONE if OwnerMemory.found_pip else OOB
 		"archive":
+			if OwnerMemory.has_event("archivist.asked") and not (pointer or OwnerMemory.met_archivist):
+				return RETURN_PAGE if CutRoom.page_found() else FIND_PAGE
 			if edge_goal != "":
 				return edge_goal  # he has asked for his page (ArchiveArea.goal_text)
 			return NORTH if pointer or OwnerMemory.met_archivist else ARCHIVE
@@ -124,6 +138,8 @@ static func line(area_id: String, edge_goal := "", pointer := false) -> String:
 			if story_mission(pointer) == "fifth_lantern":
 				return ROOM
 	match story_mission(pointer):
+		"last_line":
+			return RETURN_PAGE if CutRoom.page_found() else FIND_PAGE
 		"slot2":
 			return NORTH
 		"who_kept":

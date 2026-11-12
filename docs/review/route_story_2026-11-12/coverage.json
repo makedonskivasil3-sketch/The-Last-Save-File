@@ -1,0 +1,90 @@
+{
+  "baseline": "2ede40e",
+  "native_expected": 986,
+  "initial_native_passed": 984,
+  "initial_native_failed": [
+    "test_main_path.test_first_meeting_asks_for_the_page_and_gives_no_pointer",
+    "test_touch_reliability.test_festival_story_touch_continue_and_final_skip_without_mouse"
+  ],
+  "resolved_by_updated_fixture": [
+    "test_main_path.test_first_meeting_asks_for_the_page_and_gives_no_pointer"
+  ],
+  "targeted_main_path_passes": [
+    "test_main_path.test_first_meeting_asks_for_the_page_and_gives_no_pointer",
+    "test_main_path.test_the_page_buys_the_pointer_even_if_she_walks_from_the_question",
+    "test_main_path.test_a_save_that_holds_the_pointer_skips_it",
+    "test_main_path.test_the_ladder_closes_the_alcove_until_she_leans_on_it",
+    "test_main_path.test_the_ladder_stays_open_for_someone_who_has_the_memory",
+    "test_main_path.test_interrupted_introduction_cannot_lock_out_a_found_page"
+  ],
+  "native_unresolved_failed": [
+    "test_touch_reliability.test_festival_story_touch_continue_and_final_skip_without_mouse"
+  ],
+  "native_skipped": 0,
+  "shards": [
+    {
+      "label": "final-native-1",
+      "exit": 0,
+      "seconds": 925.5,
+      "log": "/tmp/route-final-native-1.log",
+      "passed": 493,
+      "failed": []
+    },
+    {
+      "label": "final-native-2",
+      "exit": 1,
+      "seconds": 1030.7,
+      "log": "/tmp/route-final-native-2.log",
+      "passed": 491,
+      "failed": [
+        "test_main_path.test_first_meeting_asks_for_the_page_and_gives_no_pointer",
+        "test_touch_reliability.test_festival_story_touch_continue_and_final_skip_without_mouse"
+      ]
+    }
+  ],
+  "normal_speed": true,
+  "independent_complete_sources_and_XDG": true,
+  "unexpected_engine_errors": [],
+  "routes_passed": 9,
+  "route_ids": [
+    "bot_playthrough.test_full_game_escape",
+    "bot_playthrough.test_full_game_message",
+    "bot_playthrough.test_full_game_escape_purge_3",
+    "bot_playthrough.test_full_game_escape_purge_5",
+    "bot_playthrough.test_wren_ending",
+    "bot_playthrough.test_full_game_overwrite",
+    "bot_playthrough.test_full_game_rue",
+    "bot_playthrough.test_full_game_rue_one_playthrough",
+    "bot_playthrough.test_full_game_unseen"
+  ],
+  "bot_seconds": 1063.6,
+  "bot_gameplay_and_bot_source_exact": true,
+  "bot_native_fixture_delta": [
+    "tests/test_characters_oct24.gd"
+  ],
+  "bot_summaries": [
+    "BOT SUMMARY escape purge 0: ending:escape after 1 session(s), 312 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 13 \u00b7 reloads 1 \u00b7 stalls 4",
+    "BOT SUMMARY message purge 0: ending:message after 1 session(s), 335 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 13 \u00b7 reloads 1 \u00b7 stalls 5",
+    "BOT SUMMARY escape purge 3: ending:escape after 1 session(s), 286 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 13 \u00b7 reloads 0 \u00b7 stalls 4",
+    "BOT SUMMARY escape purge 5: ending:escape after 1 session(s), 279 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 13 \u00b7 reloads 0 \u00b7 stalls 4",
+    "BOT SUMMARY wren purge 0: ending:wren after 2 session(s), 394 s of game time \u00b7 memories 4/5 \u00b7 pip false \u00b7 deaths 1 [\"save in edge\"] \u00b7 glitches 20 \u00b7 reloads 2 \u00b7 stalls 4",
+    "BOT SUMMARY overwrite purge 0: ending:overwrite after 1 session(s), 348 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 61 \u00b7 reloads 0 \u00b7 stalls 4",
+    "BOT SUMMARY rue purge 0: ending:rue after 2 session(s), 475 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 18 \u00b7 reloads 2 \u00b7 stalls 7",
+    "BOT SUMMARY rue purge 0: ending:rue after 1 session(s), 416 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 16 \u00b7 reloads 1 \u00b7 stalls 6",
+    "BOT SUMMARY unseen purge 0: ending:unseen after 1 session(s), 321 s of game time \u00b7 memories 5/5 \u00b7 pip true \u00b7 deaths 0 [] \u00b7 glitches 11 \u00b7 reloads 1 \u00b7 stalls 5"
+  ],
+  "bot_deaths": [
+    "save in edge"
+  ],
+  "focused_passed": 33,
+  "topic_tests_passed": 2,
+  "reset_regression_fails_on_old_owner_file": true,
+  "staged_captures": true,
+  "physical_phones_tested": false,
+  "windows_executed": false,
+  "published": false,
+  "main_merged": false,
+  "initial_native_executed_once": 986,
+  "browser_lifecycle_pass": true,
+  "browser_initial_launcher_failure": "Playwright cached Chromium missing; rerun uses installed /usr/bin/chromium with unchanged assertions"
+}

@@ -717,6 +717,13 @@ static func unresolved(who: String) -> String:
 ## the id is stable, so the journal can tell when it changes.
 static func open_item(who: String) -> Array:
 	match who:
+		"archivist":
+			if has("archivist.asked") and not ArchiveArea.line_decided():
+				if has("archivist.page_read"):
+					return ["archivist.last_line", "His last line is blank. You can write one, or leave it for him."]
+				if CutRoom.page_found():
+					return ["archivist.return_page", "You found his design page. Bring it back to him in the Archive."]
+				return ["archivist.find_page", "He asked for his design page, through the untextured door behind his desk."]
 		"wren":
 			if has("wren.promised") and not has("wren.promise_kept"):
 				if has("wren.promise_broken"):

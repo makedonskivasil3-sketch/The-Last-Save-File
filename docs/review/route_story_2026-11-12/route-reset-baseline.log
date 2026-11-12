@@ -1,0 +1,9 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+  RUN   test_route_continuity.test_a_new_save_cannot_inherit_the_previous_saves_long_break
+  FAIL  test_route_continuity.test_a_new_save_cannot_inherit_the_previous_saves_long_break
+        - reset forgets the old save's absence (expected 0, got 1260)
+        - later progress does not conjure an old long-break recap
+
+==== 0 passed, 1 failed (6.7s) ====
+FAILED: no completed, non-empty successful test summary.

@@ -881,6 +881,7 @@ func wipe() -> void:
 func clear_state() -> void:
 	_armed = false
 	start_previous = "none"
+	away_seconds = 0.0  # a reset is not a return to the previous save
 	sessions = 0
 	deaths = 0
 	quits = 0

@@ -106,6 +106,10 @@ func _earn_pointer_for_topics(w: World) -> void:
 	await press("ui_down")
 	await press("confirm")
 	await frames(3)
+	# Read the new choice response before checking every older topic.
+	await interact_with(w, w.area.archivist)
+	check_eq(w.hud._dialogue_source_lines[0], ArchiveArea.ARCHIVIST_AFTER_LEFT[0], "he acknowledges the blank line first")
+	await finish_dialogue(w)
 
 
 func test_the_rest_is_there_if_she_asks_again() -> void:

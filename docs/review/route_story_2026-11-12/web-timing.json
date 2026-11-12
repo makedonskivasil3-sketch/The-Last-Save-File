@@ -1,0 +1,22 @@
+{
+  "marks": {
+    "title": 6.3,
+    "opening": 17.4,
+    "game_scene": 27.1,
+    "playable": 32.1
+  },
+  "fps": {
+    "title": 1,
+    "opening": 14,
+    "game_scene": 14,
+    "playable": 2
+  },
+  "holds": {
+    "cutscene": 4
+  },
+  "slowest_ms": 148,
+  "presses": 0,
+  "game_ms": 1739,
+  "wall_ms": 5214,
+  "clock_ratio": 3
+}

@@ -1,0 +1,56 @@
+extends "res://tests/test_case.gd"
+
+func test_request_return_and_written_reply() -> void:
+	settings().pause_on_focus_loss = false
+	settings().text_speed = 3
+	var w: World = await start_session()
+	Relationships.add("archivist.asked")
+	Relationships.add("archivist.introduced")
+	await go_to(w,"archive","west")
+	var a: ArchiveArea = w.area
+	memory().meet("archivist","archive",a.archivist.sprite().palette)
+	w.director.truce = true
+	await wait(0.7)
+	await shot("archive_find_page_goal")
+	Relationships.add("archivist.page_found")
+	w._goal_check = 0.0
+	await wait(0.7)
+	await shot("archive_return_page_goal")
+	w.open_pause()
+	w._pause_menu._show_journal()
+	await frames(5)
+	w._pause_menu._journal.show_section("people","person:archivist")
+	await frames(8)
+	await shot("archivist_people_return_request")
+	w._pause_menu._journal._text_scroll.scroll_vertical = 10000
+	await frames(8)
+	await shot("archivist_people_open_request")
+	w._pause_menu._journal.queue_free()
+	w._pause_menu._journal = null
+	w._pause_menu.close()
+	w.flags["pointer"] = true
+	memory().met_archivist = true
+	Relationships.add("archivist.line_written")
+	await interact_with(w,a.archivist,Vector2(0,16))
+	await frames(8)
+	await shot("archivist_written_reply_1")
+	await press("interact")
+	await frames(8)
+	await shot("archivist_written_reply_2")
+
+func test_left_blank_reply() -> void:
+	settings().pause_on_focus_loss = false
+	settings().text_speed = 3
+	var w: World = await start_session()
+	w.flags["pointer"] = true
+	memory().met_archivist = true
+	Relationships.add("archivist.introduced")
+	Relationships.add("archivist.line_left")
+	await go_to(w,"archive","west")
+	w.director.truce = true
+	await interact_with(w,w.area.archivist,Vector2(0,16))
+	await frames(8)
+	await shot("archivist_left_blank_reply_1")
+	await press("interact")
+	await frames(8)
+	await shot("archivist_left_blank_reply_2")

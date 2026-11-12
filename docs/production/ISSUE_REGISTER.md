@@ -1,5 +1,19 @@
 # Issue register
 
+## Route and emotional response — 2026-11-12
+
+Baseline `2ede40e`; [report and evidence](../review/route_story_2026-11-12/IMPLEMENTATION.md).
+
+| ID | Class | Sev | Issue | Status / evidence |
+|---|---|---|---|---|
+| NOV12-11 | D | S3 | Once the design page is found, Archive guidance falls back to the old lantern question | Request-aware mission and return objective across square/Archive/cut-room journal; old persisted pointer still takes precedence |
+| NOV12-12 | D | S3 | New-room journal has an empty action when no live area goal is supplied | General local instructions for cut room, system menu, older saves and screenshots; local timers/link state are not invented |
+| NOV12-13 | D | S3 | Archivist has no open-request summary on People page | Find/return/blank-line stages derive from existing events; clear after either recorded choice |
+| NOV12-14 | D | S2 | A new save inherits the old save's absence and can later display a spurious blocking PREVIOUSLY recap | `clear_state` resets `away_seconds`; controlled old-code regression fails at 1260 seconds and invents a recap, corrected case passes |
+| NOV12-15 | H / UI observation | S3 | Staged People capture puts the active request below history, and Back is below the captured viewport | Open for the next visual/layout pass. Current panel has a pause/cancel back handler; physical touch closing has not been certified. Journal layout was not changed in this batch |
+
+The new same-session Archivist response is an addition, not a claim that the existing arc was absent. Both line-choice branches, interrupted reading and later window-scene priority are covered. No new recorded voice asset.
+
 ## Next iteration — 2026-11-12: touch and objective clarity
 
 Baseline `a4c6430`; [implementation and limitations](../review/player_feel_2026-11-12/IMPLEMENTATION.md).
