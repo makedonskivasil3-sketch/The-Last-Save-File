@@ -2,39 +2,43 @@
 
 **The top section ("Current") is the single authoritative statement of the project's current status.** Other docs (audits, pass notes) are history; where they disagree, this wins.
 
-## Current: a slower first act (2026-11-06, author-approved)
+## Current: PR #14 merged onto main's touch fix (2026-11-16)
 
-Detail: [`production/SLOWER_ACT_ONE.md`](production/SLOWER_ACT_ONE.md). Nothing added or removed; what a first-time player learns is spread out.
-- **Glitches open by memory.** Only PHASE in Arin's room (before, four were open there, and FREEZE was offered on Mira). FREEZE comes with the first memory, then one to three per memory, each with its own card.
-- **Tobben doesn't report Rue in Act 1.**
-- **Verified:** every ending is reached by the bots under these rules (two are new CI tests).
-- **Not verified:** whether players are less lost. That needs the comprehension playtest.
+PR #14 and `main` each fixed the same phone-input reports, in incompatible ways. **The author chose `main`'s design** (below): its touch code is kept unchanged. PR #14's `PressGate`, input trace and touch-only CI step are not merged; [`production/PHONE_INPUT_PASS_2026-11-06.md`](production/PHONE_INPUT_PASS_2026-11-06.md) is history.
 
-## History: phone input reliability (2026-11-06)
+Kept from PR #14, on top of `main`:
+- **A slower first act** ([`production/SLOWER_ACT_ONE.md`](production/SLOWER_ACT_ONE.md)): glitches open by memory (only PHASE in Arin's room); Tobben doesn't report Rue in Act 1. Every ending is still reached by the bots.
+- **Friends' playtest fixes:** the side checklist (below II on touch), first-meeting cards, Wren sees what Rue is, a longer hold before a glitch on a person (taps stay taps), and the tip card left of the on-screen E.
+- **Small touch extras on `main`'s controls:** a tap flash on E, a word under E saying what a tap does (TALK / READ / USE / NEXT / OK), a "nothing in reach" notice, and one answer per question.
+- **Reload fairness:** the static can't take her during a reload, doesn't grow then, and is rewound; a reload never lands her beside it.
+- **Bots:** game-time clock, staged-rules routes, death traces.
+- **Key art** and an 8-second key-art loop (`docs/marketing/`), not in the game.
 
-Detail: [`production/PHONE_INPUT_PASS_2026-11-06.md`](production/PHONE_INPUT_PASS_2026-11-06.md). Policy: [`INPUT_POLICY.md`](INPUT_POLICY.md). Register: PI-1 to PI-12.
+**Not verified:** a physical phone; a human comprehension playtest.
 
-**Which builds players had:**
-- GitHub Pages serves **`adf2710`** (30 Oct): `main` `8112117` failed CI and never deployed.
-- The Claude artifact copy is **`e551c6c`** (30 Oct), hosted separately.
+## History: touch interaction and opening reliability (2026-11-06)
 
-**What was reproduced (all fixed on this branch; 12 of 17 new tests fail on `8112117`):** both distributed builds and `main` carry all of these.
-- A fresh tap one frame after a line closed was discarded.
-- **The on-screen E could never hold `interact`, so no glitch could be charged by touch.**
-- Lifting one of two fingers on E released it.
-- Cancelled touches acted.
-- The festival skip chip read the emulated mouse.
-- The memory card had no touch interface.
+**Runtime candidate:** `0ad88b3`, based on main `8112117`.
+**Report and raw evidence:** [November 6 review](review/nov6-touch/IMPLEMENTATION.md).
+**Next production prompt:** [gameplay, characters, story and commercial milestone](prompts/GAMEPLAY_STORY_COMMERCIAL_NEXT_NOV6.md).
 
-**Verified:**
-- Native touch tests: 19/19.
-- A touch-only exported-Web run in emulated Chromium (start, both skips, E reading, II, rotation). It is now a CI step.
+- Implemented: owned virtual E gestures, multi-touch holds, synchronous focus-loss
+  release, raw-touch opening Continue/hold Skip, and portrait Resume protection.
+- Final normal-speed native run: **867/867**, four independent source/XDG shards,
+  every expected test exactly once, strict engine-error gate on. New regressions: 14.
+- Final candidate: all three exports succeeded; Linux headless smoke, Web opening
+  touch routes and portrait recovery passed. Reader/lifecycle passed on `9c99122`
+  before the final portrait-only change. Physical devices remain unverified.
+- Two earlier headless processes crashed during shared-tree verification. The final
+  isolated run did not reproduce them; cause remains unconfirmed (QA-3). Logs retained.
+- The gameplay/story/art improvements below are preserved. Full-ending bot results
+  below belong to the earlier baseline and were not rerun locally in this pass.
 
-**Not verified:**
-- **No physical phone.** The device checklist is in the pass doc, §6.
-- No human comprehension playtest.
-
-**Mobile is not a launch platform.** These fixes make the public browser build usable by touch; they are not a mobile release claim.
+**Commercial status:** developed playable prototype; commercial readiness is not
+established. Friends' qualitative feedback informed this pass. A documented
+unfamiliar-player round, Windows/controller hardware, human pacing/listening,
+final art approval, permanent-loss policy and storefront eligibility remain open.
+Remote CI/build/deployment is separate from local verification.
 
 ## History: comprehension, identity payoff, visual credibility and fairness (2026-11-04)
 

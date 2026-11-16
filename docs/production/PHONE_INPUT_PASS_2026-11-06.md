@@ -1,5 +1,7 @@
 # Phone input reliability pass (2026-11-06)
 
+> **Superseded (2026-11-16).** `main` received a different fix for the same reports, and the author kept `main`'s design when PR #14 was merged. `PressGate`, the input trace and the touch-only browser check described here were not merged. The reproduction notes, the device checklist (§6) and the story-playtest protocol (§8) still apply.
+
 **Reports:**
 - E on the on-screen button often seems unresponsive on phones;
 - skipping the beginning is unreliable.

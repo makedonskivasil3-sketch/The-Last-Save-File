@@ -38,10 +38,10 @@ var target: Dictionary = {}
 var preview: Dictionary = {}
 
 var _pressing := false
+var _seen_touch_serial := TouchControls.interact_serial
+var _press_touch_serial := -1
 var _held := 0.0
 var _charge := 0.0
-## The PressGate press this hold belongs to.
-var _press_id := 0
 var _cooldown := 0.0
 var _loop: AudioStreamPlayer
 var _reacted: Dictionary = {}
@@ -80,6 +80,15 @@ func is_charging() -> bool:
 
 
 func _process(delta: float) -> void:
+	var new_touch := TouchControls.interact_serial > _seen_touch_serial
+	_seen_touch_serial = TouchControls.interact_serial
+	if (new_touch and TouchControls.canceled_interact_serial == _seen_touch_serial) \
+			or (_press_touch_serial >= 0 and TouchControls.canceled_interact_serial >= _press_touch_serial):
+		_cancel()
+		_press_touch_serial = -1
+		_update_prompt()
+		queue_redraw()
+		return
 	_t += delta
 	var cooldown_before := _cooldown
 	_cooldown = maxf(0.0, _cooldown - delta)
@@ -89,28 +98,21 @@ func _process(delta: float) -> void:
 		_update_prompt()
 		queue_redraw()
 		return
-	# A new press of E that nobody else used (closing a chat, picking a
-	# choice): ours. PressGate gives each press one owner, so the press that
-	# closed a line never also talks, and a new tap right after it is never
-	# mistaken for that old press (docs/INPUT_POLICY.md).
-	if not _pressing and PressGate.take("world", "interact"):
+	# A press the HUD just used (closing a chat, picking a choice) isn't ours.
+	var fresh_touch := new_touch and _seen_touch_serial > world.hud.interact_used_touch_serial
+	var keyboard_press := Input.is_action_just_pressed("interact") and not new_touch \
+		and not TouchControls.interact_held and Engine.get_process_frames() - world.hud.interact_used_frame > 1
+	if not _pressing and (fresh_touch or keyboard_press):
 		_pressing = true
-		_press_id = PressGate.current()
+		_press_touch_serial = _seen_touch_serial if new_touch else -1
 		_held = 0.0
 		_charge = 0.0
 	if not _pressing:
 		_retarget(delta)
 	if _pressing:
-		if PressGate.was_canceled(_press_id):
-			# Cancelled (the OS took the touch, the finger slid off E, focus
-			# or rotation changed): nothing happens on its release.
-			InputTrace.add("blocked", "E", "world", "cancelled press #%d: no action" % _press_id)
-			_cancel()
-		elif Input.is_action_pressed("interact"):
+		if Input.is_action_pressed("interact") or (_press_touch_serial >= 0 and TouchControls.interact_held):
 			var held_before := _held
 			_held += delta
-			if _held >= HOLD_START and _cooldown <= 0.0 and held_before < HOLD_START and not target.is_empty():
-				InputTrace.add("hold", "E", "world", "charging %s after %d ms" % [target.get("id", "?"), int(_held * 1000.0)])
 			if _held >= HOLD_START and _cooldown <= 0.0:
 				# Only the part of this frame after BOTH gates contributes.
 				# Counting the whole crossing frame made low FPS charge faster.
@@ -207,6 +209,7 @@ static func hold_need(t: Dictionary) -> float:
 
 func _cancel() -> void:
 	_pressing = false
+	_press_touch_serial = -1
 	_held = 0.0
 	_charge = 0.0
 	if _charge_label:
