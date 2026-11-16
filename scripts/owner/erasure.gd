@@ -49,10 +49,23 @@ var _protected: Dictionary = {}  # Vector2i -> true, cells the eraser can't touc
 ## (every rendered frame draws random static) can't change its path, and a
 ## run can be replayed with `rng.seed`.
 var rng := RandomNumberGenerator.new()
+## Tests only (the bots): when set, every new static or cursor generator
+## takes the next seed from here, so a playthrough is the same game each
+## run and a failure can be replayed. -1 in play: random, as before.
+static var replay_seed := -1
+
+
+static func seed_for_replay(r: RandomNumberGenerator) -> void:
+	if replay_seed >= 0:
+		r.seed = replay_seed
+		replay_seed += 1
+
+
 var _pending: Array = []  # [Vector2i, seconds left]: seeds not started yet
 
 
 func setup(room_rect: Rect2, player: Node2D) -> void:
+	Erasure.seed_for_replay(rng)
 	bounds = room_rect
 	target = player
 	_cols = int(bounds.size.x / CELL)

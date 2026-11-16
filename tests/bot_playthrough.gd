@@ -136,6 +136,13 @@ func _playthrough(ending: String, purge: int, square_deaths: Array = []) -> void
 	if OS.get_environment("BOT_STAGED") != "":
 		Pacing.staged = true  # every route under the first-time rules
 	var asked := ending
+	# The same game every run (Erasure.replay_seed, and the global
+	# generator): the static and the cursor were seeded at random, so the
+	# same route passed or failed by chance (purge 5 and unseen: 3 in 16
+	# runs lost, before and after the 16 Nov merge alike).
+	var replay := 1000 + absi(hash("%s/%d" % [ending, purge])) % 100000
+	Erasure.replay_seed = replay
+	seed(replay)
 	if ending == "rue_one":
 		_one_playthrough = true
 		ending = "rue"

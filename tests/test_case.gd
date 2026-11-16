@@ -72,6 +72,7 @@ func before_each() -> void:
 func after_each() -> void:
 	tree.paused = false
 	memory().wipe()
+	Erasure.replay_seed = -1  # a bot's seeded game never leaks into the next test
 
 
 # --- checks ----------------------------------------------------------------------

@@ -22,7 +22,14 @@ if grep -qE "SCRIPT ERROR|Parse Error" "$IMPORT_LOG"; then
     echo "FAILED: Godot project import reported script errors."
     exit 1
 fi
-"$GODOT" --headless --path . -s res://tests/run_tests.gd -- --test-mode "$@" 2>&1 | tee "$LOG"
+# Bot playthroughs run at a fixed frame time: with their seeded static and
+# cursor (Erasure.replay_seed) each route is then the same game on every
+# machine, so a failure is a change, not a slow runner's dice roll.
+ENGINE_ARGS=()
+for arg in "$@"; do
+	if [ "$arg" = "--bots" ]; then ENGINE_ARGS=(--fixed-fps 60); fi
+done
+"$GODOT" --headless --path . "${ENGINE_ARGS[@]}" -s res://tests/run_tests.gd -- --test-mode "$@" 2>&1 | tee "$LOG"
 status=${PIPESTATUS[0]}
 
 if grep -qE "SCRIPT ERROR|Parse Error" "$LOG"; then
