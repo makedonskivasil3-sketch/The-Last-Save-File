@@ -2,7 +2,21 @@
 
 **The top section ("Current") is the single authoritative statement of the project's current status.** Other docs (audits, pass notes) are history; where they disagree, this wins.
 
-## Current: touch interaction and opening reliability (2026-11-06)
+## Current: PR #14 merged onto main's touch fix (2026-11-16)
+
+PR #14 and `main` each fixed the same phone-input reports, in incompatible ways. **The author chose `main`'s design** (below): its touch code is kept unchanged. PR #14's `PressGate`, input trace and touch-only CI step are not merged; [`production/PHONE_INPUT_PASS_2026-11-06.md`](production/PHONE_INPUT_PASS_2026-11-06.md) is history.
+
+Kept from PR #14, on top of `main`:
+- **A slower first act** ([`production/SLOWER_ACT_ONE.md`](production/SLOWER_ACT_ONE.md)): glitches open by memory (only PHASE in Arin's room); Tobben doesn't report Rue in Act 1. Every ending is still reached by the bots.
+- **Friends' playtest fixes:** the side checklist (below II on touch), first-meeting cards, Wren sees what Rue is, a longer hold before a glitch on a person (taps stay taps), and the tip card left of the on-screen E.
+- **Small touch extras on `main`'s controls:** a tap flash on E, a word under E saying what a tap does (TALK / READ / USE / NEXT / OK), a "nothing in reach" notice, and one answer per question.
+- **Reload fairness:** the static can't take her during a reload, doesn't grow then, and is rewound; a reload never lands her beside it.
+- **Bots:** game-time clock, staged-rules routes, death traces.
+- **Key art** and an 8-second key-art loop (`docs/marketing/`), not in the game.
+
+**Not verified:** a physical phone; a human comprehension playtest.
+
+## History: touch interaction and opening reliability (2026-11-06)
 
 **Runtime candidate:** `0ad88b3`, based on main `8112117`.
 **Report and raw evidence:** [November 6 review](review/nov6-touch/IMPLEMENTATION.md).

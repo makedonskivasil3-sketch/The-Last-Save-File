@@ -42,6 +42,7 @@ var rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	Erasure.seed_for_replay(rng)
 	_goal = _random_point()
 	_fx = get_tree().get_first_node_in_group("screen_fx") as ScreenFx
 	if _fx:

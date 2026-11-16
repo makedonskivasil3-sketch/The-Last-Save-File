@@ -45,6 +45,22 @@ var _held: Dictionary = {}
 var _draw_node: Control
 var _portrait := false
 var _owned_interact_serial := -1
+## What a tap of E does here (TALK, READ, USE, NEXT, OK): World sets it
+## each frame, so the button says what it will do.
+var context_label := ""
+## Button name -> seconds of tap flash left: a tap that goes down and up
+## inside one frame still shows as pressed.
+var _flash: Dictionary = {}
+const FLASH_TIME := 0.14
+## A short notice over E ("nothing in reach") and its time left.
+var _notice := ""
+var _notice_t := 0.0
+
+
+## Shows a short line over E for a moment.
+func notice(text: String, seconds := 1.2) -> void:
+	_notice = text
+	_notice_t = seconds
 
 
 func portrait_active() -> bool:
@@ -101,6 +117,7 @@ func _touch_down(finger: int, pos: Vector2) -> void:
 				return  # menus take taps themselves
 			var already_held: bool = name in _held.values()
 			_held[finger] = name
+			_flash[name] = FLASH_TIME
 			if not already_held:
 				if name == "interact":
 					interact_serial += 1
@@ -176,7 +193,12 @@ func _send(action: String, pressed: bool) -> void:
 	Input.parse_input_event(e)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	for k in _flash.keys():
+		_flash[k] -= delta
+		if _flash[k] <= 0.0:
+			_flash.erase(k)
+	_notice_t = maxf(0.0, _notice_t - delta)
 	var portrait := portrait_active()
 	# The rotation instruction must remain readable above the pause/story
 	# panels. Normal virtual controls stay beneath those modal panels.
@@ -234,11 +256,20 @@ func _on_draw() -> void:
 		if get_tree().paused and name != "pause":
 			continue
 		var b: Dictionary = BUTTONS[name]
-		var held: bool = name in _held.values()
+		var held: bool = name in _held.values() or _flash.has(name)
 		_draw_node.draw_circle(b.center, b.radius, Color(CYAN, 0.32) if held else Color(0, 0, 0, 0.45))
 		_draw_node.draw_arc(b.center, b.radius, 0.0, TAU, 32, Color(CYAN, 0.7), 1.5)
 		var fs := 18 if b.radius > 20.0 else 10
-		_draw_node.draw_string(font, b.center + Vector2(-b.radius, fs * 0.35), b.label, HORIZONTAL_ALIGNMENT_CENTER, b.radius * 2.0, fs, CYAN)
+		if name == "interact" and context_label != "":
+			# E, and under it what a tap does here.
+			_draw_node.draw_string(font, b.center + Vector2(-b.radius, -2), b.label, HORIZONTAL_ALIGNMENT_CENTER, b.radius * 2.0, 14, CYAN)
+			_draw_node.draw_string(font, b.center + Vector2(-b.radius, 12), context_label, HORIZONTAL_ALIGNMENT_CENTER, b.radius * 2.0, 8, Color(CYAN, 0.85))
+		else:
+			_draw_node.draw_string(font, b.center + Vector2(-b.radius, fs * 0.35), b.label, HORIZONTAL_ALIGNMENT_CENTER, b.radius * 2.0, fs, CYAN)
+		if name == "interact" and _notice_t > 0.0 and hold_label == "":
+			var at: Vector2 = b.center + Vector2(-90, -b.radius - 8)
+			_draw_node.draw_string_outline(font, at, _notice, HORIZONTAL_ALIGNMENT_CENTER, 180, 9, 3, Color(0, 0, 0, 0.8))
+			_draw_node.draw_string(font, at, _notice, HORIZONTAL_ALIGNMENT_CENTER, 180, 9, Color(1, 1, 1, minf(1.0, _notice_t * 2.0)))
 		if name == "interact" and hold_label != "":
 			_draw_hold(b.center, b.radius, font)
 

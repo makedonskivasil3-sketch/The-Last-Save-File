@@ -1,5 +1,9 @@
 # Issue register
 
+## Note, 2026-11-16
+
+PR #14's phone-input register (PI-1 to PI-12) is **superseded by the update below**: the author kept `main`'s touch design when PR #14 was merged. Still open from it: no physical iPhone or Android run (PI-11), and the deployed builds (Pages `adf2710`, Claude artifact `e551c6c`) still serve the old input code until they are redeployed, naming the revision (PI-12).
+
 ## Current update — 2026-11-06
 
 See [the implementation and evidence](../review/nov6-touch/IMPLEMENTATION.md) for

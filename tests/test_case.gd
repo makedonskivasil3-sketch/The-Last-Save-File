@@ -62,6 +62,8 @@ func before_each() -> void:
 	s.subtitle_bg = 0.75
 	s.speaker_labels = true
 	s.pause_on_focus_loss = true
+	World.introductions = false  # test_introductions turns them on
+	Pacing.staged = false  # every glitch from the start; test_slower_act_one turns it on
 	VoiceOver.clear_registered()
 	VoiceOver.stop()
 	tree.paused = false
@@ -70,6 +72,7 @@ func before_each() -> void:
 func after_each() -> void:
 	tree.paused = false
 	memory().wipe()
+	Erasure.replay_seed = -1  # a bot's seeded game never leaks into the next test
 
 
 # --- checks ----------------------------------------------------------------------

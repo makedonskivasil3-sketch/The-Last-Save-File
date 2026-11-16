@@ -252,7 +252,12 @@ func prepare_quit() -> void:
 	_release_audio()
 	for i in 3:
 		await tree.process_frame
-	await tree.create_timer(0.25, true, false, true).timeout
+	# A quarter second of real time for the audio thread to let go of its
+	# playbacks. A timer counts game time, which under --fixed-fps (the bot
+	# runs) passes in a few milliseconds: "resources still in use at exit".
+	var until := Time.get_ticks_msec() + 250
+	while Time.get_ticks_msec() < until:
+		await tree.process_frame
 
 
 static func is_test_mode() -> bool:
