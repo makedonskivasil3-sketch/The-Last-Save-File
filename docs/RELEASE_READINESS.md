@@ -2,7 +2,17 @@
 
 **The top section ("Current") is the single authoritative statement of the project's current status.** Other docs (audits, pass notes) are history; where they disagree, this wins.
 
-## Current: PR #14 merged onto main's touch fix (2026-11-16)
+## Current: less on screen, a clearer start, a fairer quit (2026-12-02)
+
+From the December review (the screen carried up to seven text sources at once; the premise was never said plainly; the festival was long; quitting cost a purge for no visible danger). Author's choices: shorten the festival but keep it, state the premise in Rue's first thought, count a quit only in danger.
+- **The message log:** 3 lines instead of 4. Each line leaves the screen once it has been read (its reading time plus 9 s), and older lines are brighter. The full log stays in the pause menu.
+- **The side checklist:** one text size up.
+- **The premise:** Rue's third first thought is now "this is someone else's save. i'm not supposed to be in it."
+- **The festival:** the player lights the first lantern, the maypole and the fifth; Arin lights the second and fourth on the way. Auto-played, it reaches the present in 40 s instead of 50 s; a person, who waits on Tobben's gaze and the spotlight, should save more (not measured with people). The two skipped beats stay in the code.
+- **Quitting:** counts as a purge only while the owner is hunting (awareness at HUNT, 75, was SUSPECT, 40), during a warning, while the owner is reaching in, with the static spreading, or with Arin or the cursor nearby. Anywhere calmer, quitting is free and keeps her place. The tutorial tip and How to Play say so. Unchanged: closing a browser tab mid-run still counts (the browser asks first).
+- **Not verified:** whether players read better or understand more. That needs the new-player playtest.
+
+## History: PR #14 merged onto main's touch fix (2026-11-16)
 
 PR #14 and `main` each fixed the same phone-input reports, in incompatible ways. **The author chose `main`'s design** (below): its touch code is kept unchanged. PR #14's `PressGate`, input trace and touch-only CI step are not merged; [`production/PHONE_INPUT_PASS_2026-11-06.md`](production/PHONE_INPUT_PASS_2026-11-06.md) is history.
 

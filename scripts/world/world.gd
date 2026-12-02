@@ -2309,7 +2309,9 @@ func suspend_blocker() -> String:
 		return "not here. this is where it ends."
 	if story_holds() or hud.is_choosing():
 		return "not in the middle of a conversation."
-	if director.awareness >= OwnerDirector.SUSPECT or hud.warning_text() != "":
+	# Only a hunt counts (Dec 2026, the author's choice): at SUSPECT, where
+	# much of a normal run sits, quitting cost a purge for no visible danger.
+	if director.awareness >= OwnerDirector.HUNT or hud.warning_text() != "":
 		return "not while the owner is looking for you."
 	if owner_moves and (owner_moves.save_progress >= 0.0 or owner_moves.wren_delete >= 0.0):
 		return "not while the owner is reaching in."

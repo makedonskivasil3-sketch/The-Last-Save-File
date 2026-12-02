@@ -45,6 +45,18 @@ func test_save_and_exit_resumes_once_and_counts_nothing() -> void:
 	check(not w3.woke_from_suspend, "and isn't a resume")
 
 
+## Dec 2026: only danger counts. A watchful owner (SUSPECT, CONTAIN, up to
+## just under HUNT) is still a calm moment to leave.
+func test_a_watchful_owner_is_not_danger() -> void:
+	var w := await _calm_square()
+	w.director.awareness = OwnerDirector.SUSPECT + 5.0
+	check_eq(w.suspend_blocker(), "", "suspicious is not hunting: leaving is free")
+	w.director.awareness = OwnerDirector.HUNT - 1.0
+	check_eq(w.suspend_blocker(), "", "just under a hunt: still free")
+	w.director.awareness = OwnerDirector.HUNT
+	check(w.suspend_blocker().contains("looking for you"), "a hunt counts (%s)" % w.suspend_blocker())
+
+
 func test_only_at_a_safe_moment() -> void:
 	var w := await _calm_square()
 	w.director.awareness = OwnerDirector.HUNT + 1.0

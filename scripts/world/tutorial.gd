@@ -13,7 +13,7 @@ extends Node
 const TIPS := {
 	"move": ["MOVE", "{move} to walk. You're not supposed to be here. Don't stand still for long."],
 	"watched": ["THE OWNER IS WATCHING", "The bar at the top right fills while you're here, faster when you're seen or idle. Each tick is a new reaction. When it's full, they come for you."],
-	"quit": ["QUITTING COUNTS", "Dying and quitting both count against you. Close the game and the owner remembers you tried to leave."],
+	"quit": ["QUITTING", "Quit while it's calm and your place is kept, free. Quit while the owner is hunting you, or with it right beside you, and it counts against you, like dying."],
 	"wren": ["HIDE WITH WREN", "Some people here will protect you. In the village square, stand right beside Wren and the owner's eyes slide past you."],
 	"interact": ["LOOK CLOSER", "Tap {interact} to talk, read and touch things. The prompt above the thing says what a tap does."],
 	"way_out": ["LOCKED OUT", "The door is the owner's, not yours. Rooms change when the owner gets suspicious: watch the walls."],

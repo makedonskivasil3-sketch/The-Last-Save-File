@@ -12,9 +12,9 @@ const SECTIONS := [
 	["THE OWNER", "The bar at the top is how aware of you the owner is. It fills when Arin sees you, when you touch things you shouldn't, and every time you glitch. As it climbs, the owner locks doors, reloads saves, sends the cursor and the eraser."],
 	["HIDING", "Stay out of Arin's light cone. Some people will hide you if you stand right beside them, and closets work too. The owner slowly loses track, but never forgets what they've already done."],
 	["GLITCHES", "Tap interact to talk, read and touch. Hold it to glitch whatever is in the pink brackets: open a locked door, walk through a thin wall, freeze someone. The prompt above the target says what a hold does and what it costs; step closer to something else to change the target. Let go early to cancel. Memories you recover unlock more glitches."],
-	["DYING", "If the owner catches you, the run ends. Next run, the world remembers: who helped you, how you died, what you found. Quitting counts too: in a browser, closing the tab mid-run is quitting (it asks first)."],
+	["DYING", "If the owner catches you, the run ends. Next run, the world remembers: who helped you, how you died, what you found. Quitting while the owner is hunting you counts too; in a browser, that includes closing the tab (it asks first)."],
 	["PEOPLE", "Talk to everyone more than once. Some of them want something. Some of them want to come with you."],
-	["PAUSING AND QUITTING", "Pausing is always safe: nothing moves until you resume. Quitting ends the run and counts toward the purge, like dying; the quit screen says how far along it is. Your memories, glitches and journal are kept either way."],
+	["PAUSING AND QUITTING", "Pausing is always safe: nothing moves until you resume. Quitting at a calm moment is free: your place is kept, like Save and exit. Quitting while the owner is hunting you, or is right beside you, counts toward the purge, like dying; the quit screen says which it is. Your memories, glitches and journal are kept either way."],
 	["JOURNAL", "Every note, book, file and memory you read is kept, word for word, in the Journal (pause menu or title screen). The owner can't edit it."],
 ]
 
