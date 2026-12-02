@@ -1246,6 +1246,20 @@ func clear_queue() -> void:
 	_queue.clear()
 
 
+## An end card has the screen: no goal, no log lines under it (they stay in
+## the History).
+func clear_screen_text() -> void:
+	_queue.clear()
+	show_objective("")
+	for l in _console.get_children():
+		_console.remove_child(l)
+		_owner_lines.erase(l)
+		l.queue_free()
+	_typing = null
+	_corrupted = null
+	_console_box.visible = false
+
+
 ## An urgent owner warning: something will happen to Rue unless the player
 ## acts. It shows at once on its own strip, whatever the console is typing
 ## and whatever is open (a conversation, a scene), stays for its reading
@@ -1665,6 +1679,12 @@ func show_overlay(title: String, body: String, title_color: Color = OWNER_COLOR)
 	_overlay_tip.visible = false
 	_overlay_retry.visible = false
 	_overlay_kept.visible = false
+
+
+## A note under the overlay's body (the demo's "end of the demo").
+func show_overlay_tip(text: String) -> void:
+	_overlay_tip.text = text
+	_overlay_tip.visible = text != ""
 
 
 func hide_overlay() -> void:

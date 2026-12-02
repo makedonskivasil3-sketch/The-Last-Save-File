@@ -1,5 +1,7 @@
 # Run a playtest round: everything in one place (2026-10-29)
 
+> **For the demo, use [`DEMO_ROUND.md`](DEMO_ROUND.md)** (one session, December 2026). This file is the fuller five-session round.
+
 **Status: ready to run; not run.** Nobody has been recruited and no session has taken place. Nothing in this folder is a finding until people have played.
 
 This file is the whole kit, in the order you'll use it. The protocol it follows is [`../PLAYTEST_PLAN.md`](../PLAYTEST_PLAN.md), "Round focus: trust and one relationship", plus the additions at the end of this file.

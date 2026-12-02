@@ -1012,7 +1012,9 @@ func _end_demo(where := "under the Archive's arch") -> void:
 	hud.set_status("")
 	area.erasure.active = false
 	OwnerMemory.record_demo_end()
+	hud.clear_screen_text()
 	hud.show_overlay("", Story.DEMO_END + "\n\n[%s] title screen" % Settings.glyph("confirm"), Hud.OWNER_COLOR)
+	hud.show_overlay_tip(Story.DEMO_THANKS + (Story.DEMO_THANKS_PLAYTEST if PlaytestLog.enabled() else ""))
 	_transitioning = false
 
 

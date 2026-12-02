@@ -113,6 +113,7 @@ func test_the_workshop_candidate_ends_after_wren_sees_the_light() -> void:
 	check(OwnerMemory.has_conversation("wren.service_light"), "after her acknowledgement, not before")
 	check(memory().endings_seen.is_empty(), "no ending seen")
 	check_eq(memory().last_exit, "demo", "closed cleanly")
+	check(w.hud._overlay_tip.visible and w.hud._overlay_tip.text.begins_with("END OF THE DEMO"), "and says plainly it's the end of the demo: %s" % w.hud._overlay_tip.text)
 	World.demo_endpoint_override = ""
 
 
@@ -187,3 +188,22 @@ func test_nothing_past_the_candidate_is_reachable_from_the_workshop() -> void:
 	var src := FileAccess.get_file_as_string("res://scripts/world/areas/lantern_workshop.gd")
 	for m in RegEx.create_from_string("change_area\\(\"(\\w+)\"").search_all(src):
 		check(m.get_string(1) in kept, "the workshop moves Rue only to kept places")
+
+
+## The demo shows four tricks, not nine (Dec 2026): it holds two memories
+## (the room's, the well's), and the staged rules open PHASE, FREEZE, UNLOCK
+## and DECOY by then; the rest wait for the Archive and the Edge.
+func test_the_demo_teaches_four_glitches() -> void:
+	var was := Pacing.staged
+	Pacing.staged = true
+	for f in Story.FRAGMENTS:
+		if f.area in ["room", "oob", "square", "house"]:
+			memory().add_fragment(f.id)
+	var reachable: Array[String] = []
+	for id: String in Glitch.DEFS:
+		if Pacing.glitch_needs(id) <= memory().fragments.size():
+			reachable.append(id)
+	reachable.sort()
+	check_eq(memory().fragments.size(), 2, "the demo's areas hold two memories")
+	check_eq(reachable, ["decoy", "freeze", "phase", "unlock"] as Array[String], "four glitches, the ones the demo uses")
+	Pacing.staged = was

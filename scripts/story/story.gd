@@ -1048,6 +1048,10 @@ const RELOAD_WARNING := "do that again and i'm loading the autosave."
 ## The demo build's last card (COMMERCIAL_DIRECTION.md §4: proposed, not
 ## approved). Spoiler-safe: it comes before the reveal.
 const DEMO_END := "still have my save?"
+## Under it, plainly (Dec 2026: a stranger must know the demo is over and
+## that there is more; nothing about what).
+const DEMO_THANKS := "END OF THE DEMO  ·  thank you for playing.\nThe full game goes on from here: the Archive, the Edge, Slot 2, and what happened to her."
+const DEMO_THANKS_PLAYTEST := "\nPlaytesting? Pause, open the Playtest log and copy it for us."
 ## The candidate demo's boundary (World.change_area): where the mission is,
 ## nothing about what lies past it.
 static func demo_boundary(repaired: bool) -> String:
