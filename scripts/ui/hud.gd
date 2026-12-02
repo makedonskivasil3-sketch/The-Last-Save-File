@@ -35,7 +35,11 @@ const SLOT_COLOR := Color("c8b8a0")
 ## The name over an interaction prompt: quieter than the verb under it.
 const PROMPT_NAME_COLOR := Color("e8c48a")
 ## Lines kept in the console (one fewer with large text, so it still fits).
-const MAX_LINES := 4
+const MAX_LINES := 3
+## A console line leaves the screen this long after it appears (plus its
+## reading time): the log was a fourth, always-on block of text (Dec 2026
+## review). The full log stays in the pause menu's history.
+const CONSOLE_LIFE := 9.0
 const MAX_HISTORY := 200
 ## Full console messages that have started appearing, never queued spoilers.
 var console_history: Array[String] = []
@@ -201,7 +205,7 @@ func _ready() -> void:
 	root.add_child(_meter)
 
 	# The side checklist: the active mission's steps, always there in play.
-	_checklist = _make_label(root, Vector2(640 - SAFE.x - CHECKLIST_W, SAFE.y + 50), Vector2(CHECKLIST_W, 12), 8, Color("d8ccb4"))
+	_checklist = _make_label(root, Vector2(640 - SAFE.x - CHECKLIST_W, SAFE.y + 50), Vector2(CHECKLIST_W, 12), 9, Color("d8ccb4"))
 	_checklist.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_checklist.add_theme_stylebox_override("normal", _backing(0.6))
 	_checklist.visible = false
@@ -1685,6 +1689,7 @@ func _process(delta: float) -> void:
 	_update_slot()
 	_meter.value = _awareness
 	_trim_console()  # text size may have changed
+	_expire_console(delta)
 	_update_typing(delta)
 	_update_corruption(delta)
 	_update_death_title()
@@ -1785,6 +1790,7 @@ func _update_typing(delta: float) -> void:
 	_log_line(who, msg.text, msg.kind)
 	line.set_meta("full", line.text)
 	line.set_meta("kind", msg.kind)
+	line.set_meta("expires", _playtime + CONSOLE_LIFE + StoryPacing.reading_time(line.text))
 	line.visible_characters = 0
 	_console.add_child(line)
 	if not (_cinematic or _dialogue.visible):
@@ -1792,6 +1798,23 @@ func _update_typing(delta: float) -> void:
 	_trim_console(true)
 	_typing = line
 	_typed = 0.0
+
+
+## Lines past their time fade out and leave; the one still typing never does.
+func _expire_console(delta: float) -> void:
+	for l in _console.get_children():
+		var line := l as Label
+		if line == _typing or line.is_queued_for_deletion() or _playtime < float(line.get_meta("expires", INF)):
+			continue
+		line.modulate.a = move_toward(line.modulate.a, 0.0, delta * 1.5)
+		if line.modulate.a <= 0.0:
+			_console.remove_child(line)
+			_owner_lines.erase(line)
+			if line == _corrupted:
+				_corrupted = null
+			line.queue_free()
+	if _console.get_child_count() == 0 and _console_box.visible:
+		_console_box.visible = false
 
 
 ## Drop the oldest lines beyond what fits (one fewer with large text), and
@@ -1809,7 +1832,8 @@ func _trim_console(force := false) -> void:
 		old.queue_free()
 	for i in _console.get_child_count():
 		var l := _console.get_child(i) as Label
-		l.modulate.a = 0.45 + 0.55 * float(i + 1) / _console.get_child_count()
+		l.modulate.a = 0.6 + 0.4 * float(i + 1) / _console.get_child_count()
+		l.set_meta("alpha", l.modulate.a)
 
 
 ## Every so often a finished owner line corrupts for a moment, more often the

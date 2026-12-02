@@ -60,7 +60,7 @@ const VOICE_BACK := {
 	"edge": "(the edge again. it hasn't been drawn any further.)",
 }
 const VOICE := {
-	"wake_first": ["...where is this?", "this body isn't mine. it's barely a body.", "i'm not supposed to be here. i can feel the save pushing back."],
+	"wake_first": ["...where is this?", "this body isn't mine. it's barely a body.", "this is someone else's save. i'm not supposed to be in it."],
 	"wake_again": [
 		["again. i'm here again."],
 		["it hurts less every time. that's worse."],

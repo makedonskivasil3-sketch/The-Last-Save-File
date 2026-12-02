@@ -87,6 +87,13 @@ const HINT_AFTER := 6.0
 const AUTO_AFTER := 24.0
 const DECIDE_TIME := 20.0
 const TIMELAPSE := 20.0
+## Dec 2026 (the author's choice: "keep both, shorten"): the player lights
+## the lanterns that teach what the game uses: the first (move, use), the
+## maypole (hold together) and the fifth. Arin lights the second (hiding
+## from Tobben) and fourth (the spotlight) on the way, so the festival is
+## shorter; those two lessons come in the game itself. The beats and their
+## code stay, for a full replay later and for their tests.
+const ARIN_LIGHTS: Array[int] = [1, 3]
 const LOAD_TIME := 6.0
 const SKIP_HOLD := 0.7
 ## The skip chip on touch screens (screen coordinates, 640×360).
@@ -926,11 +933,19 @@ func _light(i: int) -> void:
 	PlaytestLog.mark("prologue: lantern %d" % (i + 1), "%.1f s" % elapsed)
 	match i:
 		0:
-			_to_beat(Beat.L2)
+			if 1 in ARIN_LIGHTS:
+				_arin_lights(1)
+				_to_beat(Beat.L3)
+			else:
+				_to_beat(Beat.L2)
 		1:
 			_to_beat(Beat.L3)
 		2:
-			_to_beat(Beat.L4)
+			if 3 in ARIN_LIGHTS:
+				_arin_lights(3)
+				_to_beat(Beat.P1_LEFT)
+			else:
+				_to_beat(Beat.L4)
 		3:
 			_to_beat(Beat.P1_LEFT)
 	if i == 0:
@@ -945,6 +960,17 @@ func _light(i: int) -> void:
 		])
 
 
+## Arin lights this one himself, a moment later, with a smaller burst: the
+## festival moves on to the next lantern that needs her.
+func _arin_lights(i: int) -> void:
+	lit[i] = true
+	acted["lit_%d" % (i + 1)] = elapsed
+	acted["arin_lit_%d" % (i + 1)] = elapsed
+	_bursts.append([LANTERNS[i], 0.0])
+	_spark_burst(LANTERNS[i] + Vector2(0, -18), 10)
+	Sfx.play("fragment", -14.0, 1.3 + i * 0.08)
+
+
 func _to_beat(b: Beat) -> void:
 	beat = b
 	beat_t = 0.0
@@ -956,10 +982,14 @@ func _to_beat(b: Beat) -> void:
 			_escorting = false
 			_set_arin_goal(SPECIAL_LEFT)
 		Beat.L4:
+			acted["l4_played"] = elapsed
 			_set_arin_goal(Vector2(GAP.x - 18, 284))
 		Beat.P1_LEFT:
-			var gx := (GAP.x + GAP.y) * 0.5
-			_set_arin_goal(FIFTH_LEFT, [Vector2(gx, 318), Vector2(gx, 282)])
+			if 3 in ARIN_LIGHTS and not acted.has("l4_played"):
+				_set_arin_goal(FIFTH_LEFT)  # straight from the maypole: the hedge was never crossed
+			else:
+				var gx := (GAP.x + GAP.y) * 0.5
+				_set_arin_goal(FIFTH_LEFT, [Vector2(gx, 318), Vector2(gx, 282)])
 		Beat.P2_LEFT:
 			_fifth = 0.0
 			_alone_t = 0.0
